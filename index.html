@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Island — floating island</title>
 <style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9bd8f2;font:16px system-ui;color:white}canvas{display:block}#hud{position:fixed;top:14px;left:16px;text-shadow:0 1px 4px #234;pointer-events:none}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}#menu{position:fixed;inset:0;display:grid;place-items:center;background:#12233588}section{padding:28px;background:#20384eeb;border-radius:18px;text-align:center;max-width:90vw}button{padding:12px 24px;border:0;border-radius:10px;font-size:16px;cursor:pointer;margin:5px}small{display:block;opacity:.85;margin:10px}#full{position:fixed;right:12px;top:12px}#version{position:fixed;right:14px;bottom:12px;z-index:10;font:13px system-ui;color:#fff;opacity:.85;text-shadow:0 1px 4px #20384e;pointer-events:none}#interact{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);background:#172b3bd9;color:white;padding:8px 14px;border-radius:9px;display:none;pointer-events:none;font-size:15px;white-space:nowrap}#interact kbd{background:#fff;color:#20384e;padding:2px 7px;border-radius:4px;font-weight:bold}#controls{position:fixed;left:14px;bottom:12px;z-index:5;pointer-events:none;background:rgba(20,35,42,.22);border:0;border-radius:8px;padding:7px 10px;color:rgba(255,255,255,.72);font:11px/1.35 system-ui;text-shadow:0 1px 3px #172b3b88;display:none}body.playing #controls{display:block}#controls .keys{display:flex;gap:3px;align-items:center;margin:2px 0}#controls kbd{font:600 10px system-ui;background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:1px 4px;min-width:16px;text-align:center;display:inline-block}#controls span{margin-left:3px}#controls strong{display:block;margin-bottom:3px;font-weight:500;opacity:.8}#mixer{margin:18px auto 4px;max-width:270px;text-align:left;font-size:14px}#mixer label{display:flex;align-items:center;gap:8px;margin:9px 0}#mixer input{flex:1;min-width:50px;accent-color:#83c9b0}#mixer output{width:36px;text-align:right;font-size:12px}#mixer summary{cursor:pointer;text-align:center}#mixer button{font-size:13px;padding:5px 12px}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body>
-<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.18</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
+<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.19</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
 <div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · E — взаимодействие · Esc — пауза</small><div id="mixer"><label>Громкость <input type="range" min="0" max="100" value="65" id="master"><output>65%</output></label></div></section></div>
 <script type="module">
 import * as T from 'three';
@@ -119,6 +119,32 @@ for(const [cx,cy,cz,scale] of [[-22,-3,-12,1.3],[19,-5,-16,1.4],[-18,-7,14,1.5],
  }
  clouds.push({group,x:cx,phase:rand()*6.28,speed:.12+rand()*.13});
 }
+// Instanced meadow tufts: three low-poly blades per tuft.
+const tuftGeo=new T.BufferGeometry();
+tuftGeo.setAttribute('position',new T.Float32BufferAttribute([
+ -.09,0,0, -.025,0,0, -.12,.32,0,
+ -.035,0,.025, .035,0,.025, .015,.42,.04,
+ .035,0,-.025, .10,0,-.025, .15,.28,-.04
+],3));tuftGeo.computeVertexNormals();
+const tuftMat=new T.MeshStandardMaterial({color:0xffffff,side:T.DoubleSide,flatShading:true});
+const tufts=new T.InstancedMesh(tuftGeo,tuftMat,420),dummy=new T.Object3D();
+let count=0;
+for(let i=0;i<420;i++){
+ const x=(rand()-.5)*25,z=(rand()-.5)*19;
+ if(x*x/145+z*z/95>.92||((x-3)/4.5)**2+((z-1)/3.3)**2<1||obstacles.some(o=>(x-o.x)**2+(z-o.z)**2<(o.r+.25)**2))continue;
+ dummy.position.set(x,.012,z);dummy.rotation.y=rand()*Math.PI*2;dummy.scale.setScalar(.55+rand()*.65);dummy.updateMatrix();
+ tufts.setMatrixAt(count,dummy.matrix);tufts.setColorAt(count,new T.Color([0x669f43,0x83bd50,0x58963e][i%3]));count++;
+}
+tufts.count=count;tufts.receiveShadow=true;scene.add(tufts);
+// Small, slowly drifting water glints.
+const glints=[];
+const glintMat=new T.MeshBasicMaterial({color:0xc2f4ff,transparent:true,opacity:.45,depthWrite:false,side:T.DoubleSide});
+for(let i=0;i<18;i++){
+ const a=rand()*Math.PI*2,r=Math.sqrt(rand())*.72;
+ const m=new T.Mesh(new T.PlaneGeometry(1,1),glintMat);
+ m.rotation.x=-Math.PI/2;m.position.set(3+Math.cos(a)*r*4,-.165,1+Math.sin(a)*r*2.8);
+ scene.add(m);glints.push({m,x:m.position.x,phase:rand()*6.28});
+}
 const keys={};let yaw=0,pitch=0,x=-1,z=5,y=0,vy=0,active=false,viewFloor=0;
 // Interactable objects: aim at an object within reach, then press E.
 const prompt=document.querySelector('#interact');
@@ -126,7 +152,7 @@ const interactables=[
  {pos:new T.Vector3(-5.9,.75,-2.8),radius:1.05,label:'Сесть на стул',kind:'chair'},
  {pos:new T.Vector3(fireX,.65,fireZ),radius:.85,label:'Погреться у костра',kind:'fire'},
 ];
-let targetInteract=null,seated=false,notice='',noticeUntil=0;
+let targetInteract=null,seated=false,notice='',noticeUntil=0,warmUntil=0,walkPhase=0,walkBob=0;
 const ray=new T.Ray(),dir=new T.Vector3(),hit=new T.Vector3(),center=new T.Vector3();
 function updateInteraction(now){
  targetInteract=null;
@@ -173,7 +199,7 @@ function interact(){
   yaw=chair.rotation.y+Math.PI;pitch=0;
   noticeUntil=0;
  }else{
-  notice='Костёр приятно согревает.';
+  warmUntil=performance.now()+8000;notice='Костёр приятно согревает.';
   noticeUntil=performance.now()+1800;
  }
 }
@@ -255,10 +281,15 @@ let deck=.275+.17*Math.sin(Math.PI*Math.max(0,Math.min(1,(z+2.3)/6.6)));
 let blend=(1-smooth((Math.abs(x-3)-.58)/.25))*smooth((z+2.8)/.55)*(1-smooth((z-4.25)/.55));
 let target=floor*(1-blend)+deck*blend;
 viewFloor+=(target-viewFloor)*(1-Math.exp(-14*dt));
-camera.position.set(x,(seated?1.18:1.7)+y+viewFloor,z);camera.rotation.set(pitch,yaw,0);updateInteraction(now);
+const moving=active&&!seated&&(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD);
+if(moving&&y===0)walkPhase+=dt*(keys.ShiftLeft?12:9);
+walkBob+=((moving&&y===0?Math.sin(walkPhase)*.028:0)-walkBob)*(1-Math.exp(-12*dt));
+camera.position.set(x,(seated?1.18:1.7)+y+viewFloor+walkBob,z);
+glints.forEach(({m,x,phase})=>{m.position.x=x+Math.sin(t*.65+phase)*.09;m.scale.set(.18+.16*(.5+.5*Math.sin(t*1.2+phase)),.018,1)});
+camera.rotation.set(pitch,yaw,0);updateInteraction(now);
 clouds.forEach(({group,x,phase,speed})=>{group.position.x=x+Math.sin(t*speed+phase)*1.8});
 flames.forEach((m,i)=>{m.scale.set(1+.15*Math.sin(t*7+i),1+.22*Math.sin(t*9+i*2),1);m.rotation.z=.13*Math.sin(t*5+i)});
-glow.intensity=11+2*Math.sin(t*11)+Math.sin(t*19);
+glow.intensity=11+2*Math.sin(t*11)+Math.sin(t*19)+(now<warmUntil?2:0);
 sparks.forEach(({m,phase,dx,dz})=>{let p=(t*.55+phase)%1;m.position.set(fireX+dx*p,.5+p*1.8,fireZ+dz*p);m.scale.setScalar(1-p)});
 renderer.render(scene,camera)}requestAnimationFrame(frame);
 </script></body></html>
