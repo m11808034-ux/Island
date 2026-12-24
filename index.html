@@ -96,7 +96,7 @@ for(const [cx,cz,rx,rz] of hills){
  }
  const mound=triangles(verts,meadowMat);mound.castShadow=false;
 }
-const waterMat=new T.MeshStandardMaterial({color:0x8bb8ce,transparent:true,opacity:.72,roughness:.25,side:T.DoubleSide,depthWrite:false});
+const waterMat=new T.MeshStandardMaterial({color:0xa9cbdc,transparent:false,opacity:1,roughness:.36,side:T.DoubleSide,depthWrite:false});
 const pond=mesh(new T.CircleGeometry(1,32),waterMat,3,-.18,1);pond.castShadow=false;pond.rotation.x=-Math.PI/2;pond.scale.set(3.88,2.72,1);
 for(let i=0;i<25;i++){let a=i*Math.PI*2/25;let x=3+4.1*Math.cos(a),z=1+2.9*Math.sin(a);let m=mesh(new T.DodecahedronGeometry(.28+rand()*.22),0x92928a,x,.1,z);m.scale.y=.55}
 for(let i=0;i<13;i++)box(3,.19+Math.sin(i/12*Math.PI)*.17,-2.3+i*.55,1.35,.17,.51,wood);
@@ -196,9 +196,9 @@ for(const sign of [-1,1])for(let i=0;i<5;i++)for(let j=0;j<3;j++){
 const fireX=-4,fireZ=-2;solid(fireX,fireZ,.92);
 for(let i=0;i<10;i++){let a=i*2*Math.PI/10;mesh(new T.DodecahedronGeometry(.23),0x88847e,fireX+Math.cos(a)*.75,.15,fireZ+Math.sin(a)*.75)}
 for(let i=0;i<3;i++){let m=box(fireX,.15,fireZ,1.05,.18,.2,0x69402c);m.rotation.y=i*Math.PI/3}
-// Low-poly summer folding chair facing the campfire
+// Folding camp chair facing the campfire
 const chair=new T.Group();scene.add(chair);chair.position.set(-5.9,0,-2.8);solid(-5.9,-2.8,.57);chair.rotation.y=Math.atan2(fireX+5.9,fireZ+2.8);
-const frameCol=0xc4c9c7, fabric=0x44a9c5, stripe=0xffdb82;
+const frameCol=0xa9b8c2, fabric=0x596f82, stripe=0xc4d3dd;
 function chairBox(x,y,z,a,b,c,col){const m=new T.Mesh(new T.BoxGeometry(a,b,c),mat(col));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;chair.add(m);return m}
 function chairRod(a,b){const p=new T.Vector3(...a),q=new T.Vector3(...b),d=q.clone().sub(p);const m=new T.Mesh(new T.CylinderGeometry(.035,.035,d.length(),7),mat(frameCol));m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());chair.add(m)}
 for(const x of [-.42,.42]){
