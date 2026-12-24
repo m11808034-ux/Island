@@ -56,7 +56,7 @@ for(const [cx,cy,cz,scale] of [[-22,-3,-12,1.3],[19,-5,-16,1.4],[-18,-7,14,1.5],
  }
  clouds.push({group,x:cx,phase:rand()*6.28,speed:.12+rand()*.13});
 }
-const keys={};let yaw=0,pitch=0,x=-1,z=5,y=0,vy=0,active=false;
+const keys={};let yaw=0,pitch=0,x=-1,z=5,y=0,vy=0,active=false,viewFloor=0;
 const menu=document.querySelector('#menu');function start(){renderer.domElement.requestPointerLock?.()}
 document.querySelector('#play').onclick=start;document.querySelector('#full').onclick=()=>document.documentElement.requestFullscreen?.();
 document.addEventListener('pointerlockchange',()=>{active=document.pointerLockElement===renderer.domElement;menu.style.display=active?'none':'grid';if(!active)for(let k in keys)keys[k]=false});
@@ -65,10 +65,18 @@ document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.002;pitch
 addEventListener('keydown',e=>{keys[e.code]=true;if(active&&e.code==='Space'){e.preventDefault();if(y<=0)vy=5.2}});addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 let last=performance.now();function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000;
-if(active){let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,s)||1,sp=(keys.ShiftLeft?6:3.5)*dt;let nx=x+(s*Math.cos(yaw)-f*Math.sin(yaw))*sp/len,nz=z+(-f*Math.cos(yaw)-s*Math.sin(yaw))*sp/len;if(nx*nx/145+nz*nz/95<1){x=nx;z=nz}vy-=13*dt;y=Math.max(0,y+vy*dt);if(y===0)vy=0}
-let bridge=(Math.abs(x-3)<.7&&z>=-2.6&&z<=4.6)? .28:0;
+if(active){let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,s)||1,sp=(keys.ShiftLeft?6:3.5)*dt;let nx=x+(s*Math.cos(yaw)-f*Math.sin(yaw))*sp/len,nz=z+(-f*Math.cos(yaw)-s*Math.sin(yaw))*sp/len;// Slide along bridge railings instead of passing through them.
+const railZmin=-2.4,railZmax=4.4,rad=.23;
+function blocked(px,pz){return pz>=railZmin-rad&&pz<=railZmax+rad&&
+(Math.abs(px-2.35)<rad+.05||Math.abs(px-3.65)<rad+.05)}
+if(nx*nx/145+nz*nz/95<1){if(!blocked(nx,z))x=nx;if(!blocked(x,nz))z=nz}vy-=13*dt;y=Math.max(0,y+vy*dt);if(y===0)vy=0}
 let waterR=((x-3)/4)**2+((z-1)/2.8)**2;let floor=waterR<1?-.85*Math.min(1,(1-Math.sqrt(waterR))/.16):0;
-camera.position.set(x,1.7+y+(bridge>0?bridge:floor),z);camera.rotation.set(pitch,yaw,0);
+let smooth=(v)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+let deck=.275+.17*Math.sin(Math.PI*Math.max(0,Math.min(1,(z+2.3)/6.6)));
+let blend=(1-smooth((Math.abs(x-3)-.58)/.25))*smooth((z+2.8)/.55)*(1-smooth((z-4.25)/.55));
+let target=floor*(1-blend)+deck*blend;
+viewFloor+=(target-viewFloor)*(1-Math.exp(-14*dt));
+camera.position.set(x,1.7+y+viewFloor,z);camera.rotation.set(pitch,yaw,0);
 clouds.forEach(({group,x,phase,speed})=>{group.position.x=x+Math.sin(t*speed+phase)*1.8});
 flames.forEach((m,i)=>{m.scale.set(1+.15*Math.sin(t*7+i),1+.22*Math.sin(t*9+i*2),1);m.rotation.z=.13*Math.sin(t*5+i)});
 glow.intensity=11+2*Math.sin(t*11)+Math.sin(t*19);
