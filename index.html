@@ -2,17 +2,17 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Island — floating island</title>
 <style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9bd8f2;font:16px system-ui;color:white}canvas{display:block}#hud{position:fixed;top:14px;left:16px;text-shadow:0 1px 4px #234;pointer-events:none}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}#menu{position:fixed;inset:0;display:grid;place-items:center;background:#12233588}section{padding:28px;background:#20384eeb;border-radius:18px;text-align:center;max-width:90vw}button{padding:12px 24px;border:0;border-radius:10px;font-size:16px;cursor:pointer;margin:5px}small{display:block;opacity:.85;margin:10px}#full{position:fixed;right:12px;top:12px}#version{position:fixed;right:14px;bottom:12px;z-index:10;font:13px system-ui;color:#fff;opacity:.85;text-shadow:0 1px 4px #20384e;pointer-events:none}#interact{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);background:#172b3bd9;color:white;padding:8px 14px;border-radius:9px;display:none;pointer-events:none;font-size:15px;white-space:nowrap}#interact kbd{background:#fff;color:#20384e;padding:2px 7px;border-radius:4px;font-weight:bold}#controls{position:fixed;left:14px;bottom:12px;z-index:5;pointer-events:none;background:rgba(20,35,42,.22);border:0;border-radius:8px;padding:7px 10px;color:rgba(255,255,255,.72);font:11px/1.35 system-ui;text-shadow:0 1px 3px #172b3b88;display:none}body.playing #controls{display:block}#controls .keys{display:flex;gap:3px;align-items:center;margin:2px 0}#controls kbd{font:600 10px system-ui;background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:1px 4px;min-width:16px;text-align:center;display:inline-block}#controls span{margin-left:3px}#controls strong{display:block;margin-bottom:3px;font-weight:500;opacity:.8}#mixer{margin:18px auto 4px;max-width:270px;text-align:left;font-size:14px}#mixer label{display:flex;align-items:center;gap:8px;margin:9px 0}#mixer input{flex:1;min-width:50px;accent-color:#83c9b0}#mixer output{width:36px;text-align:right;font-size:12px}#mixer summary{cursor:pointer;text-align:center}#mixer button{font-size:13px;padding:5px 12px}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body>
-<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.14</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
+<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.15</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
 <div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · E — взаимодействие · Esc — пауза</small><div id="mixer"><label>Громкость <input type="range" min="0" max="100" value="65" id="master"><output>65%</output></label></div></section></div>
 <script type="module">
 import * as T from 'three';
 const scene=new T.Scene();scene.background=new T.Color(0x9bd8f2);scene.fog=new T.FogExp2(0x9bd8f2,.008);
 const camera=new T.PerspectiveCamera(75,innerWidth/innerHeight,.05,250);camera.rotation.order='YXZ';
-const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(renderer.domElement);
-scene.add(new T.HemisphereLight(0xfff2d5,0x829dc0,2.1));const sun=new T.DirectionalLight(0xfff0d1,2.3);sun.position.set(12,24,9);scene.add(sun);
+const renderer=new T.WebGLRenderer({antialias:true});renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(renderer.domElement);
+scene.add(new T.HemisphereLight(0xfff2d5,0x829dc0,2.1));const sun=new T.DirectionalLight(0xfff0d1,2.3);sun.position.set(12,24,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:65});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.035;sun.shadow.radius=3;scene.add(sun);
 let seed=1234;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 const mats={};function mat(c){return mats[c]??(mats[c]=new T.MeshStandardMaterial({color:c,flatShading:true,side:T.DoubleSide}))}
-function mesh(g,c,x,y,z){let m=new T.Mesh(g,typeof c==='number'?mat(c):c);m.position.set(x,y,z);scene.add(m);return m}
+function mesh(g,c,x,y,z){let m=new T.Mesh(g,typeof c==='number'?mat(c):c);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function box(x,y,z,a,b,c,col){return mesh(new T.BoxGeometry(a,b,c),col,x,y,z)}
 function cone(x,y,z,r,h,col,n=7,r2=0){return mesh(new T.CylinderGeometry(r2,r,h,n),col,x,y,z)}
 const grass=0x75b94f,rock=0x766c69,wood=0x9b6039;
@@ -23,11 +23,11 @@ triangles(side,rock);
 const shore=[];for(let i=0;i<32;i++){let a=i*2*Math.PI/32;shore.push([3+4*Math.cos(a),1+2.8*Math.sin(a)])}
 const land=new T.Shape();edge.forEach(([x,z],i)=>i?land.lineTo(x,-z):land.moveTo(x,-z));land.closePath();
 const hole=new T.Path();shore.forEach(([x,z],i)=>i?hole.lineTo(x,-z):hole.moveTo(x,-z));hole.closePath();land.holes.push(hole);
-const ground=mesh(new T.ShapeGeometry(land),grass,0,0,0);ground.rotation.x=-Math.PI/2;
+const ground=mesh(new T.ShapeGeometry(land),grass,0,0,0);ground.rotation.x=-Math.PI/2;ground.castShadow=false;
 let bank=[];for(let i=0;i<32;i++){let [x,z]=shore[i],[u,v]=shore[(i+1)%32];let p=[3+(x-3)*.84,-.85,1+(z-1)*.84],q=[3+(u-3)*.84,-.85,1+(v-1)*.84];bank.push([x,0,z],[u,0,v],p,[u,0,v],q,p,[3,-.85,1],p,q)}
 triangles(bank,0x92816b);
 const waterMat=new T.MeshStandardMaterial({color:0x42b9d5,transparent:true,opacity:.72,roughness:.25,side:T.DoubleSide,depthWrite:false});
-const pond=mesh(new T.CircleGeometry(1,32),waterMat,3,-.18,1);pond.rotation.x=-Math.PI/2;pond.scale.set(3.88,2.72,1);
+const pond=mesh(new T.CircleGeometry(1,32),waterMat,3,-.18,1);pond.castShadow=false;pond.rotation.x=-Math.PI/2;pond.scale.set(3.88,2.72,1);
 for(let i=0;i<25;i++){let a=i*Math.PI*2/25;let x=3+4.1*Math.cos(a),z=1+2.9*Math.sin(a);let m=mesh(new T.DodecahedronGeometry(.28+rand()*.22),0x92928a,x,.1,z);m.scale.y=.55}
 for(let i=0;i<13;i++)box(3,.19+Math.sin(i/12*Math.PI)*.17,-2.3+i*.55,1.35,.17,.51,wood);
 for(let s of [-1,1]){for(let i=0;i<5;i++){let z=-2.3+i*1.65;box(3+s*.65,.58,z,.1,1.05,.1,wood)}box(3+s*.65,1.02,1,.09,.09,6.6,wood)}
@@ -42,7 +42,7 @@ for(let i=0;i<3;i++){let m=box(fireX,.15,fireZ,1.05,.18,.2,0x69402c);m.rotation.
 // Low-poly summer folding chair facing the campfire
 const chair=new T.Group();scene.add(chair);chair.position.set(-5.9,0,-2.8);solid(-5.9,-2.8,.57);chair.rotation.y=Math.atan2(fireX+5.9,fireZ+2.8);
 const frameCol=0xc4c9c7, fabric=0x44a9c5, stripe=0xffdb82;
-function chairBox(x,y,z,a,b,c,col){const m=new T.Mesh(new T.BoxGeometry(a,b,c),mat(col));m.position.set(x,y,z);chair.add(m);return m}
+function chairBox(x,y,z,a,b,c,col){const m=new T.Mesh(new T.BoxGeometry(a,b,c),mat(col));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;chair.add(m);return m}
 function chairRod(a,b){const p=new T.Vector3(...a),q=new T.Vector3(...b),d=q.clone().sub(p);const m=new T.Mesh(new T.CylinderGeometry(.035,.035,d.length(),7),mat(frameCol));m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());chair.add(m)}
 for(const x of [-.42,.42]){
  chairRod([x,.04,-.48],[x,.58,.4]);chairRod([x,.04,.48],[x,.58,-.4]);
@@ -53,8 +53,8 @@ chairBox(0,.55,0,.8,.08,.8,fabric);
 const back=chairBox(0,.99,-.52,.8,.85,.07,fabric);back.rotation.x=-.28;
 for(const x of [-.24,0,.24]){chairBox(x,.595,0,.08,.012,.76,stripe);const b=chairBox(x,.99,-.477,.08,.8,.012,stripe);b.rotation.x=-.28}
 const flames=[];const glow=new T.PointLight(0xff7822,12,8);glow.position.set(fireX,1,fireZ);scene.add(glow);
-for(let i=0;i<7;i++){let m=cone(fireX+(rand()-.5)*.45,.65,fireZ+(rand()-.5)*.4,.22+rand()*.14,.8+rand()*.5,new T.MeshBasicMaterial({color:i%2?0xffb52c:0xff6122}),5);flames.push(m)}
-const sparks=[];for(let i=0;i<24;i++){let m=mesh(new T.SphereGeometry(.035,5,4),new T.MeshBasicMaterial({color:0xffb64a}),fireX,0,fireZ);sparks.push({m,phase:rand(),dx:(rand()-.5)*1.3,dz:(rand()-.5)*1.3})}
+for(let i=0;i<7;i++){let m=cone(fireX+(rand()-.5)*.45,.65,fireZ+(rand()-.5)*.4,.22+rand()*.14,.8+rand()*.5,new T.MeshBasicMaterial({color:i%2?0xffb52c:0xff6122}),5);m.castShadow=false;flames.push(m)}
+const sparks=[];for(let i=0;i<24;i++){let m=mesh(new T.SphereGeometry(.035,5,4),new T.MeshBasicMaterial({color:0xffb64a}),fireX,0,fireZ);m.castShadow=false;sparks.push({m,phase:rand(),dx:(rand()-.5)*1.3,dz:(rand()-.5)*1.3})}
 // Drifting low-poly clouds around and beneath the island
 const clouds=[];
 const cloudMat=new T.MeshStandardMaterial({color:0xffffff,flatShading:true,roughness:1});
