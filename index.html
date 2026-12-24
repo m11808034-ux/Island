@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Island — floating island</title>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9bd8f2;font:16px system-ui;color:white}canvas{display:block}#hud{position:fixed;top:14px;left:16px;text-shadow:0 1px 4px #234;pointer-events:none}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}#menu{position:fixed;inset:0;display:grid;place-items:center;background:#12233588}section{padding:28px;background:#20384eeb;border-radius:18px;text-align:center;max-width:90vw}button{padding:12px 24px;border:0;border-radius:10px;font-size:16px;cursor:pointer;margin:5px}small{display:block;opacity:.85;margin:10px}#full{position:fixed;right:12px;top:12px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body>
+<div id="hud">Island · 3D</div><div id="cross">+</div><button id="full">На весь экран</button>
+<div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · Esc — пауза</small></section></div>
+<script type="module">
+import * as T from 'three';
+const scene=new T.Scene();scene.background=new T.Color(0x9bd8f2);scene.fog=new T.FogExp2(0x9bd8f2,.008);
+const camera=new T.PerspectiveCamera(75,innerWidth/innerHeight,.05,250);camera.rotation.order='YXZ';
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(renderer.domElement);
+scene.add(new T.HemisphereLight(0xfff2d5,0x829dc0,2.1));const sun=new T.DirectionalLight(0xfff0d1,2.3);sun.position.set(12,24,9);scene.add(sun);
+let seed=1234;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+const mats={};function mat(c){return mats[c]??(mats[c]=new T.MeshStandardMaterial({color:c,flatShading:true,side:T.DoubleSide}))}
+function mesh(g,c,x,y,z){let m=new T.Mesh(g,typeof c==='number'?mat(c):c);m.position.set(x,y,z);scene.add(m);return m}
+function box(x,y,z,a,b,c,col){return mesh(new T.BoxGeometry(a,b,c),col,x,y,z)}
+function cone(x,y,z,r,h,col,n=7,r2=0){return mesh(new T.CylinderGeometry(r2,r,h,n),col,x,y,z)}
+const grass=0x75b94f,rock=0x766c69,wood=0x9b6039;
+const N=24,edge=[];for(let i=0;i<N;i++){let a=i*2*Math.PI/N,r=13+rand()*2;edge.push([Math.cos(a)*r,Math.sin(a)*r*.82])}
+function triangles(verts,col){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts.flat(),3));g.computeVertexNormals();return mesh(g,col,0,0,0)}
+let top=[],side=[];for(let i=0;i<N;i++){let [x,z]=edge[i],[u,v]=edge[(i+1)%N];top.push([0,0,0],[u,0,v],[x,0,z]);let p=[x*.92,-2-rand(),z*.92],q=[u*.92,-2.5,v*.92];side.push([x,0,z],[u,0,v],p,[u,0,v],q,p,p,q,[0,-11,0])}
+triangles(top,grass);triangles(side,rock);
+const pond=mesh(new T.CircleGeometry(1,32),0x51b9dc,3,.025,1);pond.rotation.x=-Math.PI/2;pond.scale.set(4,2.8,1);
+for(let i=0;i<25;i++){let a=i*Math.PI*2/25;let x=3+4.1*Math.cos(a),z=1+2.9*Math.sin(a);let m=mesh(new T.DodecahedronGeometry(.28+rand()*.22),0x92928a,x,.1,z);m.scale.y=.55}
+for(let i=0;i<13;i++)box(3,.19+Math.sin(i/12*Math.PI)*.17,-2.3+i*.55,1.35,.17,.51,wood);
+for(let s of [-1,1]){for(let i=0;i<5;i++){let z=-2.3+i*1.65;box(3+s*.65,.58,z,.1,1.05,.1,wood)}box(3+s*.65,1.02,1,.09,.09,6.6,wood)}
+function tree(x,z){cone(x,1,z,.23,2,wood,7,.16);for(let i=0;i<3;i++){let m=mesh(new T.IcosahedronGeometry(1.45-i*.22,0),[0x428e46,0x5ca749,0x72b94f][i],x+(rand()-.5)*.4,2.1+i*.7,z);m.scale.y=.9}}
+[[-9,-3],[-7,-6],[-3,-8],[2,-8],[8,-5],[10,0],[8,6],[-8,5],[-3,8]].forEach(p=>tree(...p));
+for(let i=0;i<85;i++){let x=(rand()-.5)*22,z=(rand()-.5)*17;if(x*x/130+z*z/80>1||((x-3)/4.5)**2+((z-1)/3.3)**2<1)continue;let c=[0xffcc48,0xff7897,0xb59aff,0xffffff][i%4];cone(x,.13,z,.025,.26,0x468f38,4);mesh(new T.IcosahedronGeometry(.12),c,x,.28,z)}
+box(-6,.48,2,1,.95,1,wood);cone(-7,.24,-1,.55,.48,wood,9,.5);
+const fireX=-4,fireZ=-2;
+for(let i=0;i<10;i++){let a=i*2*Math.PI/10;mesh(new T.DodecahedronGeometry(.23),0x88847e,fireX+Math.cos(a)*.75,.15,fireZ+Math.sin(a)*.75)}
+for(let i=0;i<3;i++){let m=box(fireX,.15,fireZ,1.05,.18,.2,0x69402c);m.rotation.y=i*Math.PI/3}
+const flames=[];const glow=new T.PointLight(0xff7822,12,8);glow.position.set(fireX,1,fireZ);scene.add(glow);
+for(let i=0;i<7;i++){let m=cone(fireX+(rand()-.5)*.45,.65,fireZ+(rand()-.5)*.4,.22+rand()*.14,.8+rand()*.5,new T.MeshBasicMaterial({color:i%2?0xffb52c:0xff6122}),5);flames.push(m)}
+const sparks=[];for(let i=0;i<24;i++){let m=mesh(new T.SphereGeometry(.035,5,4),new T.MeshBasicMaterial({color:0xffb64a}),fireX,0,fireZ);sparks.push({m,phase:rand(),dx:(rand()-.5)*1.3,dz:(rand()-.5)*1.3})}
+const keys={};let yaw=0,pitch=0,x=-1,z=5,y=0,vy=0,active=false;
+const menu=document.querySelector('#menu');function start(){renderer.domElement.requestPointerLock?.()}
+document.querySelector('#play').onclick=start;document.querySelector('#full').onclick=()=>document.documentElement.requestFullscreen?.();
+document.addEventListener('pointerlockchange',()=>{active=document.pointerLockElement===renderer.domElement;menu.style.display=active?'none':'grid';if(!active)for(let k in keys)keys[k]=false});
+document.addEventListener('pointerlockerror',()=>{menu.style.display='grid';document.querySelector('#play').textContent='Повторить запуск'});
+document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.002;pitch=Math.max(-1.48,Math.min(1.48,pitch-e.movementY*.002))}});
+addEventListener('keydown',e=>{keys[e.code]=true;if(active&&e.code==='Space'){e.preventDefault();if(y<=0)vy=5.2}});addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+let last=performance.now();function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000;
+if(active){let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,s)||1,sp=(keys.ShiftLeft?6:3.5)*dt;let nx=x+(s*Math.cos(yaw)-f*Math.sin(yaw))*sp/len,nz=z+(-f*Math.cos(yaw)-s*Math.sin(yaw))*sp/len;if(nx*nx/145+nz*nz/95<1){x=nx;z=nz}vy-=13*dt;y=Math.max(0,y+vy*dt);if(y===0)vy=0}
+let bridge=(Math.abs(x-3)<.7&&z>=-2.6&&z<=4.6)? .28:0;
+camera.position.set(x,1.7+y+bridge,z);camera.rotation.set(pitch,yaw,0);
+flames.forEach((m,i)=>{m.scale.set(1+.15*Math.sin(t*7+i),1+.22*Math.sin(t*9+i*2),1);m.rotation.z=.13*Math.sin(t*5+i)});
+glow.intensity=11+2*Math.sin(t*11)+Math.sin(t*19);
+sparks.forEach(({m,phase,dx,dz})=>{let p=(t*.55+phase)%1;m.position.set(fireX+dx*p,.5+p*1.8,fireZ+dz*p);m.scale.setScalar(1-p)});
+renderer.render(scene,camera)}requestAnimationFrame(frame);
+</script></body></html>
