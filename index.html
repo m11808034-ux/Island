@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Island — floating island</title>
 <style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9bd8f2;font:16px system-ui;color:white}canvas{display:block}#hud{position:fixed;top:14px;left:16px;text-shadow:0 1px 4px #234;pointer-events:none}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}#menu{position:fixed;inset:0;display:grid;place-items:center;background:#12233588}section{padding:28px;background:#20384eeb;border-radius:18px;text-align:center;max-width:90vw}button{padding:12px 24px;border:0;border-radius:10px;font-size:16px;cursor:pointer;margin:5px}small{display:block;opacity:.85;margin:10px}#full{position:fixed;right:12px;top:12px}#version{position:fixed;right:14px;bottom:12px;z-index:10;font:13px system-ui;color:#fff;opacity:.85;text-shadow:0 1px 4px #20384e;pointer-events:none}#interact{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);background:#172b3bd9;color:white;padding:8px 14px;border-radius:9px;display:none;pointer-events:none;font-size:15px;white-space:nowrap}#interact kbd{background:#fff;color:#20384e;padding:2px 7px;border-radius:4px;font-weight:bold}#controls{position:fixed;left:14px;bottom:12px;z-index:5;pointer-events:none;background:rgba(20,35,42,.22);border:0;border-radius:8px;padding:7px 10px;color:rgba(255,255,255,.72);font:11px/1.35 system-ui;text-shadow:0 1px 3px #172b3b88;display:none}body.playing #controls{display:block}#controls .keys{display:flex;gap:3px;align-items:center;margin:2px 0}#controls kbd{font:600 10px system-ui;background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:1px 4px;min-width:16px;text-align:center;display:inline-block}#controls span{margin-left:3px}#controls strong{display:block;margin-bottom:3px;font-weight:500;opacity:.8}#mixer{margin:18px auto 4px;max-width:270px;text-align:left;font-size:14px}#mixer label{display:flex;align-items:center;gap:8px;margin:9px 0}#mixer input{flex:1;min-width:50px;accent-color:#83c9b0}#mixer output{width:36px;text-align:right;font-size:12px}#mixer summary{cursor:pointer;text-align:center}#mixer button{font-size:13px;padding:5px 12px}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body>
-<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.16</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
+<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.17</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
 <div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · E — взаимодействие · Esc — пауза</small><div id="mixer"><label>Громкость <input type="range" min="0" max="100" value="65" id="master"><output>65%</output></label></div></section></div>
 <script type="module">
 import * as T from 'three';
@@ -45,7 +45,46 @@ const obstacles=[];function solid(x,z,r){obstacles.push({x,z,r})}
 function tree(x,z){solid(x,z,.27);cone(x,1,z,.23,2,wood,7,.16);for(let i=0;i<3;i++){let m=mesh(new T.IcosahedronGeometry(1.45-i*.22,0),[0x428e46,0x5ca749,0x72b94f][i],x+(rand()-.5)*.4,2.1+i*.7,z);m.scale.y=.9}}
 [[-9,-3],[-7,-6],[-3,-8],[2,-8],[8,-5],[10,0],[8,6],[-8,5],[-3,8]].forEach(p=>tree(...p));
 for(let i=0;i<85;i++){let x=(rand()-.5)*22,z=(rand()-.5)*17;if(x*x/130+z*z/80>1||((x-3)/4.5)**2+((z-1)/3.3)**2<1)continue;let c=[0xffcc48,0xff7897,0xb59aff,0xffffff][i%4];cone(x,.13,z,.025,.26,0x468f38,4);mesh(new T.IcosahedronGeometry(.12),c,x,.28,z)}
-solid(-6,2,.71);solid(-7,-1,.55);box(-6,.48,2,1,.95,1,wood);cone(-7,.24,-1,.55,.48,wood,9,.5);
+solid(-6,2,.71);solid(-7,-1,.55);// Timber crate: recessed planks, raised framing and iron fasteners.
+const crateX=-6,crateZ=2;
+const timber=[0x986039,0xa86d43,0xb47a4e,0x925832,0xad7247];
+const trim=0x774827,iron=0x45413c;
+box(crateX,.47,crateZ,.88,.86,.88,0x684128);
+for(let i=0;i<5;i++){
+ const h=.105+i*.18;
+ for(const sign of [-1,1]){
+  box(crateX,h,crateZ+sign*.46,.91,.165,.075,timber[(i+(sign>0?0:2))%5]);
+  box(crateX+sign*.46,h,crateZ,.075,.165,.91,timber[(i+2)%5]);
+ }
+ box(crateX-.4+i*.2,.925,crateZ,.19,.075,.96,timber[(i+1)%5]);
+}
+for(const sx of [-1,1])for(const sz of [-1,1]){
+ box(crateX+sx*.45,.49,crateZ+sz*.45,.13,.98,.13,trim);
+}
+for(const sign of [-1,1]){
+ for(const h of [.12,.87]){
+  box(crateX,h,crateZ+sign*.51,1.03,.12,.08,trim);
+  box(crateX+sign*.51,h,crateZ,.08,.12,1.03,trim);
+ }
+ const brace=box(crateX,.49,crateZ+sign*.515,.105,1.04,.065,0x895330);
+ brace.rotation.z=-Math.PI/4;
+ const sideBrace=box(crateX+sign*.515,.49,crateZ,.065,1.04,.105,0x895330);
+ sideBrace.rotation.x=Math.PI/4;
+ for(const dx of [-.43,.43])for(const h of [.12,.87]){
+  const nail=mesh(new T.SphereGeometry(.027,7,5),iron,crateX+dx,h,crateZ+sign*.558);
+  nail.scale.z=.35;
+ }
+}
+// Fine wood-grain streaks on the exposed plank faces.
+const grainMat=new T.MeshStandardMaterial({color:0x684026,roughness:1});
+for(const sign of [-1,1])for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+ const h=.105+i*.18+(j-1)*.038;
+ const off=(j-1)*.19;
+ const g=box(crateX+off,h,crateZ+sign*.499,.19,.009,.002,grainMat);
+ g.rotation.z=(j-1)*.025;
+ box(crateX+sign*.499,h,crateZ+off,.002,.009,.19,grainMat);
+}
+cone(-7,.24,-1,.55,.48,wood,9,.5);
 const fireX=-4,fireZ=-2;solid(fireX,fireZ,.92);
 for(let i=0;i<10;i++){let a=i*2*Math.PI/10;mesh(new T.DodecahedronGeometry(.23),0x88847e,fireX+Math.cos(a)*.75,.15,fireZ+Math.sin(a)*.75)}
 for(let i=0;i<3;i++){let m=box(fireX,.15,fireZ,1.05,.18,.2,0x69402c);m.rotation.y=i*Math.PI/3}
