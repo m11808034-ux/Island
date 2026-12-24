@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Island — floating island</title>
-<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9bd8f2;font:16px system-ui;color:white}canvas{display:block}#hud{position:fixed;top:14px;left:16px;text-shadow:0 1px 4px #234;pointer-events:none}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}#menu{position:fixed;inset:0;display:grid;place-items:center;background:#12233588}section{padding:28px;background:#20384eeb;border-radius:18px;text-align:center;max-width:90vw}button{padding:12px 24px;border:0;border-radius:10px;font-size:16px;cursor:pointer;margin:5px}small{display:block;opacity:.85;margin:10px}#full{position:fixed;right:12px;top:12px}#version{position:fixed;right:14px;bottom:12px;z-index:10;font:13px system-ui;color:#fff;opacity:.85;text-shadow:0 1px 4px #20384e;pointer-events:none}#interact{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);background:#172b3bd9;color:white;padding:8px 14px;border-radius:9px;display:none;pointer-events:none;font-size:15px;white-space:nowrap}#interact kbd{background:#fff;color:#20384e;padding:2px 7px;border-radius:4px;font-weight:bold}#controls{position:fixed;left:14px;bottom:12px;z-index:5;pointer-events:none;background:rgba(20,35,42,.22);border:0;border-radius:8px;padding:7px 10px;color:rgba(255,255,255,.72);font:11px/1.35 system-ui;text-shadow:0 1px 3px #172b3b88;display:none}body.playing #controls{display:block}#controls .keys{display:flex;gap:3px;align-items:center;margin:2px 0}#controls kbd{font:600 10px system-ui;background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:1px 4px;min-width:16px;text-align:center;display:inline-block}#controls span{margin-left:3px}#controls strong{display:block;margin-bottom:3px;font-weight:500;opacity:.8}</style>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9bd8f2;font:16px system-ui;color:white}canvas{display:block}#hud{position:fixed;top:14px;left:16px;text-shadow:0 1px 4px #234;pointer-events:none}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}#menu{position:fixed;inset:0;display:grid;place-items:center;background:#12233588}section{padding:28px;background:#20384eeb;border-radius:18px;text-align:center;max-width:90vw}button{padding:12px 24px;border:0;border-radius:10px;font-size:16px;cursor:pointer;margin:5px}small{display:block;opacity:.85;margin:10px}#full{position:fixed;right:12px;top:12px}#version{position:fixed;right:14px;bottom:12px;z-index:10;font:13px system-ui;color:#fff;opacity:.85;text-shadow:0 1px 4px #20384e;pointer-events:none}#interact{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);background:#172b3bd9;color:white;padding:8px 14px;border-radius:9px;display:none;pointer-events:none;font-size:15px;white-space:nowrap}#interact kbd{background:#fff;color:#20384e;padding:2px 7px;border-radius:4px;font-weight:bold}#controls{position:fixed;left:14px;bottom:12px;z-index:5;pointer-events:none;background:rgba(20,35,42,.22);border:0;border-radius:8px;padding:7px 10px;color:rgba(255,255,255,.72);font:11px/1.35 system-ui;text-shadow:0 1px 3px #172b3b88;display:none}body.playing #controls{display:block}#controls .keys{display:flex;gap:3px;align-items:center;margin:2px 0}#controls kbd{font:600 10px system-ui;background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:1px 4px;min-width:16px;text-align:center;display:inline-block}#controls span{margin-left:3px}#controls strong{display:block;margin-bottom:3px;font-weight:500;opacity:.8}#mixer{margin:18px auto 4px;max-width:270px;text-align:left;font-size:14px}#mixer label{display:flex;align-items:center;gap:8px;margin:9px 0}#mixer input{flex:1;min-width:50px;accent-color:#83c9b0}#mixer output{width:36px;text-align:right;font-size:12px}#mixer summary{cursor:pointer;text-align:center}#mixer button{font-size:13px;padding:5px 12px}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body>
-<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.10</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
-<div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · E — взаимодействие · Esc — пауза</small></section></div>
+<div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="version">Island · v0.1.11</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
+<div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · E — взаимодействие · Esc — пауза</small><details id="mixer"><summary>Микшер звука</summary><label>Общая <input type="range" min="0" max="100" value="65" id="master"><output></output></label><label>Костёр <input type="range" min="0" max="100" value="65" id="fireVol"><output></output></label><label>Птицы <input type="range" min="0" max="100" value="55" id="birdVol"><output></output></label><button id="mute">Выключить звук</button></details></section></div>
 <script type="module">
 import * as T from 'three';
 const scene=new T.Scene();scene.background=new T.Color(0x9bd8f2);scene.fog=new T.FogExp2(0x9bd8f2,.008);
@@ -130,9 +130,65 @@ function interact(){
   noticeUntil=performance.now()+1800;
  }
 }
-const menu=document.querySelector('#menu');function start(){renderer.domElement.requestPointerLock?.()}
+// Procedural ambience: fire noise, crackles and bird calls.
+let audio=null,masterGain,fireGain,birdGain,firePan,noiseSource,ambienceTimer,muted=false;
+const levels={master:.65,fireVol:.65,birdVol:.55};
+function mix(){
+ for(const id of Object.keys(levels)){const el=document.getElementById(id);levels[id]=Number(el.value)/100;el.nextElementSibling.textContent=el.value+'%'}
+ if(audio){const t=audio.currentTime;masterGain.gain.setTargetAtTime(muted||!active?0:levels.master,t,.08);fireGain.gain.setTargetAtTime(levels.fireVol,t,.08);birdGain.gain.setTargetAtTime(levels.birdVol,t,.08)}
+}
+for(const id of Object.keys(levels))document.getElementById(id).addEventListener('input',mix);
+document.getElementById('mute').onclick=()=>{muted=!muted;document.getElementById('mute').textContent=muted?'Включить звук':'Выключить звук';mix()};
+function initAudio(){
+ if(audio){audio.resume().catch(()=>{});return}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{
+ audio=new AC();masterGain=audio.createGain();masterGain.gain.value=0;masterGain.connect(audio.destination);
+ fireGain=audio.createGain();fireGain.connect(masterGain);birdGain=audio.createGain();birdGain.connect(masterGain);
+ firePan=audio.createStereoPanner?audio.createStereoPanner():audio.createGain();firePan.connect(fireGain);
+ const buf=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),data=buf.getChannelData(0);let last=0;
+ for(let i=0;i<data.length;i++){last=(last+.025*(Math.random()*2-1))/1.025;data[i]=last*3}
+ noiseSource=audio.createBufferSource();noiseSource.buffer=buf;noiseSource.loop=true;
+ const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=900;
+ const g=audio.createGain();g.gain.value=.45;noiseSource.connect(filter);filter.connect(g);g.connect(firePan);noiseSource.start();
+ mix();scheduleAmbience();
+ }catch(e){console.warn('Audio unavailable',e)}
+}
+function crackle(){
+ const t=audio.currentTime,d=.025+Math.random()*.065;
+ const b=audio.createBuffer(1,Math.ceil(audio.sampleRate*d),audio.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);
+ const src=audio.createBufferSource();src.buffer=b;const f=audio.createBiquadFilter();f.type='highpass';f.frequency.value=650+Math.random()*1200;
+ const g=audio.createGain();g.gain.value=.08+Math.random()*.22;src.connect(f);f.connect(g);g.connect(firePan);src.start(t);src.onended=()=>{src.disconnect();f.disconnect();g.disconnect()};
+}
+function birdCall(){
+ const t=audio.currentTime,base=1800+Math.random()*900;
+ const pan=audio.createStereoPanner?audio.createStereoPanner():audio.createGain();if(pan.pan)pan.pan.value=Math.random()*1.6-.8;pan.connect(birdGain);
+ const count=2+Math.floor(Math.random()*3);
+ for(let i=0;i<count;i++){
+ const start=t+i*.16,osc=audio.createOscillator(),g=audio.createGain();osc.type='sine';
+ osc.frequency.setValueAtTime(base,start);osc.frequency.exponentialRampToValueAtTime(base*1.35,start+.055);osc.frequency.exponentialRampToValueAtTime(base*.92,start+.13);
+ g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(.055,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+.14);
+ osc.connect(g);g.connect(pan);osc.start(start);osc.stop(start+.15);osc.onended=()=>{osc.disconnect();g.disconnect();if(i===count-1)pan.disconnect()};
+ }
+}
+let nextCrackle=0,nextBird=0;
+function scheduleAmbience(){
+ if(!audio)return;
+ const t=audio.currentTime;
+ if(active&&!muted){
+ if(t>=nextCrackle){crackle();nextCrackle=t+.08+Math.random()*.32}
+ if(t>=nextBird){birdCall();nextBird=t+2+Math.random()*5}
+ const dist=Math.hypot(x-fireX,z-fireZ);
+ fireGain.gain.setTargetAtTime(levels.fireVol*Math.min(1,1.8/(.7+dist)),t,.15);
+ if(firePan.pan)firePan.pan.setTargetAtTime(Math.max(-1,Math.min(1,((fireX-x)*Math.cos(yaw)-(fireZ-z)*Math.sin(yaw))/4)),t,.15);
+ }
+ ambienceTimer=setTimeout(scheduleAmbience,120);
+}
+mix();
+const menu=document.querySelector('#menu');function start(){initAudio();renderer.domElement.requestPointerLock?.()}
 document.querySelector('#play').onclick=start;document.querySelector('#full').onclick=()=>document.documentElement.requestFullscreen?.();
-document.addEventListener('pointerlockchange',()=>{active=document.pointerLockElement===renderer.domElement;document.body.classList.toggle('playing',active);menu.style.display=active?'none':'grid';if(!active)for(let k in keys)keys[k]=false});
+document.addEventListener('pointerlockchange',()=>{active=document.pointerLockElement===renderer.domElement;document.body.classList.toggle('playing',active);mix();menu.style.display=active?'none':'grid';if(!active)for(let k in keys)keys[k]=false});
 document.addEventListener('pointerlockerror',()=>{menu.style.display='grid';document.querySelector('#play').textContent='Повторить запуск'});
 document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.002;pitch=Math.max(-1.48,Math.min(1.48,pitch-e.movementY*.002))}});
 addEventListener('keydown',e=>{keys[e.code]=true;if(active&&e.code==='KeyE'&&!e.repeat){e.preventDefault();interact()}if(active&&!seated&&e.code==='Space'){e.preventDefault();if(y<=0)vy=5.2}});addEventListener('keyup',e=>keys[e.code]=false);
