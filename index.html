@@ -14,19 +14,19 @@
 @media(max-width:600px){#stats{width:calc(100vw - 24px);gap:5px}#stats .stat{padding:7px 6px;gap:5px;border-radius:12px}#stats .stat svg{width:19px;height:19px}#stats .statlabel{font-size:10px}#stats .percent{font-size:9px}}
 #fps{position:fixed;top:14px;right:16px;z-index:20;pointer-events:none;background:rgba(20,35,42,.55);color:#fff;border-radius:8px;padding:5px 10px;font:600 14px system-ui;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #20384e}#full{top:48px}#inventory .slot{position:relative;cursor:pointer;user-select:none}#inventory .slot.chosen{outline:2px solid #e8c67a}#inventory .mush{font-size:23px}#inventory .qty{position:absolute;right:4px;bottom:2px;color:white;font-size:12px}#inventory .trashline{display:flex;align-items:center;gap:12px;margin:12px 0}#trash{width:64px;height:64px;flex:none;border:1px dashed #e2a39b;border-radius:9px;display:grid;place-items:center;cursor:pointer;font-size:22px;background:#a44b4933}#trash small{margin:0;font-size:12px}#inventory .trashline small{margin:3px 0;font-size:11px}#inventory button{padding:6px 10px;font-size:13px}#inventory button:disabled{opacity:.45;cursor:default}#inventory #splitBox{padding:10px;background:#ffffff14;border-radius:8px}#splitNum{width:55px}#inventory [hidden]{display:none!important}#inventory .trash-check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:#e3e7d9;user-select:none;position:relative}#inventory .trash-check input{position:absolute;width:24px;height:24px;opacity:0;margin:0;cursor:pointer}#inventory .check-art{display:grid;place-items:center;width:23px;height:23px;flex:none;border:1px solid #a4b9a2a0;border-radius:7px;background:linear-gradient(145deg,#172e36,#31484b);box-shadow:inset 0 2px 4px #101f2780,0 1px 2px #10242c66;color:transparent;font-size:17px;font-weight:700;transition:background .16s,box-shadow .16s,transform .16s}#inventory .trash-check input:checked+.check-art{background:linear-gradient(145deg,#91c49c,#538b72);border-color:#b9d8b1;color:#f5ffe7;box-shadow:0 0 9px #9dc99c55,inset 0 1px 2px #e4f6c355;transform:scale(1.04)}#inventory .trash-check input:focus-visible+.check-art{outline:2px solid #e8c67a;outline-offset:3px}#inventory .trash-check input:disabled~span{opacity:.48;cursor:default}#inventory .trash-check:hover input:not(:disabled)+.check-art{border-color:#c3d6af}#inventory #splitBox{position:fixed;z-index:25;width:142px;padding:10px 12px;background:linear-gradient(150deg,#354d51,#20383e);border:1px solid #a6bda46b;border-radius:13px;box-shadow:0 6px 20px #10242c88;color:#edf2dc;text-align:center}#splitBox:after{content:"";position:absolute;bottom:-6px;left:calc(50% - 5px);width:10px;height:10px;background:#293f43;transform:rotate(45deg);border-right:1px solid #a6bda46b;border-bottom:1px solid #a6bda46b}#splitBox .split-head{display:flex;align-items:center;justify-content:center;gap:8px;font-size:19px}#inventory #splitNum{width:100%;margin:8px 0;accent-color:#a2c89b;cursor:pointer}#splitBox .split-actions{display:flex;justify-content:center;gap:7px}#inventory #splitBox button{margin:0;padding:4px 13px;border-radius:8px;color:#e9efdc;background:#435b5b;font-size:17px}#inventory #splitBox #splitGo{background:#719b79;color:white}#inventory .trash-delete{display:inline-flex;align-items:center;gap:6px;margin:5px 0 0;padding:6px 11px;border:1px solid #e2a39b70;border-radius:8px;background:#a44b4928;color:#f2b6ad;font:500 13px system-ui;cursor:pointer}#inventory .trash-delete:hover:not(:disabled){background:#a44b494f;border-color:#e2a39b}#inventory .trash-delete:focus-visible{outline:2px solid #e2a39b;outline-offset:2px}#inventory .trash-delete:disabled{opacity:.4;cursor:default}#gatherBar{position:fixed;bottom:15%;left:50%;transform:translateX(-50%);width:170px;height:5px;border-radius:8px;background:#1e333b99;overflow:hidden;pointer-events:none;z-index:9}#gatherBar[hidden]{display:none}#gatherFill{height:100%;width:0;background:#c5dba6;border-radius:8px;box-shadow:0 0 8px #d1e8ac88}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script><style>#stamina{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:150px;height:5px;border-radius:8px;background:#20384e99;opacity:0;transition:opacity .25s;pointer-events:none}#staminaFill{height:100%;width:100%;background:#e8d5a1;border-radius:8px}body.playing #stamina.visible{opacity:1}</style><style>#itemActions[hidden]{display:none!important}#itemActions{position:fixed;z-index:26;display:flex;flex-direction:column;gap:6px;min-width:120px;padding:10px;background:#293f43;color:#edf2dc;border:1px solid #a6bda46b;border-radius:10px;box-shadow:0 6px 20px #10242c88;font:500 13px system-ui}#inventory #consumeItem{margin:0;background:#a8cd91;color:#20342c;border:0;border-radius:7px;cursor:pointer}</style></head><body>
-<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div id="itemActions" hidden><span id="itemName">Гриб</span><button id="consumeItem" type="button">Употребить</button></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>🍄</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v0.1.64</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
+<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div id="itemActions" hidden><span id="itemName">Гриб</span><button id="consumeItem" type="button">Употребить</button></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>🍄</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v0.1.65</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
 <div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · E — взаимодействие · R — инвентарь · Esc — пауза · P — продолжить</small><div id="mixer"><label>Громкость <input type="range" min="0" max="100" value="65" id="master"><output>65%</output></label></div></section></div>
 <script type="module">
 import * as T from 'three';
-const scene=new T.Scene();scene.background=new T.Color(0x9bd8f2);scene.fog=new T.FogExp2(0x9bd8f2,.008);
+const scene=new T.Scene();scene.background=new T.Color(0xb8cddd);scene.fog=new T.FogExp2(0x9bd8f2,.008);
 const camera=new T.PerspectiveCamera(75,innerWidth/innerHeight,.05,250);camera.rotation.order='YXZ';
 const renderer=new T.WebGLRenderer({antialias:true});renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(renderer.domElement);
 scene.add(new T.HemisphereLight(0xfff2d5,0x829dc0,2.1));const sun=new T.DirectionalLight(0xfff0d1,2.3);sun.position.set(12,24,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:65});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.035;sun.shadow.radius=3;scene.add(sun);
 // Visible sun, aligned with the directional light.
 const sunDirection=sun.position.clone().normalize();
-const sunDisc=new T.Mesh(new T.SphereGeometry(5,24,16),new T.MeshBasicMaterial({color:0xfff4ce,fog:false}));
+const sunDisc=new T.Mesh(new T.SphereGeometry(5,24,16),new T.MeshBasicMaterial({color:0xf3f4e8,fog:false}));
 sunDisc.position.copy(sunDirection).multiplyScalar(145);scene.add(sunDisc);
-const halo=new T.Sprite(new T.SpriteMaterial({color:0xffe6a1,transparent:true,opacity:.22,depthWrite:false,fog:false}));
+const halo=new T.Sprite(new T.SpriteMaterial({color:0xe5efff,transparent:true,opacity:.22,depthWrite:false,fog:false}));
 const haloCanvas=document.createElement('canvas');haloCanvas.width=128;haloCanvas.height=128;
 const hc=haloCanvas.getContext('2d'),hg=hc.createRadialGradient(64,64,5,64,64,64);
 hg.addColorStop(0,'rgba(255,244,198,0.9)');hg.addColorStop(.35,'rgba(255,226,155,0.5)');hg.addColorStop(1,'rgba(255,221,145,0)');
@@ -37,22 +37,22 @@ const mats={};function mat(c){return mats[c]??(mats[c]=new T.MeshStandardMateria
 function mesh(g,c,x,y,z){let m=new T.Mesh(g,typeof c==='number'?mat(c):c);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function box(x,y,z,a,b,c,col){return mesh(new T.BoxGeometry(a,b,c),col,x,y,z)}
 function cone(x,y,z,r,h,col,n=7,r2=0){return mesh(new T.CylinderGeometry(r2,r,h,n),col,x,y,z)}
-const grass=0x75b94f,rock=0x766c69,wood=0x9b6039;
+const grass=0xdce7ed,rock=0x766c69,wood=0x9b6039;
 // Shared, seamless meadow surface: fine grass, moss and dry earth flecks.
 function meadowTexture(){
  const c=document.createElement('canvas');c.width=c.height=512;
  const ctx=c.getContext('2d');let seed=67321;
  const n=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- ctx.fillStyle='#77984d';ctx.fillRect(0,0,512,512);
+ ctx.fillStyle='#e5edf2';ctx.fillRect(0,0,512,512);
  const wrap=(x,y,draw)=>{for(const dx of [-512,0,512])for(const dy of [-512,0,512])if(x+dx>=-35&&x+dx<=547&&y+dy>=-35&&y+dy<=547)draw(x+dx,y+dy)};
  for(let i=0;i<380;i++){
   const x=n()*512,y=n()*512,rad=8+n()*24;
-  const col=['#698843','#8ca85b','#a29b61','#72964c'][i%4];
-  wrap(x,y,(a,b)=>{const g=ctx.createRadialGradient(a,b,0,a,b,rad);g.addColorStop(0,col);g.addColorStop(1,'#77984d00');ctx.fillStyle=g;ctx.fillRect(a-rad,b-rad,rad*2,rad*2)});
+  const col=['#cbdce7','#f3f6f7','#d7e4eb','#dce8f0'][i%4];
+  wrap(x,y,(a,b)=>{const g=ctx.createRadialGradient(a,b,0,a,b,rad);g.addColorStop(0,col);g.addColorStop(1,'#e5edf200');ctx.fillStyle=g;ctx.fillRect(a-rad,b-rad,rad*2,rad*2)});
  }
  for(let i=0;i<19000;i++){
   const x=n()*512,y=n()*512,len=1+n()*4,slant=(n()-.5)*3;
-  ctx.strokeStyle=['#587a39','#a1b66b','#88a657','#6a8944','#b1ad75'][i%5];ctx.lineWidth=.6+n()*.8;
+  ctx.strokeStyle=['#d3e1eb','#f8fafb','#e7eef4','#c8dbe8','#e0e8ed'][i%5];ctx.lineWidth=.6+n()*.8;
   wrap(x,y,(a,b)=>{ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(a+slant,b-len);ctx.stroke()});
  }
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(.22,.22);t.anisotropy=4;return t;
@@ -84,7 +84,7 @@ const land=new T.Shape();edge.forEach(([x,z],i)=>i?land.lineTo(x,-z):land.moveTo
 const hole=new T.Path();shore.forEach(([x,z],i)=>i?hole.lineTo(x,-z):hole.moveTo(x,-z));hole.closePath();land.holes.push(hole);
 const ground=mesh(new T.ShapeGeometry(land),meadowMat,0,0,0);ground.rotation.x=-Math.PI/2;ground.castShadow=false;
 let bank=[];for(let i=0;i<32;i++){let [x,z]=shore[i],[u,v]=shore[(i+1)%32];let p=[3+(x-3)*.84,-.85,1+(z-1)*.84],q=[3+(u-3)*.84,-.85,1+(v-1)*.84];bank.push([x,0,z],[u,0,v],p,[u,0,v],q,p,[3,-.85,1],p,q)}
-triangles(bank,0x92816b);
+triangles(bank,0xb5c8d3);
 // Rolling terrain, distributed around the island.
 for(const [cx,cz,rx,rz] of hills){
  const verts=[],n=32,rings=12;
@@ -96,7 +96,7 @@ for(const [cx,cz,rx,rz] of hills){
  }
  const mound=triangles(verts,meadowMat);mound.castShadow=false;
 }
-const waterMat=new T.MeshStandardMaterial({color:0x42b9d5,transparent:true,opacity:.72,roughness:.25,side:T.DoubleSide,depthWrite:false});
+const waterMat=new T.MeshStandardMaterial({color:0x8bb8ce,transparent:true,opacity:.72,roughness:.25,side:T.DoubleSide,depthWrite:false});
 const pond=mesh(new T.CircleGeometry(1,32),waterMat,3,-.18,1);pond.castShadow=false;pond.rotation.x=-Math.PI/2;pond.scale.set(3.88,2.72,1);
 for(let i=0;i<25;i++){let a=i*Math.PI*2/25;let x=3+4.1*Math.cos(a),z=1+2.9*Math.sin(a);let m=mesh(new T.DodecahedronGeometry(.28+rand()*.22),0x92928a,x,.1,z);m.scale.y=.55}
 for(let i=0;i<13;i++)box(3,.19+Math.sin(i/12*Math.PI)*.17,-2.3+i*.55,1.35,.17,.51,wood);
@@ -129,41 +129,21 @@ function woodlandTexture(kind){
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;return tex;
 }
 const barkMat=new T.MeshStandardMaterial({map:woodlandTexture('bark'),roughness:1,flatShading:true});
-const leafMap=woodlandTexture('leaves');
-const crownMats=[0x63965a,0x78a961,0x8db76b,0xa0c578].map(color=>new T.MeshStandardMaterial({color,map:leafMap,roughness:1,flatShading:true}));
+const pineMats=[0x28594e,0x35685d,0x416f64,0x315e57].map(color=>new T.MeshStandardMaterial({color,roughness:1,flatShading:true}));
+const snowMat=new T.MeshStandardMaterial({color:0xe9f2f7,roughness:1,flatShading:true});
 function tree(x,z,scale=1){
- // Each tree has its own deterministic shape, independent of world generation.
  let seed=(Math.round(x*19337)^Math.round(z*73891)^48271)>>>0;
  const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- const y=hillHeight(x,z),type=Math.floor(r()*3);
- const height=(type===0?2.8+r()*.9:type===1?1.8+r()*.65:2.2+r()*.7)*scale;
- const spread=(type===0?.75+r()*.22:type===1?1.15+r()*.35:.9+r()*.35)*scale;
- const leanX=(r()-.5)*.45*scale,leanZ=(r()-.5)*.45*scale;
- const base=new T.Vector3(x,y,z),top=new T.Vector3(x+leanX,y+height,z+leanZ);
- function limb(a,b,baseR,tipR){
-  const d=b.clone().sub(a),m=mesh(new T.CylinderGeometry(tipR,baseR,d.length(),8),barkMat,0,0,0);
-  m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());
- }
- solid(x,z,.27*scale);
- limb(base,top,.25*scale,.11*scale);
- const phase=r()*Math.PI*2,branches=4+Math.floor(r()*4),tone=Math.floor(r()*3);
- function foliage(px,py,pz,size,sx,sy,sz,toneIndex){
-  const m=mesh(new T.IcosahedronGeometry(size,1),crownMats[toneIndex],px,py,pz);
-  m.scale.set(sx,sy,sz);m.rotation.set((r()-.5)*.3,r()*Math.PI*2,(r()-.5)*.25);
- }
- foliage(top.x,top.y+.45*scale,top.z,.88*scale,spread/scale,.95+r()*.45,spread/scale,tone+1);
- for(let j=0;j<branches;j++){
-  const a=phase+j*2.39996+(r()-.5)*.55,reach=spread*(.55+r()*.48);
-  const bx=x+leanX+Math.cos(a)*reach,bz=z+leanZ+Math.sin(a)*reach;
-  const by=y+height*(.72+r()*.35);
-  const origin=new T.Vector3(x+leanX*.65,y+height*(.52+r()*.2),z+leanZ*.65);
-  limb(origin,new T.Vector3(bx,by,bz),.095*scale,.035*scale);
-  const size=(.58+r()*.34)*scale;
-  foliage(bx,by+.18*scale,bz,size,.9+r()*.45,.75+r()*.5,.9+r()*.4,Math.min(3,Math.max(0,tone+Math.floor(r()*3)-1)));
-  if(r()<.7){
-   const aa=a+(r()-.5)*1.3;
-   foliage(bx+Math.cos(aa)*size*.65,by+.1*scale,bz+Math.sin(aa)*size*.65,size*.48,1,.8,1,tone);
-  }
+ const y=hillHeight(x,z),h=(3.1+r()*1.6)*scale,wide=(.85+r()*.4)*scale;
+ solid(x,z,.25*scale);
+ const trunk=mesh(new T.CylinderGeometry(.11*scale,.24*scale,h*.78,8),barkMat,x,y+h*.39,z);
+ const angle=r()*6.28,levels=5;
+ for(let j=0;j<levels;j++){
+  const t=j/(levels-1),radius=wide*(1-.72*t),height=h*(.34-.09*t),cy=y+h*(.27+.16*j);
+  const g=new T.ConeGeometry(radius,height,9,1);
+  const m=mesh(g,pineMats[Math.floor(r()*pineMats.length)],x,cy,z);m.rotation.y=angle+j*.4;
+  const cap=mesh(new T.ConeGeometry(radius*.77,height*.75,9,1),snowMat,x,cy+height*.14,z);
+  cap.rotation.y=m.rotation.y;
  }
 }
 const treeSites=[[-9,-3],[-7,-6],[-3,-8],[2,-8],[8,-5],[10,0],[8,6],[-8,5],[-3,8]];
@@ -238,26 +218,6 @@ for(const [x,z,r] of [[-5,-14,.85],[3.6,-15.5,.65],[-4.8,-16,.48],[4,-12.8,.5],[
  const m=mesh(new T.DodecahedronGeometry(r,0),0x858d83,x,y+r*.28,z);
  m.scale.set(1,.72,.83);m.rotation.y=x;solid(x,z,r*.65);
 }
-for(const [x,z] of [[-6,-12],[-5.7,-16],[4.8,-14],[3,-19],[-2,-20]]){
- if(!onIsland(x,z))continue;
- for(let j=0;j<3;j++){
-  const bx=x+(j-1)*.25,bz=z+(j===1?.06:0),radius=.42-j*.05;
-  const m=mesh(new T.IcosahedronGeometry(radius,0),[0x568b48,0x71a44e,0x87b65b][j],bx,hillHeight(bx,bz)+.12,bz);
-  m.scale.y=.8;
- }
-}
-// Scattered wildflower patches across the island.
-for(let patch=0;patch<32;patch++){
- const cx=(rand()-.5)*42,cz=(rand()-.5)*38;
- const color=[0xffcf75,0xf2a4a0,0xe7d9a1][patch%3];
- for(let i=0;i<7;i++){
-  const a=rand()*Math.PI*2,r=rand()*1.5,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;
-  if(!onIsland(x,z)||((x-3)/4.5)**2+((z-1)/3.3)**2<1||obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+.2))continue;
-  const y=hillHeight(x,z)+.02;
-  cone(x,y+.12,z,.022,.24,0x558d43,4);
-  mesh(new T.IcosahedronGeometry(.095),color,x,y+.25,z);
- }
-}
 // Drifting low-poly clouds around and beneath the island
 const clouds=[];
 const cloudMat=new T.MeshStandardMaterial({color:0xffffff,flatShading:true,roughness:1});
@@ -273,23 +233,6 @@ for(const [cx,cy,cz,scale] of [[-22,-3,-12,1.3],[19,-5,-16,1.4],[-18,-7,14,1.5],
  }
  clouds.push({group,x:cx,phase:rand()*6.28,speed:.12+rand()*.13});
 }
-// Instanced meadow tufts: three low-poly blades per tuft.
-const tuftGeo=new T.BufferGeometry();
-tuftGeo.setAttribute('position',new T.Float32BufferAttribute([
- -.09,0,0, -.025,0,0, -.12,.32,0,
- -.035,0,.025, .035,0,.025, .015,.42,.04,
- .035,0,-.025, .10,0,-.025, .15,.28,-.04
-],3));tuftGeo.computeVertexNormals();
-const tuftMat=new T.MeshStandardMaterial({color:0xffffff,side:T.DoubleSide,flatShading:true});
-const tufts=new T.InstancedMesh(tuftGeo,tuftMat,2200),dummy=new T.Object3D();
-let count=0;
-for(let i=0;i<2200;i++){
- const x=(rand()-.5)*46,z=(rand()-.5)*42;
- if(!onIsland(x,z)||((x-3)/4.5)**2+((z-1)/3.3)**2<1||obstacles.some(o=>(x-o.x)**2+(z-o.z)**2<(o.r+.25)**2))continue;
- dummy.position.set(x,hillHeight(x,z)+.02,z);dummy.rotation.y=rand()*Math.PI*2;dummy.scale.setScalar(.55+rand()*.65);dummy.updateMatrix();
- tufts.setMatrixAt(count,dummy.matrix);tufts.setColorAt(count,new T.Color([0x669f43,0x83bd50,0x58963e][i%3]));count++;
-}
-tufts.count=count;tufts.receiveShadow=true;scene.add(tufts);
 // Expanding rings on the pond surface, with staggered lifetimes.
 const ripples=[];
 const rippleMat=new T.MeshBasicMaterial({color:0xc2edf1,transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide});
@@ -299,19 +242,6 @@ for(let i=0;i<8;i++){
  const m=new T.Mesh(new T.RingGeometry(.96,1,32),mat);
  m.rotation.x=-Math.PI/2;m.position.set(3+Math.cos(a)*3.3*rr,-.165,1+Math.sin(a)*2.3*rr);scene.add(m);
  ripples.push({m,phase:i*.37});
-}
-const butterflies=[];
-const wingMats=[0xf2bc69,0xbca7ef,0xf5df9e].map(c=>new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));
-for(let i=0;i<9;i++){
- const bx=-9+(i*3.17%17),bz=-8+(i*4.31%14);
- if(!onIsland(bx,bz)||((bx-3)/4.8)**2+((bz-1)/3.6)**2<1)continue;
- const group=new T.Group();scene.add(group);const wings=[];
- for(const side of [-1,1]){
-  const pivot=new T.Group();group.add(pivot);
-  const wing=new T.Mesh(new T.SphereGeometry(1,6,4),wingMats[i%3]);
-  wing.scale.set(.075,.012,.095);wing.position.x=side*.075;pivot.add(wing);wings.push(pivot);
- }
- butterflies.push({group,wings,x:bx,z:bz,y:hillHeight(bx,bz)+.7,phase:i*1.73});
 }
 // Small, slowly drifting water glints.
 const glints=[];
@@ -682,10 +612,6 @@ const moving=active&&!seated&&(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD);
 if(moving&&y===0)walkPhase+=dt*(running?12:9);
 walkBob+=((moving&&y===0?Math.sin(walkPhase)*.028:0)-walkBob)*(1-Math.exp(-12*dt));
 camera.position.set(x,(seated?1.18:1.7)+y+viewFloor+walkBob,z);
-butterflies.forEach(({group,wings,x,z,y,phase})=>{
- const q=t*.8+phase;group.position.set(x+Math.sin(q)*.65,y+Math.sin(q*2.1)*.18,z+Math.cos(q*.83)*.55);
- group.rotation.y=q*.5;const flap=.25+.85*Math.sin(t*13+phase);wings[0].rotation.z=-flap;wings[1].rotation.z=flap;
-});
 ripples.forEach(({m,phase})=>{const p=(t*.24+phase)%1;const r=.04+p*.38;m.scale.set(r,r,1);m.material.opacity=.22*Math.sin(Math.PI*p)});
 glints.forEach(({m,x,phase})=>{m.position.x=x+Math.sin(t*.65+phase)*.09;m.scale.set(.18+.16*(.5+.5*Math.sin(t*1.2+phase)),.018,1)});
 camera.rotation.set(pitch,yaw,0);updateInteraction(now);updateGather(now);
