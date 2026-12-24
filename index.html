@@ -14,7 +14,7 @@
 @media(max-width:600px){#stats{width:calc(100vw - 24px);gap:5px}#stats .stat{padding:7px 6px;gap:5px;border-radius:12px}#stats .stat svg{width:19px;height:19px}#stats .statlabel{font-size:10px}#stats .percent{font-size:9px}}
 #fps{position:fixed;top:14px;right:16px;z-index:20;pointer-events:none;background:rgba(20,35,42,.55);color:#fff;border-radius:8px;padding:5px 10px;font:600 14px system-ui;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #20384e}#full{top:48px}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body>
-<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v0.1.35</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
+<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v0.1.36</div><div id="hud">Island · 3D</div><div id="cross">+</div><div id="interact"></div><button id="full">На весь экран</button>
 <div id="menu"><section><h1>Island</h1><p>Исследуй парящий остров</p><button id="play">Играть</button><small>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок · E — взаимодействие · R — инвентарь · Esc — пауза · P — продолжить</small><div id="mixer"><label>Громкость <input type="range" min="0" max="100" value="65" id="master"><output>65%</output></label></div></section></div>
 <script type="module">
 import * as T from 'three';
@@ -171,28 +171,54 @@ const interactables=[
 // Sparse, collectible woodland mushrooms near the stump and trees.
 const mushroomItems=[];
 const mushroomSites=[[-7.7,-.6],[-7.35,-1.7],[-8.3,-2.4],[-6.4,-5.5],[-6.7,-5.8],[-2.5,-7.3],[7.3,-4.7],[8.6,5.6],[-7.4,5.5]];
+function relocateMushroom(item){
+ for(let attempt=0;attempt<80;attempt++){
+  const anchor=mushroomSites[Math.floor(Math.random()*mushroomSites.length)];
+  const angle=Math.random()*Math.PI*2,dist=.35+Math.random()*1.25;
+  const mx=anchor[0]+Math.cos(angle)*dist,mz=anchor[1]+Math.sin(angle)*dist;
+  if(!canStand(mx,mz)||mushroomItems.some(o=>o!==item&&o.group.visible&&Math.hypot(o.pos.x-mx,o.pos.z-mz)<.55))continue;
+  item.group.position.set(mx,0,mz);item.pos.set(mx,.22*item.scale,mz);item.group.visible=true;item.respawnAt=0;
+  if(!interactables.includes(item))interactables.push(item);
+  return true;
+ }
+ return false;
+}
 for(let i=0;i<mushroomSites.length;i++){
- const [mx,mz]=mushroomSites[i], group=new T.Group();
- group.position.set(mx,0,mz);scene.add(group);
+ const group=new T.Group();scene.add(group);
  const scale=.8+(i%3)*.13;group.scale.setScalar(scale);
  function part(geo,c,x,y,z){const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
  part(new T.CylinderGeometry(.055,.085,.23,9),0xf0dfbb,0,.115,0);
- const cap=part(new T.SphereGeometry(.19,12,8,0,Math.PI*2,0,Math.PI/2),i%3===0?0xc88943:0xb74e37,0,.22,0);
- cap.scale.y=.7;
+ const cap=part(new T.SphereGeometry(.19,12,8,0,Math.PI*2,0,Math.PI/2),i%3===0?0xc88943:0xb74e37,0,.22,0);cap.scale.y=.7;
  part(new T.CylinderGeometry(.18,.16,.025,12),0xe6c79c,0,.22,0);
- const item={pos:new T.Vector3(mx,.22*scale,mz),radius:.23*scale,label:'Собрать гриб',kind:'mushroom',group};
- mushroomItems.push(item);interactables.push(item);
+ const item={pos:new T.Vector3(),radius:.23*scale,scale,label:'Собрать гриб',kind:'mushroom',group,respawnAt:0};
+ group.visible=false;mushroomItems.push(item);
+ if(!relocateMushroom(item))item.respawnAt=Date.now()+1000;
 }
-const mushroomSlots=[];
+const inventoryKey='island.inventory.v1';
+let mushroomCount=0;
+try{const n=Number(localStorage.getItem(inventoryKey));if(Number.isInteger(n)&&n>=0&&n<=200)mushroomCount=n}catch(e){}
+function renderMushroomInventory(){
+ const slots=[...document.querySelectorAll('#inventory .slot')];
+ slots.forEach((slot,i)=>{
+  const count=Math.max(0,Math.min(10,mushroomCount-i*10));
+  if(count){slot.dataset.item='mushroom';slot.innerHTML='<span style="font-size:23px">🍄</span><span style="position:absolute;right:4px;bottom:2px;font-size:12px;color:white;font-weight:600">×'+count+'</span>';slot.style.position='relative';slot.setAttribute('aria-label','Грибы: '+count);slot.title='Грибы: '+count}
+  else{delete slot.dataset.item;slot.textContent='·';slot.setAttribute('aria-label','Пустая ячейка '+(i+1));slot.removeAttribute('title')}
+ });
+ document.querySelector('#inventory .hint').textContent='Предметы персонажа · '+Math.ceil(mushroomCount/10)+' / 20';
+}
+renderMushroomInventory();
 function collectMushroom(item){
- const slot=[...document.querySelectorAll('#inventory .slot')].find(el=>!el.dataset.item);
- if(!slot){notice='Инвентарь заполнен';noticeUntil=performance.now()+1600;return}
- slot.dataset.item='mushroom';slot.innerHTML='<span style="font-size:23px" aria-label="Гриб">🍄</span>';slot.setAttribute('aria-label','Гриб');slot.title='Гриб';
- item.group.visible=false;
+ if(mushroomCount>=200){notice='Инвентарь заполнен';noticeUntil=performance.now()+1600;return}
+ mushroomCount++;try{localStorage.setItem(inventoryKey,String(mushroomCount))}catch(e){}
+ renderMushroomInventory();
+ item.group.visible=false;item.respawnAt=Date.now()+120000+Math.random()*180000;
  const idx=interactables.indexOf(item);if(idx>=0)interactables.splice(idx,1);
- mushroomSlots.push(slot);
- document.querySelector('#inventory .hint').textContent='Предметы персонажа · '+mushroomSlots.length+' / 20';
  targetInteract=null;notice='Гриб собран';noticeUntil=performance.now()+1400;
+}
+let nextMushroomCheck=0;
+function updateMushrooms(){
+ const now=Date.now();if(now<nextMushroomCheck)return;nextMushroomCheck=now+1000;
+ for(const item of mushroomItems)if(!item.group.visible&&item.respawnAt&&now>=item.respawnAt)relocateMushroom(item);
 }
 let targetInteract=null,seated=false,notice='',noticeUntil=0,warmUntil=0,walkPhase=0,walkBob=0;
 const ray=new T.Ray(),dir=new T.Vector3(),hit=new T.Vector3(),center=new T.Vector3();
@@ -326,7 +352,7 @@ document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.002;pitch
 addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!inventoryOpen){if(active){e.preventDefault();document.exitPointerLock();return}if(menu.style.display==='grid'){e.preventDefault();start();return}}if(e.code==='KeyR'&&!e.repeat&&(active||inventoryOpen)){e.preventDefault();if(inventoryOpen)closeInventory();else openInventory();return}if(inventoryOpen){if(e.code==='Escape'){e.preventDefault();closeInventory(false)}return}keys[e.code]=true;if(active&&e.code==='KeyE'&&!e.repeat){e.preventDefault();interact()}if(active&&!seated&&e.code==='Space'){e.preventDefault();if(y<=0)vy=5.2}});addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 const fpsEl=document.querySelector('#fps');let fpsStart=performance.now(),fpsFrames=0;
-let last=performance.now();function frame(now){requestAnimationFrame(frame);fpsFrames++;if(now-fpsStart>=500){fpsEl.textContent='FPS: '+Math.round(fpsFrames*1000/(now-fpsStart));fpsFrames=0;fpsStart=now;}let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000;
+let last=performance.now();function frame(now){requestAnimationFrame(frame);updateMushrooms();fpsFrames++;if(now-fpsStart>=500){fpsEl.textContent='FPS: '+Math.round(fpsFrames*1000/(now-fpsStart));fpsFrames=0;fpsStart=now;}let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000;
 if(active&&!seated){let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),len=Math.hypot(f,s)||1,sp=(keys.ShiftLeft?6:3.5)*dt;let nx=x+(s*Math.cos(yaw)-f*Math.sin(yaw))*sp/len,nz=z+(-f*Math.cos(yaw)-s*Math.sin(yaw))*sp/len;// Slide along bridge railings instead of passing through them.
 const railZmin=-2.4,railZmax=4.4,rad=.23;
 function blocked(px,pz){return obstacles.some(o=>(px-o.x)**2+(pz-o.z)**2<(o.r+rad)**2)||(pz>=railZmin-rad&&pz<=railZmax+rad&&(Math.abs(px-2.35)<rad+.05||Math.abs(px-3.65)<rad+.05))}
