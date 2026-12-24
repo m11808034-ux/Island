@@ -217,7 +217,7 @@ for(let i=0;i<mushroomSites.length;i++){
 }
 saveMushrooms();
 const inventoryKey='island.inventory.v2';
-let bag=Array(20).fill(0),trash=0,selected=-1,splitIndex=-1;
+let bag=Array(20).fill(0),trash=0,selected=-1,splitIndex=-1,splitAmount=0;
 try{
  const saved=JSON.parse(localStorage.getItem(inventoryKey)||'null');
  if(saved&&Array.isArray(saved.bag)&&saved.bag.length===20){
@@ -377,7 +377,7 @@ const inventoryStats=document.querySelector('#inventoryStats');
 function restoreStats(){statsHome.after(stats)}
 const bagSlots=[...document.querySelectorAll('#inventory .slots .slot')];
 const trashEl=document.querySelector('#trash'),confirmEl=document.querySelector('#trashConfirm'),deleteEl=document.querySelector('#deleteTrash'),splitBox=document.querySelector('#splitBox'),splitNum=document.querySelector('#splitNum');
-let splitAmount=0,dragFrom=null;
+let dragFrom=null;
 function refreshBag(){saveBag();renderMushroomInventory()}
 function moveBag(from,to,amount){
  if(from===to||from===null)return;
