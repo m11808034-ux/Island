@@ -35,9 +35,86 @@
 #menu .menu-changelog ul{margin:9px 0 0;padding-left:17px;color:#b9cbd1;font-size:12px;line-height:1.65}
 #menu .menu-changelog li{margin:4px 0}
 </style>
+<style>
+/* Winter clicker: a small festive workshop that pauses mouse-look, not the world UI. */
+#winterClickerTip{position:fixed;right:16px;bottom:18px;z-index:8;display:none;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,235,190,.22);border-radius:12px;background:rgba(24,49,47,.78);color:#f6edda;font:500 12px system-ui;box-shadow:0 4px 16px #0e222c55;backdrop-filter:blur(8px);pointer-events:none;text-shadow:none}
+body.playing #winterClickerTip{display:flex}
+#winterClickerTip .wc-key{display:grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:#d7e8d8;color:#28483f;font-weight:800}
+#winterClickerTip .wc-tip-icon{font-size:17px;color:#d9ecf4}
+#winterClickerTip strong{font-variant-numeric:tabular-nums;color:#f4d995}
+#winterClicker{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 30%,rgba(97,139,145,.26),rgba(8,21,30,.78)),rgba(12,28,37,.58);backdrop-filter:blur(7px);color:#f4f0e2}
+#winterClicker.open{display:grid}
+#winterClicker .wc-panel{position:relative;width:min(470px,calc(100vw - 28px));max-height:min(92vh,760px);overflow:auto;padding:24px;border:1px solid rgba(248,222,167,.28);border-radius:22px;background:linear-gradient(155deg,rgba(42,72,65,.98),rgba(25,49,49,.98) 62%,rgba(35,51,53,.98));box-shadow:0 22px 70px #08161dbb,inset 0 1px 0 #fff2d21c}
+#winterClicker .wc-panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 8% 8%,#d9f1f322 0 2px,transparent 3px),radial-gradient(circle at 91% 18%,#f4d99522 0 2px,transparent 3px),radial-gradient(circle at 87% 68%,#d9f1f318 0 2px,transparent 3px)}
+#winterClicker .wc-head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#winterClicker .wc-kicker{font:700 10px system-ui;letter-spacing:2px;color:#c5d9c2}
+#winterClicker h2{margin:5px 0 5px;font:500 29px/1.1 system-ui;letter-spacing:-.7px;color:#fff4dc}
+#winterClicker .wc-sub{margin:0;color:#d0ddd1;font:13px/1.5 system-ui}
+#winterClicker #wcClose{flex:none;width:34px;height:34px;margin:0;padding:0;border:1px solid #ffffff28;border-radius:10px;background:#ffffff0b;color:#f4ecd8;font-size:23px;line-height:1}
+#winterClicker .wc-balance{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 13px;padding:15px 17px;border:1px solid #f2d89a35;border-radius:15px;background:linear-gradient(120deg,#1d3836,#294b46);box-shadow:inset 0 1px 0 #ffffff0c}
+#winterClicker .wc-balance-label{display:block;color:#b9d1c2;font:700 10px system-ui;letter-spacing:1.4px}
+#winterClicker #wcBalance{display:block;margin-top:3px;color:#ffdf9c;font:700 31px/1.1 system-ui;font-variant-numeric:tabular-nums}
+#winterClicker .wc-rate{padding-left:12px;border-left:1px solid #ffffff24;text-align:right;color:#d5e3d6;font:12px/1.7 system-ui;white-space:nowrap}
+#winterClicker .wc-rate strong{display:block;color:#f4d995;font-size:16px;font-variant-numeric:tabular-nums}
+#winterClicker #wcTap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:112px;margin:0;padding:12px;border:1px solid #f5dfad88;border-radius:16px;background:radial-gradient(circle at 50% 0%,#fff5d944,transparent 60%),linear-gradient(145deg,#d9e8d7,#b8d5c7);color:#27483e;box-shadow:0 7px 0 #789e8b,0 12px 24px #102e2a55;transition:transform .12s,box-shadow .12s}
+#winterClicker #wcTap:hover{filter:brightness(1.04)}
+#winterClicker #wcTap:active,#winterClicker #wcTap.pop{transform:translateY(4px);box-shadow:0 3px 0 #789e8b,0 7px 15px #102e2a55}
+#winterClicker #wcTap .wc-snowflake{font-size:30px;line-height:1.1;color:#527f87;text-shadow:0 1px #fff}
+#winterClicker #wcTap strong{font:700 15px system-ui}
+#winterClicker #wcTap small{margin:0;color:#496b60;font:12px system-ui}
+#winterClicker .wc-section-title{display:flex;align-items:center;justify-content:space-between;margin:21px 0 9px;color:#e5e9d8;font:700 11px system-ui;letter-spacing:1.2px;text-transform:uppercase}
+#winterClicker .wc-upgrades{display:grid;gap:8px}
+#winterClicker .wc-upgrade{display:flex;align-items:center;gap:11px;width:100%;margin:0;padding:11px 12px;border:1px solid #ffffff1b;border-radius:13px;background:linear-gradient(120deg,#ffffff0d,#ffffff06);color:#f2eddb;text-align:left;transition:background .15s,border-color .15s}
+#winterClicker .wc-upgrade:hover:not(:disabled){background:#ffffff16;border-color:#e8d5a155}
+#winterClicker .wc-upgrade:disabled{opacity:.48;cursor:default}
+#winterClicker .wc-upIcon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:#d5e6d51b;font-size:23px}
+#winterClicker .wc-upText{flex:1;min-width:0}
+#winterClicker .wc-upText b{display:block;font:650 13px system-ui}
+#winterClicker .wc-upText small{display:block;margin-top:3px;color:#c1d0c4;font:11px/1.4 system-ui}
+#winterClicker .wc-buy{flex:none;text-align:right;color:#ffdc95;font:700 13px system-ui;font-variant-numeric:tabular-nums}
+#winterClicker .wc-buy small{display:block;margin-top:2px;color:#c7d7ca;font:10px system-ui}
+#winterClicker .wc-tree{margin-top:17px;padding:14px;border:1px solid #f0d69b33;border-radius:14px;background:linear-gradient(120deg,#243e39,#304c45)}
+#winterClicker .wc-tree-head{display:flex;align-items:center;gap:10px}
+#winterClicker .wc-tree-icon{font-size:25px}
+#winterClicker .wc-tree-copy{flex:1;min-width:0}
+#winterClicker .wc-tree-copy b{display:block;color:#f4ecd9;font:650 13px system-ui}
+#winterClicker .wc-tree-copy small{display:block;margin-top:3px;color:#c4d2c4;font:11px/1.4 system-ui}
+#winterClicker .wc-tree-progress{height:7px;margin-top:12px;overflow:hidden;border-radius:10px;background:#122d2a}
+#winterClicker #wcTreeFill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#9dc7a6,#f3d48f);box-shadow:0 0 9px #f4d99566;transition:width .25s}
+#winterClicker .wc-footer{margin:13px 0 0;color:#b9c9bf;text-align:center;font:11px system-ui}
+#winterClicker button:focus-visible{outline:2px solid #f3d995;outline-offset:3px}
+@media(max-width:520px){#winterClicker .wc-panel{padding:19px;border-radius:18px}#winterClicker h2{font-size:25px}#winterClicker .wc-balance{padding:12px}#winterClicker #wcBalance{font-size:27px}#winterClicker .wc-upgrade{padding:9px;gap:8px}#winterClicker .wc-upIcon{width:35px;height:35px;font-size:20px}#winterClicker .wc-upText b{font-size:12px}#winterClicker .wc-upText small{font-size:10px}#winterClicker .wc-buy{font-size:12px}}
+</style>
 </head><body>
-<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v0.2.1</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
-<div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>Esc — пауза · P — продолжить</p></details><details class="menu-help menu-changelog"><summary>Что нового · v0.2.1</summary><ul><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li></ul></details></section></div>
+<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>C</kbd><span>Новогодняя мастерская</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v0.2.2</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
+
+<div id="winterClickerTip" aria-hidden="true"><span class="wc-tip-icon">❄</span><span class="wc-key">C</span><span>Новогодняя мастерская</span><strong id="winterTipBalance">0</strong></div>
+<div id="winterClicker" role="dialog" aria-modal="true" aria-labelledby="wcTitle">
+ <section class="wc-panel">
+  <div class="wc-head">
+   <div><div class="wc-kicker">ЗИМНИЙ ОСТРОВ · НОВОГОДНЯЯ МАСТЕРСКАЯ</div><h2 id="wcTitle">Снежное дело</h2><p class="wc-sub">Собирай снежинки, нанимай помощников и зажги ёлку у домика.</p></div>
+   <button id="wcClose" type="button" aria-label="Закрыть мастерскую">×</button>
+  </div>
+  <div class="wc-balance">
+   <div><span class="wc-balance-label">ТВОИ СНЕЖИНКИ</span><strong id="wcBalance">0</strong></div>
+   <div class="wc-rate"><span>За нажатие</span><strong id="wcPower">+1</strong><span>В минуту</span><strong id="wcRate">0</strong></div>
+  </div>
+  <button id="wcTap" type="button"><span class="wc-snowflake">❄</span><strong>Собрать снежинки</strong><small id="wcTapGain">+1 за нажатие</small></button>
+  <div class="wc-section-title"><span>Улучшения</span><span>Мастерская</span></div>
+  <div class="wc-upgrades">
+   <button class="wc-upgrade" id="wcGloves" type="button"><span class="wc-upIcon">🧤</span><span class="wc-upText"><b>Тёплые варежки</b><small id="wcGlovesDesc">+1 снежинка за нажатие · ур. 0</small></span><span class="wc-buy"><b id="wcGlovesCost">25</b><small>Купить</small></span></button>
+   <button class="wc-upgrade" id="wcElf" type="button"><span class="wc-upIcon">🧝</span><span class="wc-upText"><b>Эльф-помощник</b><small id="wcElfDesc">+1 снежинка в секунду · ур. 0</small></span><span class="wc-buy"><b id="wcElfCost">80</b><small>Купить</small></span></button>
+   <button class="wc-upgrade" id="wcSleigh" type="button"><span class="wc-upIcon">🛷</span><span class="wc-upText"><b>Сани с подарками</b><small id="wcSleighDesc">+5 снежинок в секунду · ур. 0</small></span><span class="wc-buy"><b id="wcSleighCost">250</b><small>Купить</small></span></button>
+  </div>
+  <div class="wc-tree">
+   <div class="wc-tree-head"><span class="wc-tree-icon">🎄</span><span class="wc-tree-copy"><b id="wcTreeTitle">Зажги ёлку у домика</b><small id="wcTreeStatus">Собери 100 снежинок, чтобы появились первые огоньки.</small></span></div>
+   <div class="wc-tree-progress"><div id="wcTreeFill"></div></div>
+  </div>
+  <p class="wc-footer">C или Esc — вернуться на остров · Прогресс сохраняется автоматически</p>
+ </section>
+</div>
+
+<div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>Esc — пауза · P — продолжить</p></details><details class="menu-help menu-changelog"><summary>Что нового · v0.2.2</summary><ul><li>Добавлена Новогодняя мастерская-кликер: снежинки, улучшения и пассивный доход.</li><li>У ёлки рядом с домиком постепенно загораются огоньки, появляется звезда и подарки.</li><li>Прогресс мастерской сохраняется автоматически.</li><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li></ul></details></section></div>
 <script type="module">
 import * as T from 'three';
 const scene=new T.Scene();scene.background=new T.Color(0xb8cddd);scene.fog=new T.FogExp2(0xb8cddd,.018);
@@ -243,6 +320,7 @@ function woodlandTexture(kind){
 const barkMat=new T.MeshStandardMaterial({map:woodlandTexture('bark'),roughness:1,flatShading:true});
 const pineMats=[0x28594e,0x35685d,0x416f64,0x315e57].map(color=>new T.MeshStandardMaterial({color,roughness:1,flatShading:true}));
 const snowMat=new T.MeshStandardMaterial({color:0xe9f2f7,roughness:1,flatShading:true});
+const holidayTreeLights=[],holidayTreeGifts=[];let holidayTreeStar=null;
 function tree(x,z,scale=1){
  let seed=(Math.round(x*19337)^Math.round(z*73891)^48271)>>>0;
  const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -256,6 +334,27 @@ function tree(x,z,scale=1){
   const m=mesh(g,pineMats[Math.floor(r()*pineMats.length)],x,cy,z);m.rotation.y=angle+j*.4;
   const cap=mesh(new T.ConeGeometry(radius*.77,height*.75,9,1),snowMat,x,cy+height*.14,z);
   cap.rotation.y=m.rotation.y;
+ }
+ // The pine beside the cabin becomes the island's Christmas tree as the clicker progresses.
+ if(Math.abs(x-2)<.01&&Math.abs(z+8)<.01){
+  const bulbColors=[0xffcf73,0xd66a5e,0x92c9be,0xe8e5c4];
+  for(let level=0;level<4;level++){
+   const radius=wide*(.78-level*.13),height=y+h*(.38+level*.15);
+   for(let k=0;k<5;k++){
+    const angle=k*Math.PI*2/5+level*.31,color=bulbColors[(k+level)%bulbColors.length];
+    const bulb=new T.Mesh(new T.SphereGeometry(.052,8,6),new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.75,roughness:.3}));
+    bulb.position.set(x+Math.cos(angle)*radius,height,z+Math.sin(angle)*radius);bulb.visible=false;scene.add(bulb);holidayTreeLights.push(bulb);
+   }
+  }
+  holidayTreeStar=new T.Mesh(new T.OctahedronGeometry(.18,0),new T.MeshStandardMaterial({color:0xffd77e,emissive:0xffb52e,emissiveIntensity:1.6,metalness:.12,roughness:.25}));
+  holidayTreeStar.position.set(x,y+h*1.04,z);holidayTreeStar.visible=false;scene.add(holidayTreeStar);
+  const giftColors=[0x9d4240,0x456d60,0xc49b54];
+  for(let k=0;k<3;k++){
+   const gift=new T.Group(),giftMat=new T.MeshStandardMaterial({color:giftColors[k],roughness:.75}),ribbonMat=new T.MeshStandardMaterial({color:0xf0d99c,roughness:.5});
+   const parcel=new T.Mesh(new T.BoxGeometry(.38,.28,.34),giftMat);parcel.position.y=.14;gift.add(parcel);
+   const ribbon=new T.Mesh(new T.BoxGeometry(.055,.29,.35),ribbonMat);ribbon.position.y=.145;gift.add(ribbon);
+   gift.position.set(x+(k-1)*.39,y,z+.38);gift.visible=false;scene.add(gift);holidayTreeGifts.push(gift);
+  }
  }
 }
 const treeSites=[[-9,-3],[-7,-6],[-3,-8],[2,-8],[8,-5],[10,0],[8,6],[-8,5],[-3,8]];
@@ -554,8 +653,8 @@ function savePlayer(){
  try{localStorage.setItem(playerSaveKey,JSON.stringify({x,z,yaw,pitch}))}catch(e){}
 }
 let lastPlayerSave=0;
-addEventListener('pagehide',savePlayer);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)savePlayer()});
+addEventListener('pagehide',()=>{savePlayer();saveWinterClicker()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){savePlayer();saveWinterClicker()}});
 
 // Interactable objects: aim at an object within reach, then press E.
 const prompt=document.querySelector('#interact');
@@ -571,6 +670,119 @@ function showFood(){
  const el=document.querySelector('#stat-food');el.querySelector('.percent').textContent=Math.round(food)+'%';el.querySelector('.fill').style.width=food+'%';el.querySelector('.track').setAttribute('aria-valuenow',Math.round(food));
 }
 showFood();
+
+// Festive clicker economy. It is intentionally separate from survival stats and inventory.
+const winterSaveKey='island.winterClicker.v1';
+let winterClickerOpen=false;
+const winterProgress={snowflakes:0,totalEarned:0,clicks:0,gloves:0,elves:0,sleighs:0};
+try{
+ const stored=JSON.parse(localStorage.getItem(winterSaveKey)||'null');
+ if(stored&&typeof stored==='object'){
+  for(const key of ['snowflakes','totalEarned','clicks'])if(Number.isFinite(Number(stored[key])))winterProgress[key]=Math.max(0,Number(stored[key]));
+  for(const key of ['gloves','elves','sleighs'])if(Number.isFinite(Number(stored[key])))winterProgress[key]=Math.max(0,Math.min(1000,Math.floor(Number(stored[key]))));
+ }
+}catch(e){}
+let winterUiClock=0,winterSaveClock=0;
+function winterPower(){return 1+winterProgress.gloves}
+function winterIncome(){return winterProgress.elves+winterProgress.sleighs*5}
+function winterCost(type){
+ const levels=winterProgress[type];
+ const base=type==='gloves'?25:type==='elves'?80:250;
+ const factor=type==='gloves'?1.7:type==='elves'?1.72:1.78;
+ return Math.ceil(base*Math.pow(factor,levels));
+}
+function saveWinterClicker(){
+ try{localStorage.setItem(winterSaveKey,JSON.stringify(winterProgress))}catch(e){}
+}
+function setHolidayTreeStage(){
+ const earned=winterProgress.totalEarned;
+ const stage=earned>=1500?3:earned>=500?2:earned>=100?1:0;
+ holidayTreeLights.forEach(light=>light.visible=stage>=1);
+ if(holidayTreeStar)holidayTreeStar.visible=stage>=2;
+ holidayTreeGifts.forEach(gift=>gift.visible=stage>=3);
+ return stage;
+}
+const wcBalance=document.getElementById('wcBalance'),wcPower=document.getElementById('wcPower'),wcRate=document.getElementById('wcRate');
+const wcTapGain=document.getElementById('wcTapGain'),wcTap=document.getElementById('wcTap');
+const wcTipBalance=document.getElementById('winterTipBalance');
+const wcTreeTitle=document.getElementById('wcTreeTitle'),wcTreeStatus=document.getElementById('wcTreeStatus'),wcTreeFill=document.getElementById('wcTreeFill');
+function renderWinterClicker(){
+ const balance=Math.floor(winterProgress.snowflakes),power=winterPower(),income=winterIncome();
+ wcBalance.textContent=balance.toLocaleString('ru-RU');
+ wcPower.textContent='+'+power;
+ wcRate.textContent=income.toLocaleString('ru-RU');
+ wcTapGain.textContent='+'+power+' за нажатие';
+ wcTipBalance.textContent=balance.toLocaleString('ru-RU');
+ const upgrades=[
+  {type:'gloves',button:document.getElementById('wcGloves'),cost:document.getElementById('wcGlovesCost'),desc:document.getElementById('wcGlovesDesc'),label:'+'+winterProgress.gloves+' к силе нажатия'},
+  {type:'elves',button:document.getElementById('wcElf'),cost:document.getElementById('wcElfCost'),desc:document.getElementById('wcElfDesc'),label:'+'+winterProgress.elves+'/с · ур. '+winterProgress.elves},
+  {type:'sleighs',button:document.getElementById('wcSleigh'),cost:document.getElementById('wcSleighCost'),desc:document.getElementById('wcSleighDesc'),label:'+'+(winterProgress.sleighs*5)+'/с · ур. '+winterProgress.sleighs}
+ ];
+ upgrades.forEach(item=>{
+  const cost=winterCost(item.type);
+  item.cost.textContent=cost.toLocaleString('ru-RU');
+  item.button.disabled=winterProgress.snowflakes<cost;
+  if(item.type==='gloves')item.desc.textContent='+'+winterProgress.gloves+' к силе · ур. '+winterProgress.gloves;
+  else if(item.type==='elves')item.desc.textContent='+'+winterProgress.elves+' снежинок в секунду · ур. '+winterProgress.elves;
+  else item.desc.textContent='+'+(winterProgress.sleighs*5)+' снежинок в секунду · ур. '+winterProgress.sleighs;
+ });
+ const stage=setHolidayTreeStage();
+ let from=0,to=100,title='Зажги ёлку у домика',status='Собери 100 снежинок, чтобы появились первые огоньки.';
+ if(stage===1){from=100;to=500;title='Добавь звезду на верхушку';status='Первые огоньки зажглись! Следующая цель — 500 снежинок.'}
+ if(stage===2){from=500;to=1500;title='Положи подарки под ёлку';status='Звезда уже сияет. Накопи ещё немного для подарков.'}
+ if(stage===3){from=1500;to=1500;title='Ёлка полностью украшена';status='Огоньки, звезда и подарки — остров готов к празднику!'}
+ wcTreeTitle.textContent=title;
+ wcTreeStatus.textContent=status;
+ wcTreeFill.style.width=(stage===3?100:Math.max(0,Math.min(100,(winterProgress.totalEarned-from)/(to-from)*100)))+'%';
+}
+function winterTap(){
+ const gain=winterPower();
+ winterProgress.snowflakes+=gain;winterProgress.totalEarned+=gain;winterProgress.clicks++;
+ renderWinterClicker();saveWinterClicker();
+ wcTap.classList.remove('pop');void wcTap.offsetWidth;wcTap.classList.add('pop');
+}
+function buyWinterUpgrade(type){
+ const cost=winterCost(type);
+ if(winterProgress.snowflakes<cost)return;
+ winterProgress.snowflakes-=cost;
+ winterProgress[type]++;
+ renderWinterClicker();saveWinterClicker();
+}
+wcTap.addEventListener('click',winterTap);
+document.getElementById('wcGloves').addEventListener('click',()=>buyWinterUpgrade('gloves'));
+document.getElementById('wcElf').addEventListener('click',()=>buyWinterUpgrade('elves'));
+document.getElementById('wcSleigh').addEventListener('click',()=>buyWinterUpgrade('sleighs'));
+function openWinterClicker(){
+ if(winterClickerOpen||inventoryOpen)return;
+ winterClickerOpen=true;active=false;
+ document.body.classList.remove('playing');document.body.classList.add('winter-clicker-open');
+ document.getElementById('winterClicker').classList.add('open');
+ menu.style.display='none';mix();renderWinterClicker();
+ document.exitPointerLock();
+}
+function closeWinterClicker(resume=true){
+ if(!winterClickerOpen)return;
+ winterClickerOpen=false;document.body.classList.remove('winter-clicker-open');
+ document.getElementById('winterClicker').classList.remove('open');
+ saveWinterClicker();
+ if(resume){
+  active=true;document.body.classList.add('playing');menu.style.display='none';mix();
+  try{const result=renderer.domElement.requestPointerLock?.();if(result&&typeof result.catch==='function')result.catch(()=>{})}catch(e){}
+ }else menu.style.display='grid';
+}
+document.getElementById('wcClose').addEventListener('click',()=>closeWinterClicker(true));
+document.getElementById('winterClicker').addEventListener('click',e=>{if(e.target.id==='winterClicker')closeWinterClicker(true)});
+function updateWinterClicker(dt){
+ if((active||winterClickerOpen)&&winterIncome()>0){
+  const earned=winterIncome()*dt;
+  winterProgress.snowflakes+=earned;winterProgress.totalEarned+=earned;
+ }
+ winterUiClock+=dt;winterSaveClock+=dt;
+ if(winterUiClock>=.25){winterUiClock=0;renderWinterClicker()}
+ if(winterSaveClock>=3){winterSaveClock=0;saveWinterClicker()}
+}
+renderWinterClicker();
+
 let bag=Array(20).fill(0),trash=0,selected=-1,splitIndex=-1,splitAmount=0;
 try{
  const saved=JSON.parse(localStorage.getItem(inventoryKey)||'null');
@@ -847,14 +1059,27 @@ function start(){
 }
 document.querySelector('#play').addEventListener('click',e=>{e.preventDefault();start()});
 document.querySelector('#full').onclick=()=>document.documentElement.requestFullscreen?.();
-document.addEventListener('pointerlockchange',()=>{active=document.pointerLockElement===renderer.domElement;document.body.classList.toggle('playing',active);mix();if(active&&inventoryOpen){inventoryOpen=false;inventory.classList.remove('open');restoreStats()}menu.style.display=(active||inventoryOpen)?'none':'grid';if(!active){for(let k in keys)keys[k]=false}});
+document.addEventListener('pointerlockchange',()=>{active=document.pointerLockElement===renderer.domElement;document.body.classList.toggle('playing',active);mix();if(active&&inventoryOpen){inventoryOpen=false;inventory.classList.remove('open');restoreStats()}menu.style.display=(active||inventoryOpen||winterClickerOpen)?'none':'grid';if(!active){for(let k in keys)keys[k]=false}});
 document.addEventListener('pointerlockerror',()=>{
  // Keep the game startable even when the browser refuses pointer lock.
  active=true;document.body.classList.add('playing');menu.style.display='none';
  const hint=document.querySelector('#hud');if(hint)hint.textContent='Island · Нажми P или Esc для паузы';
 });
 document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.002;pitch=Math.max(-1.48,Math.min(1.48,pitch-e.movementY*.002))}});
-addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!inventoryOpen){if(active){e.preventDefault();document.exitPointerLock();return}if(menu.style.display==='grid'){e.preventDefault();start();return}}if(e.code==='KeyR'&&!e.repeat&&(active||inventoryOpen)){e.preventDefault();if(inventoryOpen)closeInventory();else openInventory();return}if(inventoryOpen){if(e.code==='Escape'){e.preventDefault();closeInventory(false)}return}keys[e.code]=true;if(active&&e.code==='KeyE'&&!e.repeat){e.preventDefault();interact()}if(active&&!seated&&e.code==='Space'){e.preventDefault();if(y<=0)vy=5.2}});addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyE')resetGather()});
+addEventListener('keydown',e=>{
+ if(e.code==='KeyC'&&!e.repeat&&!inventoryOpen){
+  e.preventDefault();
+  if(winterClickerOpen)closeWinterClicker(true);else if(active)openWinterClicker();
+  return;
+ }
+ if(winterClickerOpen){if(e.code==='Escape'){e.preventDefault();closeWinterClicker(true)}return}
+ if(e.code==='KeyP'&&!e.repeat&&!inventoryOpen){if(active){e.preventDefault();document.exitPointerLock();return}if(menu.style.display==='grid'){e.preventDefault();start();return}}
+ if(e.code==='KeyR'&&!e.repeat&&(active||inventoryOpen)){e.preventDefault();if(inventoryOpen)closeInventory();else openInventory();return}
+ if(inventoryOpen){if(e.code==='Escape'){e.preventDefault();closeInventory(false)}return}
+ keys[e.code]=true;
+ if(active&&e.code==='KeyE'&&!e.repeat){e.preventDefault();interact()}
+ if(active&&!seated&&e.code==='Space'){e.preventDefault();if(y<=0)vy=5.2}
+});addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyE')resetGather()});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 const frost=document.createElement('div');frost.id='frost';frost.setAttribute('aria-hidden','true');frost.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(170,215,247,.25) 83%,rgba(219,242,255,.72) 100%);';document.body.appendChild(frost);
 const footprintGeo=new T.CircleGeometry(1,10);footprintGeo.rotateX(-Math.PI/2);const footprints=Array.from({length:30},()=>{const material=new T.MeshBasicMaterial({color:0x627f94,transparent:true,opacity:.24,depthWrite:false,side:T.DoubleSide});const mesh=new T.Mesh(footprintGeo,material);mesh.visible=false;mesh.renderOrder=2;scene.add(mesh);return {mesh,born:-100}});let footprintCursor=0,footprintClock=0,footstepSide=1;
@@ -867,7 +1092,7 @@ showComfort();
 const fpsEl=document.querySelector('#fps');let fpsStart=performance.now(),fpsFrames=0;
 let stamina=100,exhausted=false,staminaDelay=0,foodTick=0;
 const staminaUI=document.querySelector('#stamina'),staminaFill=document.querySelector('#staminaFill');
-let last=performance.now();function frame(now){requestAnimationFrame(frame);if(active&&now-lastPlayerSave>=500){savePlayer();lastPlayerSave=now;}fpsFrames++;if(now-fpsStart>=500){fpsEl.textContent='FPS: '+Math.round(fpsFrames*1000/(now-fpsStart));fpsFrames=0;fpsStart=now;}let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000;
+let last=performance.now();function frame(now){requestAnimationFrame(frame);if(active&&now-lastPlayerSave>=500){savePlayer();lastPlayerSave=now;}fpsFrames++;if(now-fpsStart>=500){fpsEl.textContent='FPS: '+Math.round(fpsFrames*1000/(now-fpsStart));fpsFrames=0;fpsStart=now;}let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000;updateWinterClicker(dt);
 const gust=Math.pow(Math.max(0,Math.sin(t*.19-1.1)),4);
 snowShader.uniforms.gust.value=gust*1.8;
 if(active){
