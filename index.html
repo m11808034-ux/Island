@@ -172,10 +172,7 @@ body.playing #beaconLocator{display:flex}
 #stormStatus small{font:10px system-ui;color:#c0d0dc;margin:0}
 body.playing #stormStatus{display:flex}
 </style>
-<style>
-#gearHud{position:fixed;right:16px;bottom:45px;z-index:7;display:none;pointer-events:none;align-items:center;gap:9px;padding:8px 12px;border:1px solid #d5e5e333;border-radius:12px;background:#20343cbf;color:#f0f3e8;font:500 13px system-ui;box-shadow:0 3px 12px #172b3b33}
-body.playing #gearHud{display:flex}#gearHud svg{width:64px;height:24px;fill:currentColor}#gearHud kbd{border:1px solid #ffffff50;border-radius:4px;padding:2px 6px;font:600 12px system-ui}#gearToggle{background:#a8cd91;color:#20342c;font:500 14px system-ui;padding:8px 14px;border:0;border-radius:8px;margin:6px}
-</style></head><body>
+</head><body>
 <div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Подобрать снежок / взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>P</kbd><span>Пауза / продолжить</span></div><div class="keys"><kbd>Y</kbd><span>Панель администратора</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v2.0.4</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
 
 
@@ -1520,38 +1517,7 @@ document.getElementById('adminResetTree').addEventListener('click',adminResetTre
 document.getElementById('adminResetNeeds').addEventListener('click',adminResetNeeds);
 document.getElementById('adminResetBeacon').addEventListener('click',adminResetBeacon);
 document.getElementById('adminFullReset').addEventListener('click',adminFullReset);
-
-/* Cosmetic hunting shotgun viewmodel. No firing or weapon simulation. */
-const gearHud=document.createElement('div');
-const gearToggle=document.createElement('button');gearToggle.id='gearToggle';gearToggle.type='button';
-document.querySelector('#inventory section').appendChild(gearToggle);
-const held=new T.Group();camera.add(held);
-const wood=new T.MeshStandardMaterial({color:0x75442d,roughness:.48});
-const darkMetal=new T.MeshStandardMaterial({color:0x30363b,metalness:.65,roughness:.34});
-const edgeMetal=new T.MeshStandardMaterial({color:0x747c80,metalness:.65,roughness:.36});
-function gearBox(w,h,d,mat,px,py,pz){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(px,py,pz);held.add(m);return m}
-function gearTube(rad,len,mat,px,py,pz){const m=new T.Mesh(new T.CylinderGeometry(rad,rad,len,12),mat);m.rotation.x=Math.PI/2;m.position.set(px,py,pz);held.add(m);return m}
-gearBox(.105,.085,.19,darkMetal,0,0,0);
-const stock=gearBox(.095,.12,.27,wood,0,-.045,.18);stock.rotation.x=-.24;
-const butt=gearBox(.1,.14,.025,darkMetal,0,-.07,.31);butt.rotation.x=-.24;
-for(const side of [-1,1]){gearTube(.024,.68,darkMetal,side*.025,.026,-.40);gearTube(.026,.012,edgeMetal,side*.025,.026,-.74);gearTube(.017,.014,darkMetal,side*.025,.026,-.748)}
-gearBox(.025,.018,.65,edgeMetal,0,.048,-.4);
-const fore=gearBox(.09,.065,.24,wood,0,-.026,-.24);
-gearBox(.013,.025,.014,edgeMetal,0,.064,-.69);
-let gearEquipped=false,gearBlend=0;
-function syncGear(){document.getElementById('gearLabel').textContent=gearEquipped?'В руках':'Убрана';gearToggle.textContent=gearEquipped?'Убрать двухстволку [1]':'Взять двухстволку [1]'}
-function toggleGear(){gearEquipped=!gearEquipped;syncGear()}
-gearToggle.onclick=toggleGear;syncGear();
-addEventListener('keydown',e=>{if(e.code==='Digit1'&&!e.repeat&&(active||inventoryOpen)){e.preventDefault();toggleGear()}});
-function updateGear(dt){
- const show=active&&gameStarted&&!seated&&!paused&&!inventoryOpen&&!treeWorkshopOpen&&!adminOpen;
- gearBlend+=((gearEquipped?1:0)-gearBlend)*(1-Math.exp(-12*dt));
- held.visible=show&&gearBlend>.015;
- held.position.set(.32,-.32-(1-gearBlend)*.42+Math.sin(walkPhase)*.008,-.53);
- held.rotation.set(-.12,-.14,-.07);
-}
-
-let last=performance.now();function frame(now){requestAnimationFrame(frame);if(active&&now-lastPlayerSave>=500){savePlayer();lastPlayerSave=now;}fpsFrames++;if(now-fpsStart>=500){fpsEl.textContent='FPS: '+Math.round(fpsFrames*1000/(now-fpsStart));fpsFrames=0;fpsStart=now;}let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000-worldTimeOffset;updateGear(dt);
+let last=performance.now();function frame(now){requestAnimationFrame(frame);if(active&&now-lastPlayerSave>=500){savePlayer();lastPlayerSave=now;}fpsFrames++;if(now-fpsStart>=500){fpsEl.textContent='FPS: '+Math.round(fpsFrames*1000/(now-fpsStart));fpsFrames=0;fpsStart=now;}let dt=Math.min(.05,(now-last)/1000);last=now;let t=now/1000-worldTimeOffset;
 if(gameStarted&&!active&&(paused||inventoryOpen||treeWorkshopOpen||adminOpen)){renderer.render(scene,camera);return}
 updateWinterWorld(now,dt);
 const gust=Math.pow(Math.max(0,Math.sin(t*.19-1.1)),4);
@@ -1601,4 +1567,4 @@ fireShader.uniforms.clock.value=t;coalMat.emissiveIntensity=1.25+.22*Math.sin(t*
 glow.intensity=11+2*Math.sin(t*11)+Math.sin(t*19)+(now<warmUntil?2:0);
 sparks.forEach(({m,phase,dx,dz})=>{let p=(t*.55+phase)%1;m.position.set(fireX+dx*p,.5+p*1.8,fireZ+dz*p);m.scale.setScalar(1-p)});
 updateStove(t);updateDayNight(t);skyUniforms.time.value=t;winterSky.position.copy(camera.position);snowShader.uniforms.clock.value=t;snowShader.uniforms.origin.value.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(frame);
-</script><div id="gearHud"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M2 23l24-12 13 3 8-4 49-6 2 3-49 9-6 5-11-3-24 13z"/><path d="M45 8l50-6 1 2-50 7z"/></svg><span><span id="gearLabel">Убрана</span><br><kbd>1</kbd> Двустволка</span></div></body></html>
+</script></body></html>
