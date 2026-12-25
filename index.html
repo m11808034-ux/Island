@@ -97,7 +97,7 @@ body.playing #winterClickerTip{display:flex}
   </div>
   <div class="wc-balance">
    <div><span class="wc-balance-label">ТВОИ СНЕЖИНКИ</span><strong id="wcBalance">0</strong></div>
-   <div class="wc-rate"><span>За нажатие</span><strong id="wcPower">+1</strong><span>В минуту</span><strong id="wcRate">0</strong></div>
+   <div class="wc-rate"><span>За нажатие</span><strong id="wcPower">+1</strong><span>В секунду</span><strong id="wcRate">0</strong></div>
   </div>
   <button id="wcTap" type="button"><span class="wc-snowflake">❄</span><strong>Собрать снежинки</strong><small id="wcTapGain">+1 за нажатие</small></button>
   <div class="wc-section-title"><span>Улучшения</span><span>Мастерская</span></div>
@@ -722,7 +722,7 @@ function renderWinterClicker(){
   const cost=winterCost(item.type);
   item.cost.textContent=cost.toLocaleString('ru-RU');
   item.button.disabled=winterProgress.snowflakes<cost;
-  if(item.type==='gloves')item.desc.textContent='+'+winterProgress.gloves+' к силе · ур. '+winterProgress.gloves;
+  if(item.type==='gloves')item.desc.textContent='+'+winterProgress.gloves+' снежинка за нажатие · ур. '+winterProgress.gloves;
   else if(item.type==='elves')item.desc.textContent='+'+winterProgress.elves+' снежинок в секунду · ур. '+winterProgress.elves;
   else item.desc.textContent='+'+(winterProgress.sleighs*5)+' снежинок в секунду · ур. '+winterProgress.sleighs;
  });
