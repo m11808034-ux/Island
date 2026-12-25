@@ -906,12 +906,13 @@ function saveBag(){try{localStorage.setItem(inventoryKey,JSON.stringify({bag,tra
 function renderInventory(){
  const slots=[...document.querySelectorAll('#inventory .slots .slot')];
  slots.forEach((slot,i)=>{
- const n=bag[i];slot.classList.toggle('chosen',selected===i);slot.draggable=!!n;
- slot.innerHTML='·';
- slot.title='Пустая ячейка';
+ const snowSlot=i===bag.indexOf(0)&&winterProgress.snowballs>0, n=bag[i];
+ slot.classList.toggle('chosen',selected===i);slot.draggable=!!n&&!snowSlot;
+ slot.innerHTML=snowSlot?'<span style="font-size:25px">❄️</span><small style="font-size:12px">×'+winterProgress.snowballs+'</small>':'·';
+ slot.title=snowSlot?'Снежки · '+winterProgress.snowballs:'Пустая ячейка';
  slot.setAttribute('aria-label',slot.title);
  });
- document.querySelector('#inventory .hint').textContent='Предметы персонажа · '+bag.filter(Boolean).length+' / 20';
+ document.querySelector('#inventory .hint').textContent='Предметы персонажа · '+(bag.filter(Boolean).length+(winterProgress.snowballs>0?1:0))+' / 20';
  const t=document.querySelector('#trash');t.style.outline=selected===20?'2px solid #e8c67a':'';t.innerHTML='🗑';t.draggable=!!trash;
  
  document.querySelector('#trashConfirm').disabled=!trash;
@@ -1124,6 +1125,7 @@ const trashEl=document.querySelector('#trash'),confirmEl=document.querySelector(
 let dragFrom=null;
 function refreshBag(){saveBag();renderInventory()}
 function moveBag(from,to,amount){
+ if(winterProgress.snowballs>0&&(from===bag.indexOf(0)||to===bag.indexOf(0)))return;
  if(from===to||from===null)return;
  let n=from===20?trash:bag[from];let target=to===20?trash:bag[to];
  if(!n||target===undefined)return;
@@ -1134,6 +1136,7 @@ function moveBag(from,to,amount){
  selected=-1;refreshBag();
 }
 function pickSlot(i,e){
+ if(i===bag.indexOf(0)&&winterProgress.snowballs>0)return;
  if(splitIndex>=0&&splitAmount){const from=splitIndex;if(i!==from){moveBag(from,i,splitAmount);selected=-1;splitIndex=-1;splitAmount=0;renderInventory()}return}
  if(e.ctrlKey&&bag[i]>1){splitIndex=i;splitAmount=0;splitNum.max=bag[i]-1;splitNum.value=Math.max(1,Math.floor(bag[i]/2));splitNum.disabled=bag[i]===2;splitBox.hidden=false;positionSplit(i);document.querySelector("#splitValue").textContent=splitNum.value;splitNum.focus();return}
  if(selected>=0&&selected!==i){moveBag(selected,i);return}
@@ -1159,7 +1162,7 @@ function positionSplit(i){
  splitBox.style.top=(rect.top-box.height-9>=8?rect.top-box.height-9:rect.bottom+9)+'px';
 }
 splitNum.oninput=()=>document.querySelector('#splitValue').textContent=splitNum.value;
-document.querySelector('#splitGo').onclick=()=>{if(splitIndex<0)return;const from=splitIndex;const amount=Math.max(1,Math.min(bag[from]-1,Number(splitNum.value)||1));const dest=bag.indexOf(0);if(dest<0){splitBox.hidden=true;splitIndex=-1;splitAmount=0;selected=-1;renderInventory();document.querySelector('#inventory .hint').textContent='Нет свободной ячейки';return}moveBag(from,dest,amount);};
+document.querySelector('#splitGo').onclick=()=>{if(splitIndex<0)return;const from=splitIndex;const amount=Math.max(1,Math.min(bag[from]-1,Number(splitNum.value)||1));const dest=bag.findIndex((v,i)=>v===0&&!(i===bag.indexOf(0)&&winterProgress.snowballs>0));if(dest<0){splitBox.hidden=true;splitIndex=-1;splitAmount=0;selected=-1;renderInventory();document.querySelector('#inventory .hint').textContent='Нет свободной ячейки';return}moveBag(from,dest,amount);};
 document.querySelector('#splitCancel').onclick=()=>{splitIndex=-1;splitAmount=0;selected=-1;renderInventory()};
 function closeInventory(resume=true){
  inventoryOpen=false;inventory.classList.remove('open');restoreStats();mix();
