@@ -983,7 +983,7 @@ let windGustLevel=.045;
 function mix(){
  const el=document.getElementById('master');if(!el)return;
  const label=document.querySelector('#mixer output');if(label)label.textContent=el.value+'%';
- if(audio)masterGain.gain.setTargetAtTime((active||inventoryOpen)?Math.pow(Number(el.value)/100,1.35):0,audio.currentTime,.12);
+ if(audio)masterGain.gain.setTargetAtTime((active||inventoryOpen||winterClickerOpen)?Math.pow(Number(el.value)/100,1.35):0,audio.currentTime,.12);
 }
 const volumeSlider=document.getElementById('master');
 const volumeKey='island.masterVolume';
@@ -1054,7 +1054,7 @@ function woodSnap(volume,panValue,stove=false){
 }
 let nextBellPhrase=0;
 function playWinterBells(t){
- if(!audio||!active||t<nextBellPhrase)return;
+ if(!audio||!(active||winterClickerOpen)||t<nextBellPhrase)return;
  nextBellPhrase=t+18+Math.random()*12;
  // Original, sparse celesta-like winter motif, synthesized locally.
  const notes=[79,76,74,72,76,79,81,79,74,76,72];
