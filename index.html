@@ -818,7 +818,7 @@ for(let i=0;i<18;i++){
 
 scene.add(camera);
 
-let inventoryOpen=false;
+let inventoryOpen=false,gameStarted=false,paused=false,adminOpen=false,adminWasPaused=false,frozenAt=0,ignoreEscapeUntil=0;
 const keys={};let yaw=0,pitch=0,x=-1,z=5,y=0,vy=0,active=false,viewFloor=0;
 const playerSaveKey='island.player.v1';
 try{
@@ -1013,17 +1013,14 @@ function updateWinterWorld(now,dt){
  if(winterSaveClock>=4){winterSaveClock=0;saveWinterVillage()}
 }
 function openTreeWorkshop(){
- if(treeWorkshopOpen||inventoryOpen)return;
- treeWorkshopOpen=true;active=false;document.body.classList.remove('playing');document.body.classList.add('winter-clicker-open');
+ if(treeWorkshopOpen||inventoryOpen||adminOpen)return;
+ treeWorkshopOpen=true;active=false;freezeWorld();document.body.classList.remove('playing');document.body.classList.add('tree-workshop-open');
  document.getElementById('treeWorkshop').classList.add('open');menu.style.display='none';mix();renderWinterVillage();document.exitPointerLock();
 }
 function closeTreeWorkshop(resume=true){
  if(!treeWorkshopOpen)return;
- treeWorkshopOpen=false;document.body.classList.remove('winter-clicker-open');document.getElementById('treeWorkshop').classList.remove('open');saveWinterVillage();
- if(resume){
-  active=true;document.body.classList.add('playing');menu.style.display='none';mix();
-  try{const result=renderer.domElement.requestPointerLock?.();if(result&&typeof result.catch==='function')result.catch(()=>{})}catch(e){}
- }else menu.style.display='grid';
+ treeWorkshopOpen=false;document.body.classList.remove('tree-workshop-open');document.getElementById('treeWorkshop').classList.remove('open');saveWinterVillage();
+ if(resume)requestGameLock();else showPause();
 }
 document.getElementById('wcClose').addEventListener('click',()=>closeTreeWorkshop(true));
 document.getElementById('treeWorkshop').addEventListener('click',e=>{if(e.target.id==='treeWorkshop')closeTreeWorkshop(true)});
@@ -1122,7 +1119,7 @@ let windGustLevel=.045;
 function mix(){
  const el=document.getElementById('master');if(!el)return;
  const label=document.querySelector('#mixer output');if(label)label.textContent=el.value+'%';
- if(audio)masterGain.gain.setTargetAtTime((active||inventoryOpen||treeWorkshopOpen)?Math.pow(Number(el.value)/100,1.35):0,audio.currentTime,.12);
+ if(audio)masterGain.gain.setTargetAtTime((active||inventoryOpen||treeWorkshopOpen||adminOpen)?Math.pow(Number(el.value)/100,1.35):0,audio.currentTime,.12);
 }
 const volumeSlider=document.getElementById('master');
 const volumeKey='island.masterVolume';
@@ -1307,51 +1304,101 @@ splitNum.oninput=()=>document.querySelector('#splitValue').textContent=splitNum.
 document.querySelector('#splitGo').onclick=()=>{if(splitIndex<0)return;const from=splitIndex;const amount=Math.max(1,Math.min(bag[from]-1,Number(splitNum.value)||1));const dest=bag.findIndex((v,i)=>v===0&&!(i===bag.indexOf(0)&&winterProgress.snowballs>0));if(dest<0){splitBox.hidden=true;splitIndex=-1;splitAmount=0;selected=-1;renderInventory();document.querySelector('#inventory .hint').textContent='Нет свободной ячейки';return}moveBag(from,dest,amount);};
 document.querySelector('#splitCancel').onclick=()=>{splitIndex=-1;splitAmount=0;selected=-1;renderInventory()};
 function closeInventory(resume=true){
- inventoryOpen=false;inventory.classList.remove('open');restoreStats();mix();
- if(resume)renderer.domElement.requestPointerLock?.();
- else menu.style.display='grid';
+ inventoryOpen=false;inventory.classList.remove('open');restoreStats();
+ if(resume)requestGameLock();else showPause();
 }
 function openInventory(){
- inventoryOpen=true;inventory.classList.add('open');inventoryStats.append(stats);mix();document.exitPointerLock();
+ inventoryOpen=true;active=false;document.body.classList.remove('playing');inventory.classList.add('open');inventoryStats.append(stats);freezeWorld();mix();document.exitPointerLock();
 }
 const menu=document.querySelector('#menu');
-function start(){
- // Enter gameplay immediately. Pointer lock is an optional mouse-look enhancement,
- // not a requirement for starting the game.
- initAudio();
- active=true;
- document.body.classList.add('playing');
- menu.style.display='none';
- mix();
+const pauseScreen=document.getElementById('pauseScreen'),adminPanel=document.getElementById('adminPanel');
+const adminFeedback=document.getElementById('adminFeedback');
+function freezeWorld(){if(!frozenAt)frozenAt=performance.now()}
+function unfreezeWorld(){
+ if(!frozenAt)return;
+ const elapsed=performance.now()-frozenAt;
+ for(const pickup of snowballPickups)if(!pickup.available&&pickup.respawnAt>0)pickup.respawnAt+=elapsed;
+ frozenAt=0;
+}
+function clearKeys(){for(const k in keys)keys[k]=false;resetGather()}
+function showPause(){
+ paused=true;active=false;freezeWorld();document.body.classList.remove('playing');
+ document.body.classList.add('game-paused');pauseScreen.classList.add('open');menu.style.display='none';
+ clearKeys();mix();
+}
+function pauseGame(){
+ if(!gameStarted||paused)return;
+ showPause();
+ if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();
+}
+function requestGameLock(){
+ if(!gameStarted){start();return}
+ adminOpen=false;adminPanel.classList.remove('open');paused=false;pauseScreen.classList.remove('open');menu.style.display='none';
+ unfreezeWorld();mix();
  const canvas=renderer.domElement;
  if(canvas.requestPointerLock){
-  try{
-   const result=canvas.requestPointerLock();
-   if(result&&typeof result.catch==='function'){
-    result.catch(()=>{ /* Keep the game running without pointer lock. */ });
-   }
-  }catch(err){ /* Keep the game running without pointer lock. */ }
- }
+  try{const result=canvas.requestPointerLock();if(result&&typeof result.catch==='function')result.catch(()=>{active=true;paused=false;document.body.classList.add('playing');mix()})}
+  catch(err){active=true;document.body.classList.add('playing');mix()}
+ }else{active=true;document.body.classList.add('playing');mix()}
+}
+function start(){gameStarted=true;paused=false;adminOpen=false;initAudio();menu.style.display='none';pauseScreen.classList.remove('open');requestGameLock()}
+function returnToTitle(){
+ savePlayer();saveWinterVillage();gameStarted=false;paused=false;active=false;adminOpen=false;inventoryOpen=false;treeWorkshopOpen=false;
+ pauseScreen.classList.remove('open');adminPanel.classList.remove('open');document.getElementById('treeWorkshop').classList.remove('open');inventory.classList.remove('open');restoreStats();
+ document.body.classList.remove('playing','game-paused','tree-workshop-open');menu.style.display='grid';unfreezeWorld();clearKeys();mix();
+ if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();
+}
+function openAdmin(){
+ if(!gameStarted||adminOpen||inventoryOpen||treeWorkshopOpen)return;
+ adminWasPaused=paused;adminOpen=true;active=false;freezeWorld();document.body.classList.remove('playing');pauseScreen.classList.remove('open');adminPanel.classList.add('open');menu.style.display='none';clearKeys();mix();
+ if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();
+}
+function closeAdmin(){
+ if(!adminOpen)return;
+ adminOpen=false;adminPanel.classList.remove('open');adminFeedback.textContent='Изменения сохранены.';
+ if(adminWasPaused){paused=true;pauseScreen.classList.add('open');mix()}else requestGameLock();
 }
 document.querySelector('#play').addEventListener('click',e=>{e.preventDefault();start()});
 document.querySelector('#full').onclick=()=>document.documentElement.requestFullscreen?.();
-document.addEventListener('pointerlockchange',()=>{active=document.pointerLockElement===renderer.domElement;document.body.classList.toggle('playing',active);mix();if(active&&inventoryOpen){inventoryOpen=false;inventory.classList.remove('open');restoreStats()}menu.style.display=(active||inventoryOpen||treeWorkshopOpen)?'none':'grid';if(!active){for(let k in keys)keys[k]=false}});
+document.getElementById('pauseResume').addEventListener('click',requestGameLock);
+document.getElementById('pauseToTitle').addEventListener('click',returnToTitle);
+document.getElementById('adminClose').addEventListener('click',closeAdmin);
+document.addEventListener('pointerlockchange',()=>{
+ const locked=document.pointerLockElement===renderer.domElement,wasActive=active;
+ active=locked;document.body.classList.toggle('playing',locked);
+ if(locked){gameStarted=true;paused=false;pauseScreen.classList.remove('open');document.body.classList.remove('game-paused')}
+ else{
+  clearKeys();
+  if(wasActive&&gameStarted&&!inventoryOpen&&!treeWorkshopOpen&&!adminOpen){paused=true;freezeWorld();document.body.classList.add('game-paused');pauseScreen.classList.add('open');ignoreEscapeUntil=performance.now()+360}
+ }
+ menu.style.display=gameStarted?'none':'grid';mix();
+});
 document.addEventListener('pointerlockerror',()=>{
- // Keep the game startable even when the browser refuses pointer lock.
- active=true;document.body.classList.add('playing');menu.style.display='none';
- const hint=document.querySelector('#hud');if(hint)hint.textContent='Island · Нажми P или Esc для паузы';
+ active=true;paused=false;gameStarted=true;pauseScreen.classList.remove('open');document.body.classList.add('playing');document.body.classList.remove('game-paused');menu.style.display='none';unfreezeWorld();mix();
+ const hint=document.querySelector('#hud');if(hint)hint.textContent='Island · управление мышью доступно без захвата';
 });
 document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.002;pitch=Math.max(-1.48,Math.min(1.48,pitch-e.movementY*.002))}});
 addEventListener('keydown',e=>{
-
  if(treeWorkshopOpen){if(e.code==='Escape'){e.preventDefault();closeTreeWorkshop(true)}return}
- if(e.code==='KeyP'&&!e.repeat&&!inventoryOpen){if(active){e.preventDefault();document.exitPointerLock();return}if(menu.style.display==='grid'){e.preventDefault();start();return}}
- if(e.code==='KeyR'&&!e.repeat&&(active||inventoryOpen)){e.preventDefault();if(inventoryOpen)closeInventory();else openInventory();return}
+ if(adminOpen){if(e.code==='Escape'||e.code==='KeyY'){e.preventDefault();closeAdmin()}return}
  if(inventoryOpen){if(e.code==='Escape'){e.preventDefault();closeInventory(false)}return}
+ if(e.code==='KeyY'&&!e.repeat&&gameStarted){e.preventDefault();openAdmin();return}
+ if(e.code==='KeyP'&&!e.repeat){
+  if(active){e.preventDefault();pauseGame();return}
+  if(paused){e.preventDefault();requestGameLock();return}
+  if(!gameStarted){e.preventDefault();start();return}
+ }
+ if(e.code==='Escape'&&!e.repeat){
+  if(active){e.preventDefault();pauseGame();return}
+  if(paused&&performance.now()>ignoreEscapeUntil){e.preventDefault();requestGameLock();return}
+ }
+ if(e.code==='KeyR'&&!e.repeat&&(active||inventoryOpen)){e.preventDefault();if(inventoryOpen)closeInventory();else openInventory();return}
  keys[e.code]=true;
  if(active&&e.code==='KeyE'&&!e.repeat){e.preventDefault();interact()}
  if(active&&!seated&&e.code==='Space'){e.preventDefault();if(y<=0)vy=5.2}
-});addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyE')resetGather()});
+});
+addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyE')resetGather()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){savePlayer();saveWinterVillage();if(active)pauseGame()}});
 function resizeGame(){
  const w=document.documentElement.clientWidth||innerWidth,h=document.documentElement.clientHeight||innerHeight;
  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
