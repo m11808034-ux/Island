@@ -56,12 +56,6 @@ body.playing #treeWorkshopTip{display:flex}
 #treeWorkshop #wcBalance{display:block;margin-top:3px;color:#ffdf9c;font:700 31px/1.1 system-ui;font-variant-numeric:tabular-nums}
 #treeWorkshop .wc-rate{padding-left:12px;border-left:1px solid #ffffff24;text-align:right;color:#d5e3d6;font:12px/1.7 system-ui;white-space:nowrap}
 #treeWorkshop .wc-rate strong{display:block;color:#f4d995;font-size:16px;font-variant-numeric:tabular-nums}
-#treeWorkshop #wcTap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:112px;margin:0;padding:12px;border:1px solid #f5dfad88;border-radius:16px;background:radial-gradient(circle at 50% 0%,#fff5d944,transparent 60%),linear-gradient(145deg,#d9e8d7,#b8d5c7);color:#27483e;box-shadow:0 7px 0 #789e8b,0 12px 24px #102e2a55;transition:transform .12s,box-shadow .12s}
-#treeWorkshop #wcTap:hover{filter:brightness(1.04)}
-#treeWorkshop #wcTap:active,#treeWorkshop #wcTap.pop{transform:translateY(4px);box-shadow:0 3px 0 #789e8b,0 7px 15px #102e2a55}
-#treeWorkshop #wcTap .wc-snowflake{font-size:30px;line-height:1.1;color:#527f87;text-shadow:0 1px #fff}
-#treeWorkshop #wcTap strong{font:700 15px system-ui}
-#treeWorkshop #wcTap small{margin:0;color:#496b60;font:12px system-ui}
 #treeWorkshop .wc-section-title{display:flex;align-items:center;justify-content:space-between;margin:21px 0 9px;color:#e5e9d8;font:700 11px system-ui;letter-spacing:1.2px;text-transform:uppercase}
 #treeWorkshop .wc-upgrades{display:grid;gap:8px}
 #treeWorkshop .wc-upgrade{display:flex;align-items:center;gap:11px;width:100%;margin:0;padding:11px 12px;border:1px solid #ffffff1b;border-radius:13px;background:linear-gradient(120deg,#ffffff0d,#ffffff06);color:#f2eddb;text-align:left;transition:background .15s,border-color .15s}
@@ -166,12 +160,18 @@ body.playing,body.playing canvas{cursor:none}
 #adminPanel #adminFeedback{margin-top:13px;padding:10px 12px;border-radius:9px;background:#ffffff0a;color:#c5d6cd;font:11px/1.5 system-ui}
 #adminPanel .admin-footer{display:block;margin-top:12px;color:#9eb4b6;text-align:center;font:10px system-ui}
 @media(max-width:520px){#adminPanel .admin-grid{grid-template-columns:1fr}#adminPanel .admin-panel{padding:17px}}
+#beaconLocator{position:fixed;top:96px;left:16px;z-index:8;display:none;align-items:center;gap:9px;padding:8px 11px;border:1px solid rgba(226,241,247,.22);border-radius:11px;background:rgba(26,48,57,.7);box-shadow:0 4px 16px #0e222c44;backdrop-filter:blur(8px);color:#eaf3ef;text-shadow:none}
+body.playing #beaconLocator{display:flex}
+#beaconLocator>span:first-child{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#a5d6e522;color:#c5f1ff;font-size:19px}
+#beaconLocator .beacon-loc-copy b{display:block;font:650 11px system-ui}
+#beaconLocator .beacon-loc-copy small{display:block;margin:2px 0 0;color:#b9ccce;font:10px system-ui}
 </style>
 </head><body>
 <div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>E</kbd><span>Поднять снежок / взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>P</kbd><span>Пауза / продолжить</span></div><div class="keys"><kbd>Y</kbd><span>Панель администратора</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v2.0.0</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
 
 
 <div id="winterCurrencyHud"><span class="wh-icon">❄</span><strong id="winterHudBalance">0</strong><small>Снежки</small></div>
+<div id="beaconLocator"><span id="beaconArrow">↑</span><span class="beacon-loc-copy"><b>Северный маяк</b><small id="beaconDistance">Ищи на острове</small></span></div>
 <div id="treeWorkshop" role="dialog" aria-modal="true" aria-labelledby="wcTitle">
  <section class="wc-panel">
   <div class="wc-head">
@@ -940,6 +940,13 @@ const beaconCrystal=beaconPart(new T.OctahedronGeometry(.48,1),beaconCrystalMat,
 const beaconBeam=beaconPart(new T.CylinderGeometry(.08,.72,13,16,1,true),beaconBeamMat,0,10.15,0);beaconBeam.visible=false;beaconBeam.castShadow=false;beaconBeam.receiveShadow=false;
 const beaconLight=new T.PointLight(0x83ddff,.12,18);beaconLight.position.set(0,3.7,0);beaconGroup.add(beaconLight);
 const beaconCosts=[8,16,28];
+const beaconArrow=document.getElementById('beaconArrow'),beaconDistance=document.getElementById('beaconDistance');let beaconLocatorClock=0;
+function updateBeaconLocator(dt){
+ beaconLocatorClock+=dt;if(beaconLocatorClock<.22)return;beaconLocatorClock=0;
+ if(winterProgress.beaconLevel>=3){beaconArrow.textContent='✦';beaconDistance.textContent='Маяк восстановлен';return}
+ const dx=beaconX-x,dz=beaconZ-z,angle=Math.atan2(dx,-dz)-yaw,arrows=['↑','↗','→','↘','↓','↙','←','↖'];
+ beaconArrow.textContent=arrows[(Math.round(angle/(Math.PI/4))+8)%8];beaconDistance.textContent=Math.round(Math.hypot(dx,dz))+' м';
+}
 function renderAuroraBeacon(){const level=winterProgress.beaconLevel;beaconCrystalMat.emissiveIntensity=[.12,.35,.72,1.25][level];beaconLight.intensity=[.12,1.1,2.4,4.2][level];beaconRing.visible=level>0;beaconBeam.visible=level>=3;skyUniforms.auroraBoost.value=level/3}
 function activateAuroraBeacon(){
  const level=winterProgress.beaconLevel;if(level>=3){notice='Северный маяк полностью восстановлен. Полярное сияние снова озаряет остров.';noticeUntil=performance.now()+2600;return}
@@ -1007,6 +1014,7 @@ function updateWinterWorld(now,dt){
   pickup.group.position.y=pickup.baseY+.008;
  }
  if(snowBuddyHead)snowBuddyHead.rotation.z=Math.sin(now*.00055)*.012;
+ updateBeaconLocator(dt);
  beaconRing.rotation.z+=dt*(.18+winterProgress.beaconLevel*.12);beaconCrystal.rotation.y+=dt*(.2+winterProgress.beaconLevel*.08);beaconLight.intensity=[.12,1.1,2.4,4.2][winterProgress.beaconLevel]*(.92+.08*Math.sin(now*.003));
  for(let i=0;i<holidayTreeBulbs.length;i++){const bulb=holidayTreeBulbs[i];if(bulb.material)bulb.material.emissiveIntensity=.7+.32*(.5+.5*Math.sin(now*.002+i*1.7))}
  winterUiClock+=dt;winterSaveClock+=dt;
@@ -1334,7 +1342,7 @@ function pauseGame(){
 }
 function requestGameLock(){
  if(!gameStarted){start();return}
- adminOpen=false;adminPanel.classList.remove('open');paused=false;pauseScreen.classList.remove('open');menu.style.display='none';
+ adminOpen=false;adminPanel.classList.remove('open');paused=false;pauseScreen.classList.remove('open');document.body.classList.remove('game-paused');menu.style.display='none';
  unfreezeWorld();mix();
  const canvas=renderer.domElement;
  if(canvas.requestPointerLock){
