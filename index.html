@@ -646,7 +646,8 @@ function interact(){
 let audio=null,masterGain,windGain,windFilter;
 let windGustLevel=.045;
 function mix(){
- const el=document.getElementById('master');el.nextElementSibling.textContent=el.value+'%';
+ const el=document.getElementById('master');if(!el)return;
+ const label=el.nextElementSibling;if(label)label.textContent=el.value+'%';
  if(audio)masterGain.gain.setTargetAtTime((active||inventoryOpen)?Math.pow(Number(el.value)/100,1.35):0,audio.currentTime,.12);
 }
 const volumeSlider=document.getElementById('master');
