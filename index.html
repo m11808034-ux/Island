@@ -136,7 +136,7 @@ body>canvas{position:fixed;inset:0;display:block;width:100vw!important;height:10
 </style>
 <style>
 body.playing,body.playing canvas{cursor:none}
-#pauseScreen,#adminPanel{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 32%,rgba(90,128,143,.2),rgba(7,18,28,.84)),rgba(7,18,28,.58);backdrop-filter:blur(8px);color:#edf4ed}
+#pauseScreen,#adminPanel{position:fixed;inset:0;z-index:1000;display:none;place-items:center;pointer-events:auto;cursor:auto;padding:18px;background:radial-gradient(ellipse at 50% 32%,rgba(90,128,143,.2),rgba(7,18,28,.84)),rgba(7,18,28,.58);backdrop-filter:blur(8px);color:#edf4ed}
 #pauseScreen.open,#adminPanel.open{display:grid}
 #pauseScreen .state-panel{width:min(360px,92vw);padding:30px;text-align:left;background:linear-gradient(150deg,#29434aef,#172c36f5);border:1px solid #e8f4e733;border-radius:22px;box-shadow:0 24px 70px #07141c88}
 #pauseScreen .state-kicker,.state-kicker{font:700 10px system-ui;letter-spacing:2px;color:#b9d1c5}
@@ -173,7 +173,7 @@ body.playing #beaconLocator{display:flex}
 body.playing #stormStatus{display:flex}
 </style>
 </head><body>
-<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Подобрать снежок / взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>P</kbd><span>Пауза / продолжить</span></div><div class="keys"><kbd>Y</kbd><span>Панель администратора</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v2.0.2</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
+<div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Подобрать снежок / взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>P</kbd><span>Пауза / продолжить</span></div><div class="keys"><kbd>Y</kbd><span>Панель администратора</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v2.0.3</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
 
 
 <div id="winterCurrencyHud"><span class="wh-icon">❄</span><strong id="winterHudBalance">0</strong><small>Снежки</small></div>
@@ -204,7 +204,7 @@ body.playing #stormStatus{display:flex}
  </section>
 </div>
 <div id="pauseScreen" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
- <section class="state-panel"><div class="state-kicker">ЗИМНИЙ ОСТРОВ</div><h2 id="pauseTitle">Пауза</h2><p>Остров замер в ожидании твоего возвращения.</p><button id="pauseResume" type="button">Продолжить игру</button><button id="pauseToTitle" class="state-secondary" type="button">В главное меню</button><small>Esc или P — продолжить</small></section>
+ <section class="state-panel"><div class="state-kicker">ЗИМНИЙ ОСТРОВ</div><h2 id="pauseTitle">Пауза</h2><p>Остров замер в ожидании твоего возвращения.</p><button id="pauseResume" type="button">Продолжить игру</button><button id="pauseToTitle" class="state-secondary" type="button">В главное меню</button><small>P — продолжить</small></section>
 </div>
 <div id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
  <section class="admin-panel"><header><div><div class="state-kicker">ЛОКАЛЬНЫЕ ИНСТРУМЕНТЫ</div><h2 id="adminTitle">Панель администратора</h2><p>Управление миром и тестовыми данными.</p></div><button id="adminClose" type="button" aria-label="Закрыть">×</button></header>
@@ -219,7 +219,7 @@ body.playing #stormStatus{display:flex}
   <div id="adminFeedback" role="status">Изменения сохраняются в этом браузере.</div><small class="admin-footer">Y — открыть/закрыть · Esc — закрыть</small>
  </section>
 </div>
-<div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>P / Esc — пауза и продолжить · Y — администратор</p></details><details class="menu-help menu-changelog"><summary>Что нового · v2.0.2</summary><ul><li>Мастерская открывается только возле ёлки через E.</li><li>Ёлка получила неровные снежные ветви и более естественный силуэт.</li><li>Добавлен тихий зимний звон колокольчиков на фоне.</li><li>Исправлено масштабирование в полноэкранном режиме.</li><li>Снежки теперь лежат прямо на острове: наведи прицел и нажми E, чтобы поднять.</li><li>Возле домика появилась настоящая ёлка за маленьким забором; за снежки она растёт и получает гирлянды, игрушки, звезду и подарки.</li><li>Добавлено сохранение собранных снежков и уровня ёлки.</li><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li><li>Полностью переработан сбор снежков: теперь они лежат на снегу, а не парят над землёй.</li><li>За каждые пять физически найденных снежков выдаётся награда экспедиции.</li><li>Добавлена северная сигнальная башня с тремя этапами восстановления и усилением северного сияния.</li><li>Добавлен полноценный экран паузы и администраторская панель на Y.</li><li>Обновлены модель снеговика, звуковая среда и зимняя музыкальная тема.</li><li>Добавлена периодическая метель: снег сносит ветром, видимость падает, а укрытие помогает сохранить тепло.</li><li>Исправлена пауза в меню ёлки: P открывает паузу поверх мастерской, а продолжение возвращает обратно в неё без захвата мыши.</li></ul></details></section></div>
+<div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>P — пауза/продолжить · Esc — открыть паузу · Y — администратор</p></details><details class="menu-help menu-changelog"><summary>Что нового · v2.0.3</summary><ul><li>Мастерская открывается только возле ёлки через E.</li><li>Ёлка получила неровные снежные ветви и более естественный силуэт.</li><li>Добавлен тихий зимний звон колокольчиков на фоне.</li><li>Исправлено масштабирование в полноэкранном режиме.</li><li>Снежки теперь лежат прямо на острове: наведи прицел и нажми E, чтобы поднять.</li><li>Возле домика появилась настоящая ёлка за маленьким забором; за снежки она растёт и получает гирлянды, игрушки, звезду и подарки.</li><li>Добавлено сохранение собранных снежков и уровня ёлки.</li><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li><li>Полностью переработан сбор снежков: теперь они лежат на снегу, а не парят над землёй.</li><li>За каждые пять физически найденных снежков выдаётся награда экспедиции.</li><li>Добавлена северная сигнальная башня с тремя этапами восстановления и усилением северного сияния.</li><li>Добавлен полноценный экран паузы и администраторская панель на Y.</li><li>Обновлены модель снеговика, звуковая среда и зимняя музыкальная тема.</li><li>Добавлена периодическая метель: снег сносит ветром, видимость падает, а укрытие помогает сохранить тепло.</li><li>Исправлена пауза в меню ёлки: P открывает паузу поверх мастерской, а продолжение возвращает обратно в неё без захвата мыши.</li></ul></details></section></div>
 <script type="module">
 import * as T from 'three';
 const scene=new T.Scene();scene.background=new T.Color(0xb8cddd);scene.fog=new T.FogExp2(0xb8cddd,.018);
@@ -826,7 +826,7 @@ for(let i=0;i<18;i++){
 
 scene.add(camera);
 
-let inventoryOpen=false,gameStarted=false,paused=false,pausedFromWorkshop=false,adminOpen=false,adminWasPaused=false,frozenAt=0,worldTimeOffset=0,ignoreEscapeUntil=0;
+let inventoryOpen=false,gameStarted=false,paused=false,pausedFromWorkshop=false,adminOpen=false,adminWasPaused=false,frozenAt=0,worldTimeOffset=0;
 const keys={};let yaw=0,pitch=0,x=-1,z=5,y=0,vy=0,active=false,viewFloor=0;
 const playerSaveKey='island.player.v1';
 try{
@@ -1340,6 +1340,7 @@ function openInventory(){
 }
 const menu=document.querySelector('#menu');
 const pauseScreen=document.getElementById('pauseScreen'),adminPanel=document.getElementById('adminPanel');
+function setOverlayVisible(el,visible){el.classList.toggle('open',visible);el.style.display=visible?'grid':'none';}
 const adminFeedback=document.getElementById('adminFeedback');
 function freezeWorld(){if(!frozenAt)frozenAt=performance.now()}
 function unfreezeWorld(){
@@ -1352,7 +1353,7 @@ function unfreezeWorld(){
 function clearKeys(){for(const k in keys)keys[k]=false;resetGather()}
 function showPause(){
  paused=true;active=false;freezeWorld();document.body.classList.remove('playing');
- document.body.classList.add('game-paused');pauseScreen.classList.add('open');menu.style.display='none';
+ document.body.classList.add('game-paused');setOverlayVisible(pauseScreen,true);menu.style.display='none';
  clearKeys();mix();
 }
 function pauseGame(){
@@ -1363,14 +1364,14 @@ function pauseGame(){
 }
 function resumeFromPause(){
  if(pausedFromWorkshop&&treeWorkshopOpen){
-  pausedFromWorkshop=false;paused=false;pauseScreen.classList.remove('open');document.body.classList.remove('game-paused');menu.style.display='none';mix();
+  pausedFromWorkshop=false;paused=false;setOverlayVisible(pauseScreen,false);document.body.classList.remove('game-paused');menu.style.display='none';mix();
   return;
  }
  pausedFromWorkshop=false;requestGameLock();
 }
 function requestGameLock(){
  if(!gameStarted){start();return}
- adminOpen=false;adminPanel.classList.remove('open');paused=false;pauseScreen.classList.remove('open');document.body.classList.remove('game-paused');menu.style.display='none';
+ adminOpen=false;setOverlayVisible(adminPanel,false);paused=false;setOverlayVisible(pauseScreen,false);document.body.classList.remove('game-paused');menu.style.display='none';
  unfreezeWorld();mix();
  const canvas=renderer.domElement;
  if(canvas.requestPointerLock){
@@ -1378,22 +1379,22 @@ function requestGameLock(){
   catch(err){active=true;document.body.classList.add('playing');mix()}
  }else{active=true;document.body.classList.add('playing');mix()}
 }
-function start(){gameStarted=true;paused=false;adminOpen=false;initAudio();menu.style.display='none';pauseScreen.classList.remove('open');requestGameLock()}
+function start(){gameStarted=true;paused=false;adminOpen=false;initAudio();menu.style.display='none';setOverlayVisible(pauseScreen,false);requestGameLock()}
 function returnToTitle(){
  savePlayer();saveWinterVillage();gameStarted=false;paused=false;pausedFromWorkshop=false;active=false;adminOpen=false;inventoryOpen=false;treeWorkshopOpen=false;
- pauseScreen.classList.remove('open');adminPanel.classList.remove('open');document.getElementById('treeWorkshop').classList.remove('open');inventory.classList.remove('open');restoreStats();
+ setOverlayVisible(pauseScreen,false);setOverlayVisible(adminPanel,false);document.getElementById('treeWorkshop').classList.remove('open');inventory.classList.remove('open');restoreStats();
  document.body.classList.remove('playing','game-paused','tree-workshop-open');menu.style.display='grid';unfreezeWorld();clearKeys();mix();
  if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();
 }
 function openAdmin(){
  if(!gameStarted||adminOpen||inventoryOpen||treeWorkshopOpen)return;
- adminWasPaused=paused;adminOpen=true;active=false;freezeWorld();document.body.classList.remove('playing');pauseScreen.classList.remove('open');adminPanel.classList.add('open');menu.style.display='none';clearKeys();mix();
+ adminWasPaused=paused;adminOpen=true;active=false;freezeWorld();document.body.classList.remove('playing');setOverlayVisible(pauseScreen,false);setOverlayVisible(adminPanel,true);menu.style.display='none';clearKeys();mix();
  if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();
 }
 function closeAdmin(){
  if(!adminOpen)return;
- adminOpen=false;adminPanel.classList.remove('open');adminFeedback.textContent='Изменения сохранены.';
- if(adminWasPaused){paused=true;pauseScreen.classList.add('open');mix()}else requestGameLock();
+ adminOpen=false;setOverlayVisible(adminPanel,false);adminFeedback.textContent='Изменения сохранены.';
+ if(adminWasPaused){paused=true;setOverlayVisible(pauseScreen,true);document.body.classList.add('game-paused');mix()}else requestGameLock();
 }
 document.querySelector('#play').addEventListener('click',e=>{e.preventDefault();start()});
 document.querySelector('#full').onclick=()=>document.documentElement.requestFullscreen?.();
@@ -1403,18 +1404,23 @@ document.getElementById('adminClose').addEventListener('click',closeAdmin);
 document.addEventListener('pointerlockchange',()=>{
  const locked=document.pointerLockElement===renderer.domElement,wasActive=active;
  active=locked;document.body.classList.toggle('playing',locked);
- if(locked){gameStarted=true;paused=false;pauseScreen.classList.remove('open');document.body.classList.remove('game-paused')}
+ if(locked){gameStarted=true;paused=false;setOverlayVisible(pauseScreen,false);document.body.classList.remove('game-paused')}
  else{
   clearKeys();
-  if(gameStarted&&!paused&&!inventoryOpen&&!treeWorkshopOpen&&!adminOpen){showPause();ignoreEscapeUntil=performance.now()+500}
+  if(gameStarted&&!paused&&!inventoryOpen&&!treeWorkshopOpen&&!adminOpen){showPause()}
  }
  menu.style.display=gameStarted?'none':'grid';mix();
 });
 document.addEventListener('pointerlockerror',()=>{
- active=true;paused=false;gameStarted=true;pauseScreen.classList.remove('open');document.body.classList.add('playing');document.body.classList.remove('game-paused');menu.style.display='none';unfreezeWorld();mix();
+ active=true;paused=false;gameStarted=true;setOverlayVisible(pauseScreen,false);document.body.classList.add('playing');document.body.classList.remove('game-paused');menu.style.display='none';unfreezeWorld();mix();
  const hint=document.querySelector('#hud');if(hint)hint.textContent='Island · управление мышью доступно без захвата';
 });
 document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.002;pitch=Math.max(-1.48,Math.min(1.48,pitch-e.movementY*.002))}});
+// Capture Escape early: browsers may release pointer lock before the bubbling key handler runs.
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Escape'||e.repeat||!gameStarted||paused||inventoryOpen||treeWorkshopOpen||adminOpen)return;
+ e.preventDefault();pauseGame();
+},true);
 addEventListener('keydown',e=>{
  if(treeWorkshopOpen){
   if(e.code==='KeyP'&&!e.repeat){
@@ -1440,7 +1446,7 @@ addEventListener('keydown',e=>{
   if(!gameStarted){e.preventDefault();start();return}
  }
  if(e.code==='Escape'&&!e.repeat){
-  if(active){e.preventDefault();pauseGame();return}
+  if(gameStarted&&!paused){e.preventDefault();pauseGame();return}
   if(paused){e.preventDefault();return}
  }
  if(e.code==='KeyR'&&!e.repeat&&(active||inventoryOpen)){e.preventDefault();if(inventoryOpen)closeInventory();else openInventory();return}
