@@ -1601,4 +1601,4 @@ fireShader.uniforms.clock.value=t;coalMat.emissiveIntensity=1.25+.22*Math.sin(t*
 glow.intensity=11+2*Math.sin(t*11)+Math.sin(t*19)+(now<warmUntil?2:0);
 sparks.forEach(({m,phase,dx,dz})=>{let p=(t*.55+phase)%1;m.position.set(fireX+dx*p,.5+p*1.8,fireZ+dz*p);m.scale.setScalar(1-p)});
 updateStove(t);updateDayNight(t);skyUniforms.time.value=t;winterSky.position.copy(camera.position);snowShader.uniforms.clock.value=t;snowShader.uniforms.origin.value.copy(camera.position);renderer.render(scene,camera)}requestAnimationFrame(frame);
-</script><div id="gearHud"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M2 23l24-12 13 3 8-4 49-6 2 3-49 9-6 5-11-3-24 13z"/><path d="M45 8l50-6 1 2-50 7z"/></svg><span><span id="gearLabel">Убрана</span><br><kbd>1</kbd> Двухстволка</span></div></body></html>
+</script><div id="gearHud"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M2 23l24-12 13 3 8-4 49-6 2 3-49 9-6 5-11-3-24 13z"/><path d="M45 8l50-6 1 2-50 7z"/></svg><span><span id="gearLabel">Убрана</span><br><kbd>1</kbd> Двустволка</span></div></body></html>
