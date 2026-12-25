@@ -1265,7 +1265,7 @@ function updateInteraction(now){
  if(!active){prompt.style.display='none';return}
  if(now<noticeUntil){prompt.textContent=notice;prompt.style.display='block';return}
  if(seated||targetInteract){
-  prompt.innerHTML='<kbd>E</kbd> '+(seated?'Встать со скамьи':targetInteract.kind==='tree'?(axeHeld?'ЛКМ · рубить дерево · '+targetInteract.treeRef.hits+'/4':'H · взять топор'):targetInteract.kind==='door'?(doorOpen?'Закрыть дверь':'Открыть дверь'):targetInteract.kind==='auroraBeacon'?(winterProgress.beaconLevel>=3?'Осмотреть северный маяк':'Восстановить маяк · '+beaconCosts[winterProgress.beaconLevel]+' ❄'):targetInteract.label);
+  prompt.innerHTML=targetInteract.kind==='tree'?(axeHeld?'<kbd>ЛКМ</kbd> Рубить дерево · '+targetInteract.treeRef.hits+'/4':'<kbd>H</kbd> Взять топор'):'<kbd>E</kbd> '+(seated?'Встать со скамьи':targetInteract.kind==='door'?(doorOpen?'Закрыть дверь':'Открыть дверь'):targetInteract.kind==='auroraBeacon'?(winterProgress.beaconLevel>=3?'Осмотреть северный маяк':'Восстановить маяк · '+beaconCosts[winterProgress.beaconLevel]+' ❄'):targetInteract.label);
   prompt.style.display='block';
  }else prompt.style.display='none';
 }
