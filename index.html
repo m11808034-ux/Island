@@ -912,7 +912,7 @@ function renderInventory(){
  slot.title=snowSlot?'Снежки · '+winterProgress.snowballs:'Пустая ячейка';
  slot.setAttribute('aria-label',slot.title);
  });
- document.querySelector('#inventory .hint').textContent='Предметы персонажа · '+(bag.filter(Boolean).length+(winterProgress.snowballs>0?1:0))+' / 20';
+ document.querySelector('#inventory .hint').textContent='Снежки: '+winterProgress.snowballs+' · Ячейки: '+(bag.filter(Boolean).length+(winterProgress.snowballs>0&&bag.indexOf(0)>=0?1:0))+' / 20';
  const t=document.querySelector('#trash');t.style.outline=selected===20?'2px solid #e8c67a':'';t.innerHTML='🗑';t.draggable=!!trash;
  
  document.querySelector('#trashConfirm').disabled=!trash;
