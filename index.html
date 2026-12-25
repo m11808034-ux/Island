@@ -85,35 +85,55 @@ body.playing #winterClickerTip{display:flex}
 #winterClicker button:focus-visible{outline:2px solid #f3d995;outline-offset:3px}
 @media(max-width:520px){#winterClicker .wc-panel{padding:19px;border-radius:18px}#winterClicker h2{font-size:25px}#winterClicker .wc-balance{padding:12px}#winterClicker #wcBalance{font-size:27px}#winterClicker .wc-upgrade{padding:9px;gap:8px}#winterClicker .wc-upIcon{width:35px;height:35px;font-size:20px}#winterClicker .wc-upText b{font-size:12px}#winterClicker .wc-upText small{font-size:10px}#winterClicker .wc-buy{font-size:12px}}
 </style>
+<style>
+/* Physical snowball collection HUD and tree workshop. */
+#winterCurrencyHud{position:fixed;top:48px;left:16px;z-index:8;display:none;align-items:center;gap:9px;padding:8px 11px;border:1px solid rgba(226,241,247,.25);border-radius:12px;background:rgba(26,48,57,.76);box-shadow:0 4px 16px #0e222c55;backdrop-filter:blur(8px);color:#f2f7f5;text-shadow:none;font:500 12px system-ui;pointer-events:none}
+body.playing #winterCurrencyHud{display:flex}
+#winterCurrencyHud .wh-icon{font-size:20px;color:#d9eff6;text-shadow:0 0 9px #bdeaff88}
+#winterCurrencyHud strong{font:700 16px system-ui;color:#fff0c8;font-variant-numeric:tabular-nums}
+#winterCurrencyHud small{color:#c6d9db;font:11px system-ui}
+#winterClicker .wc-balance{align-items:center}
+#winterClicker .wc-tree-level{padding-left:12px;border-left:1px solid #ffffff24;text-align:right;color:#c5d8ca;font:700 10px system-ui;letter-spacing:1.1px}
+#winterClicker #wcTreeLevel{display:block;margin-top:3px;color:#f5d894;font:700 23px system-ui;font-variant-numeric:tabular-nums;letter-spacing:0}
+#winterClicker .wc-upgrade-main{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 0;padding:13px;border:1px solid #f3d89a55;border-radius:14px;background:linear-gradient(125deg,#d9e8d7,#b9d1c2);color:#28483d;text-align:left;box-shadow:0 5px 0 #789e8b,0 10px 24px #102e2a55;transition:transform .12s,filter .15s,box-shadow .12s}
+#winterClicker .wc-upgrade-main:hover:not(:disabled){filter:brightness(1.05)}
+#winterClicker .wc-upgrade-main:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #789e8b,0 5px 14px #102e2a55}
+#winterClicker .wc-upgrade-main:disabled{opacity:.55;cursor:default;box-shadow:0 3px 0 #607e71}
+#winterClicker .wc-upgrade-main .wc-upIcon{width:44px;height:44px;background:#ffffff88;color:#446e5d}
+#winterClicker .wc-upgrade-main .wc-upText b{color:#25483d;font-size:14px}
+#winterClicker .wc-upgrade-main .wc-upText small{color:#496d60}
+#winterClicker .wc-upgrade-main .wc-buy{color:#395c4e}
+#winterClicker .wc-upgrade-main .wc-buy small{color:#496d60}
+#winterClicker .wc-tree{margin-top:16px}
+#winterClicker .wc-footer{line-height:1.6}
+</style>
 </head><body>
 <div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>C</kbd><span>Улучшения ёлки</span></div><div class="keys"><kbd>E</kbd><span>Поднять снежок / улучшить ёлку</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v0.2.3</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
 
 <div id="winterClickerTip" aria-hidden="true"><span class="wc-tip-icon">❄</span><span class="wc-key">C</span><span>Новогодняя мастерская</span><strong id="winterTipBalance">0</strong></div>
+<div id="winterCurrencyHud"><span class="wh-icon">❄</span><strong id="winterHudBalance">0</strong><small>Снежки · C</small></div>
 <div id="winterClicker" role="dialog" aria-modal="true" aria-labelledby="wcTitle">
  <section class="wc-panel">
   <div class="wc-head">
-   <div><div class="wc-kicker">ЗИМНИЙ ОСТРОВ · НОВОГОДНЯЯ МАСТЕРСКАЯ</div><h2 id="wcTitle">Снежное дело</h2><p class="wc-sub">Собирай снежинки, нанимай помощников и зажги ёлку у домика.</p></div>
-   <button id="wcClose" type="button" aria-label="Закрыть мастерскую">×</button>
+   <div><div class="wc-kicker">ЗИМНИЙ ОСТРОВ · У ДОМИКА</div><h2 id="wcTitle">Новогодняя ёлка</h2><p class="wc-sub">Собирай снежки, разбросанные по острову, и украшай настоящую ёлку во дворе.</p></div>
+   <button id="wcClose" type="button" aria-label="Закрыть">×</button>
   </div>
   <div class="wc-balance">
-   <div><span class="wc-balance-label">ТВОИ СНЕЖИНКИ</span><strong id="wcBalance">0</strong></div>
-   <div class="wc-rate"><span>За нажатие</span><strong id="wcPower">+1</strong><span>В секунду</span><strong id="wcRate">0</strong></div>
-  </div>
-  <button id="wcTap" type="button"><span class="wc-snowflake">❄</span><strong>Собрать снежинки</strong><small id="wcTapGain">+1 за нажатие</small></button>
-  <div class="wc-section-title"><span>Улучшения</span><span>Мастерская</span></div>
-  <div class="wc-upgrades">
-   <button class="wc-upgrade" id="wcGloves" type="button"><span class="wc-upIcon">🧤</span><span class="wc-upText"><b>Тёплые варежки</b><small id="wcGlovesDesc">+1 снежинка за нажатие · ур. 0</small></span><span class="wc-buy"><b id="wcGlovesCost">25</b><small>Купить</small></span></button>
-   <button class="wc-upgrade" id="wcElf" type="button"><span class="wc-upIcon">🧝</span><span class="wc-upText"><b>Эльф-помощник</b><small id="wcElfDesc">+1 снежинка в секунду · ур. 0</small></span><span class="wc-buy"><b id="wcElfCost">80</b><small>Купить</small></span></button>
-   <button class="wc-upgrade" id="wcSleigh" type="button"><span class="wc-upIcon">🛷</span><span class="wc-upText"><b>Сани с подарками</b><small id="wcSleighDesc">+5 снежинок в секунду · ур. 0</small></span><span class="wc-buy"><b id="wcSleighCost">250</b><small>Купить</small></span></button>
+   <div><span class="wc-balance-label">СОБРАНО СНЕЖКОВ</span><strong id="wcBalance">0</strong></div>
+   <div class="wc-tree-level"><span>УРОВЕНЬ ЁЛКИ</span><strong id="wcTreeLevel">0 / 5</strong></div>
   </div>
   <div class="wc-tree">
-   <div class="wc-tree-head"><span class="wc-tree-icon">🎄</span><span class="wc-tree-copy"><b id="wcTreeTitle">Зажги ёлку у домика</b><small id="wcTreeStatus">Собери 100 снежинок, чтобы появились первые огоньки.</small></span></div>
+   <div class="wc-tree-head"><span class="wc-tree-icon" id="wcTreeIcon">🌲</span><span class="wc-tree-copy"><b id="wcTreeTitle">Небольшая ель у домика</b><small id="wcTreeStatus">Найди снежки на острове и начни украшение.</small></span></div>
    <div class="wc-tree-progress"><div id="wcTreeFill"></div></div>
   </div>
-  <p class="wc-footer">C или Esc — вернуться на остров · Прогресс сохраняется автоматически</p>
+  <button class="wc-upgrade-main" id="wcTreeUpgrade" type="button">
+   <span class="wc-upIcon">✨</span>
+   <span class="wc-upText"><b id="wcUpgradeName">Украсить ёлку</b><small id="wcUpgradeDesc">Добавить ветви, гирлянды и праздничные игрушки.</small></span>
+   <span class="wc-buy"><b id="wcTreeCost">4</b><small id="wcUpgradeAction">Улучшить</small></span>
+  </button>
+  <p class="wc-footer">На острове ищи снежки на снегу. Наведи на них прицел и нажми E, чтобы поднять.<br/>C или Esc — закрыть · E возле ёлки — открыть улучшения</p>
  </section>
 </div>
-
 <div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>Esc — пауза · P — продолжить</p></details><details class="menu-help menu-changelog"><summary>Что нового · v0.2.3</summary><ul><li>Снежки теперь лежат прямо на острове: наведи прицел и нажми E, чтобы поднять.</li><li>Возле домика появилась настоящая ёлка за маленьким забором; за снежки она растёт и получает гирлянды, игрушки, звезду и подарки.</li><li>Добавлено сохранение собранных снежков и уровня ёлки.</li><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li></ul></details></section></div>
 <script type="module">
 import * as T from 'three';
@@ -320,45 +340,99 @@ function woodlandTexture(kind){
 const barkMat=new T.MeshStandardMaterial({map:woodlandTexture('bark'),roughness:1,flatShading:true});
 const pineMats=[0x28594e,0x35685d,0x416f64,0x315e57].map(color=>new T.MeshStandardMaterial({color,roughness:1,flatShading:true}));
 const snowMat=new T.MeshStandardMaterial({color:0xe9f2f7,roughness:1,flatShading:true});
-const holidayTreeLights=[],holidayTreeGifts=[];let holidayTreeStar=null;
 function tree(x,z,scale=1){
  let seed=(Math.round(x*19337)^Math.round(z*73891)^48271)>>>0;
  const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  const y=hillHeight(x,z),h=(3.1+r()*1.6)*scale,wide=(.85+r()*.4)*scale;
  solid(x,z,.25*scale);
- const trunk=mesh(new T.CylinderGeometry(.11*scale,.24*scale,h*.78,8),barkMat,x,y+h*.39,z);
+ mesh(new T.CylinderGeometry(.11*scale,.24*scale,h*.78,8),barkMat,x,y+h*.39,z);
  const angle=r()*6.28,levels=5;
  for(let j=0;j<levels;j++){
   const t=j/(levels-1),radius=wide*(1-.72*t),height=h*(.34-.09*t),cy=y+h*(.27+.16*j);
   const g=new T.ConeGeometry(radius,height,9,1);
   const m=mesh(g,pineMats[Math.floor(r()*pineMats.length)],x,cy,z);m.rotation.y=angle+j*.4;
-  const cap=mesh(new T.ConeGeometry(radius*.77,height*.75,9,1),snowMat,x,cy+height*.14,z);
-  cap.rotation.y=m.rotation.y;
- }
- // The pine beside the cabin becomes the island's Christmas tree as the clicker progresses.
- if(Math.abs(x-2)<.01&&Math.abs(z+8)<.01){
-  const bulbColors=[0xffcf73,0xd66a5e,0x92c9be,0xe8e5c4];
-  for(let level=0;level<4;level++){
-   const radius=wide*(.78-level*.13),height=y+h*(.38+level*.15);
-   for(let k=0;k<5;k++){
-    const angle=k*Math.PI*2/5+level*.31,color=bulbColors[(k+level)%bulbColors.length];
-    const bulb=new T.Mesh(new T.SphereGeometry(.052,8,6),new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.75,roughness:.3}));
-    bulb.position.set(x+Math.cos(angle)*radius,height,z+Math.sin(angle)*radius);bulb.visible=false;scene.add(bulb);holidayTreeLights.push(bulb);
-   }
-  }
-  holidayTreeStar=new T.Mesh(new T.OctahedronGeometry(.18,0),new T.MeshStandardMaterial({color:0xffd77e,emissive:0xffb52e,emissiveIntensity:1.6,metalness:.12,roughness:.25}));
-  holidayTreeStar.position.set(x,y+h*1.04,z);holidayTreeStar.visible=false;scene.add(holidayTreeStar);
-  const giftColors=[0x9d4240,0x456d60,0xc49b54];
-  for(let k=0;k<3;k++){
-   const gift=new T.Group(),giftMat=new T.MeshStandardMaterial({color:giftColors[k],roughness:.75}),ribbonMat=new T.MeshStandardMaterial({color:0xf0d99c,roughness:.5});
-   const parcel=new T.Mesh(new T.BoxGeometry(.38,.28,.34),giftMat);parcel.position.y=.14;gift.add(parcel);
-   const ribbon=new T.Mesh(new T.BoxGeometry(.055,.29,.35),ribbonMat);ribbon.position.y=.145;gift.add(ribbon);
-   gift.position.set(x+(k-1)*.39,y,z+.38);gift.visible=false;scene.add(gift);holidayTreeGifts.push(gift);
-  }
+  const cap=mesh(new T.ConeGeometry(radius*.77,height*.75,9,1),snowMat,x,cy+height*.14,z);cap.rotation.y=m.rotation.y;
  }
 }
-const treeSites=[[-9,-3],[-7,-6],[-3,-8],[2,-8],[8,-5],[10,0],[8,6],[-8,5],[-3,8]];
-treeSites.forEach(([x,z])=>tree(x,z));
+const holidayTreeX=3.2,holidayTreeZ=-5.7;
+const holidayFenceHalfW=1.62,holidayFenceHalfD=1.48;
+const holidayTreeGroup=new T.Group();scene.add(holidayTreeGroup);
+const holidayFenceGroup=new T.Group();scene.add(holidayFenceGroup);
+const holidayTreeBulbs=[];
+function addHolidayPart(group,geometry,material,x,y,z){
+ const object=new T.Mesh(geometry,material);object.position.set(x,y,z);object.castShadow=true;object.receiveShadow=true;group.add(object);return object;
+}
+function clearHolidayGroup(group){
+ while(group.children.length){
+  const object=group.children[group.children.length-1];group.remove(object);
+  object.traverse(child=>{if(child.geometry)child.geometry.dispose();if(child.material){if(Array.isArray(child.material))child.material.forEach(m=>m.dispose());else child.material.dispose()}});
+ }
+}
+function buildHolidayFence(level=0){
+ clearHolidayGroup(holidayFenceGroup);
+ const postMat=new T.MeshStandardMaterial({color:0x684a35,roughness:.88}),railMat=new T.MeshStandardMaterial({color:0x926b4b,roughness:.9}),snowCapMat=new T.MeshStandardMaterial({color:0xe9f2f6,roughness:1});
+ const hw=holidayFenceHalfW,hd=holidayFenceHalfD;
+ const addPost=(x,z)=>{addHolidayPart(holidayFenceGroup,new T.BoxGeometry(.13,.78,.13),postMat,x,.39,z);addHolidayPart(holidayFenceGroup,new T.BoxGeometry(.17,.045,.17),snowCapMat,x,.80,z)};
+ const rail=(x,z,w,d,y)=>addHolidayPart(holidayFenceGroup,new T.BoxGeometry(w,.085,d),railMat,x,y,z);
+ const picket=(x,z)=>addHolidayPart(holidayFenceGroup,new T.BoxGeometry(.065,.55,.075),postMat,x,.39,z);
+ rail(0,-hd,hw*2,.09,.3);rail(0,-hd,hw*2,.09,.67);
+ rail(-hw,0,.09,hd*2,.3);rail(-hw,0,.09,hd*2,.67);
+ rail(hw,0,.09,hd*2,.3);rail(hw,0,.09,hd*2,.67);
+ for(const sign of [-1,1]){const mid=sign*(hw+.48)/2,len=hw-.48;rail(mid,hd,len,.09,.3);rail(mid,hd,len,.09,.67)}
+ for(const x of [-hw,0,hw])addPost(x,-hd);
+ for(const z of [-hd,0,hd]){addPost(-hw,z);addPost(hw,z)}
+ addPost(-.48,hd);addPost(.48,hd);
+ for(let x=-hw+.22;x<hw-.1;x+=.32){picket(x,-hd);if(x<-.58||x>.58)picket(x,hd)}
+ for(const x of [-hw,hw])for(let z=-hd+.22;z<hd-.1;z+=.32)picket(x,z);
+ const gate=new T.Group();gate.position.set(-.48,0,hd);gate.rotation.y=-.62;holidayFenceGroup.add(gate);
+ const gm=new T.MeshStandardMaterial({color:0x815b3d,roughness:.9});
+ for(const x of [.28,.78]){const p=new T.Mesh(new T.BoxGeometry(.065,.57,.07),gm);p.position.set(x,.39,0);gate.add(p)}
+ for(const y of [.28,.64]){const p=new T.Mesh(new T.BoxGeometry(.55,.075,.075),railMat);p.position.set(.53,y,0);gate.add(p)}
+ if(level>=3){for(const [x,z] of [[-hw,-hd],[hw,-hd],[-hw,hd],[hw,hd],[-.48,hd],[.48,hd]]){const bulbMat=new T.MeshStandardMaterial({color:0xffd47c,emissive:0xffb837,emissiveIntensity:.75});addHolidayPart(holidayFenceGroup,new T.SphereGeometry(.07,8,6),bulbMat,x,.91,z)}}
+}
+function buildHolidayTree(level=0){
+ clearHolidayGroup(holidayTreeGroup);holidayTreeBulbs.length=0;
+ const h=2.65+level*.48,baseR=1.02+level*.055,tiers=3+level;
+ const trunkMat=new T.MeshStandardMaterial({color:0x67452f,roughness:1});
+ addHolidayPart(holidayTreeGroup,new T.CylinderGeometry(.13,.19,.72,8),trunkMat,0,.36,0);
+ const greens=[0x214d42,0x285b4c,0x326b56,0x285846,0x39725a];
+ for(let i=0;i<tiers;i++){
+  const p=i/(tiers-1),radius=baseR*(1-p*.79),centerY=.78+p*(h-1.05),layerH=1.48;
+  const green=new T.MeshStandardMaterial({color:greens[i%greens.length],roughness:.96,flatShading:true});
+  addHolidayPart(holidayTreeGroup,new T.ConeGeometry(radius,layerH,11,2),green,0,centerY,0);
+  const snow=new T.MeshStandardMaterial({color:0xeaf3f7,roughness:1,flatShading:true});
+  addHolidayPart(holidayTreeGroup,new T.ConeGeometry(radius*.84,.2,11,1),snow,0,centerY+.58,0);
+ }
+ if(level>=1){
+  const points=[],turns=2.4+level*.4,steps=110;
+  for(let i=0;i<=steps;i++){const p=i/steps,angle=p*Math.PI*2*turns,radius=baseR*(1-p*.82);points.push(new T.Vector3(Math.cos(angle)*radius,.55+p*(h-.55),Math.sin(angle)*radius))}
+  const curve=new T.CatmullRomCurve3(points),garlandMat=new T.MeshStandardMaterial({color:0xc9a45f,metalness:.35,roughness:.45,emissive:0x4d3210,emissiveIntensity:.2});
+  addHolidayPart(holidayTreeGroup,new T.TubeGeometry(curve,steps,.025,5,false),garlandMat,0,0,0);
+  const bulbColors=[0xffd47c,0xd66b5f,0x8bcbd0,0xfff0cf],count=22+level*5;
+  for(let i=0;i<count;i++){const p=(i+.3)/count,angle=p*Math.PI*2*turns,radius=baseR*(1-p*.82),color=bulbColors[i%bulbColors.length],mat=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.85,roughness:.32});const bulb=addHolidayPart(holidayTreeGroup,new T.SphereGeometry(.052+level*.002,8,6),mat,Math.cos(angle)*radius,.55+p*(h-.55),Math.sin(angle)*radius);holidayTreeBulbs.push(bulb)}
+ }
+ if(level>=2){const colors=[0xb9473e,0xe5bd67,0x78aeb0,0xe9e3d2],count=8+(level-1)*7;for(let i=0;i<count;i++){const p=.18+(i%7)/8*.68,angle=i*2.399,rad=baseR*(1-p*.79)*.94,color=colors[i%colors.length],ornamentMat=new T.MeshStandardMaterial({color,metalness:.35,roughness:.28});addHolidayPart(holidayTreeGroup,new T.SphereGeometry(.075,10,8),ornamentMat,Math.cos(angle)*rad,.58+p*(h-.55),Math.sin(angle)*rad)}}
+ if(level>=3){
+  const shape=new T.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2===0?.31:.14,x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y)}shape.closePath();
+  const starMat=new T.MeshStandardMaterial({color:0xffd777,metalness:.65,roughness:.2,emissive:0xffb52e,emissiveIntensity:1.2});
+  addHolidayPart(holidayTreeGroup,new T.ExtrudeGeometry(shape,{depth:.09,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.025,bevelThickness:.025}),starMat,0,h+.35,0);
+  const starGlow=new T.PointLight(0xffd28a,.7,5);starGlow.position.set(0,h+.42,.15);holidayTreeGroup.add(starGlow);
+ }
+ if(level>=4){const giftColors=[0x9e3f3d,0x356d59,0xc49b50],count=level>=5?4:2;for(let i=0;i<count;i++){const gift=new T.Group(),color=giftColors[i%giftColors.length],boxMat=new T.MeshStandardMaterial({color,roughness:.65}),ribbonMat=new T.MeshStandardMaterial({color:0xf2dfa8,metalness:.18,roughness:.4}),w=.34+(i%2)*.08;const parcel=new T.Mesh(new T.BoxGeometry(w,.27,.3),boxMat);parcel.position.y=.14;gift.add(parcel);const ribbon=new T.Mesh(new T.BoxGeometry(.055,.28,.31),ribbonMat);ribbon.position.y=.145;gift.add(ribbon);const bow=new T.Mesh(new T.TorusGeometry(.07,.018,5,10),ribbonMat);bow.position.y=.3;gift.add(bow);const angle=i*Math.PI*2/count+.4;gift.position.set(Math.cos(angle)*.72,0,Math.sin(angle)*.72);gift.rotation.y=-angle;holidayTreeGroup.add(gift)}}
+}
+function holidayFenceBlocked(px,pz,rad){
+ const dx=px-holidayTreeX,dz=pz-holidayTreeZ,hw=holidayFenceHalfW,hd=holidayFenceHalfD;
+ const sideNear=Math.abs(Math.abs(dx)-hw)<rad+.055&&Math.abs(dz)<hd+rad;if(sideNear)return true;
+ const backNear=Math.abs(dz+hd)<rad+.055&&Math.abs(dx)<hw+rad;if(backNear)return true;
+ const frontNear=Math.abs(dz-hd)<rad+.055&&Math.abs(dx)<hw+rad;
+ if(frontNear&&Math.abs(dx)>.48+rad-.02)return true;
+ return false;
+}
+const holidayTreeBaseY=hillHeight(holidayTreeX,holidayTreeZ);
+holidayTreeGroup.position.set(holidayTreeX,holidayTreeBaseY,holidayTreeZ);holidayFenceGroup.position.set(holidayTreeX,holidayTreeBaseY,holidayTreeZ);
+solid(holidayTreeX,holidayTreeZ,.48);buildHolidayFence(0);buildHolidayTree(0);
+const treeSites=[[-9,-3],[-7,-6],[-3,-8],[3.2,-5.7],[8,-5],[10,0],[8,6],[-8,5],[-3,8]];
+treeSites.forEach(([x,z])=>{if(Math.hypot(x-holidayTreeX,z-holidayTreeZ)>.1)tree(x,z)});
 for(let i=0;i<100;i++){
  const a=rand()*Math.PI*2,r=12+rand()*7,x=Math.cos(a)*r,z=Math.sin(a)*r*.88;
  if(!onIsland(x,z)||treeSites.some(([u,v])=>Math.hypot(x-u,z-v)<3.1))continue;
@@ -662,7 +736,36 @@ const interactables=[
  {pos:new T.Vector3(cx-.65,cy+1.15,cz+1.35),radius:.55,label:'Открыть дверь',kind:'door'},
  {pos:new T.Vector3(-5.9,.75,-2.8),radius:1.05,label:'Сесть на зимнюю скамью',kind:'chair'},
  {pos:new T.Vector3(fireX,.65,fireZ),radius:.85,label:'Погреться у костра',kind:'fire'},
+ {pos:new T.Vector3(holidayTreeX,holidayTreeBaseY+1.35,holidayTreeZ),radius:1.5,label:'Улучшить новогоднюю ёлку',kind:'holidayTree'},
 ];
+const snowballPickups=[];
+function makeSnowballPickup(px,pz,index){
+ const baseY=hillHeight(px,pz),group=new T.Group();group.position.set(px,baseY+.2,pz);
+ const snowballMat=new T.MeshStandardMaterial({color:0xf4f8fa,roughness:.72,metalness:.015});
+ const ball=new T.Mesh(new T.SphereGeometry(.19,14,12),snowballMat);ball.castShadow=true;ball.receiveShadow=true;group.add(ball);
+ const frostMat=new T.MeshStandardMaterial({color:0xc2e0ed,roughness:.55,metalness:.08,emissive:0x396b80,emissiveIntensity:.13});
+ const ring=new T.Mesh(new T.TorusGeometry(.255,.012,5,24),frostMat);ring.rotation.x=Math.PI/2;ring.position.y=-.17;group.add(ring);
+ const glint=new T.Mesh(new T.SphereGeometry(.035,8,6),new T.MeshBasicMaterial({color:0xffffff}));glint.position.set(-.07,.09,.135);group.add(glint);
+ scene.add(group);
+ const pickup={group,baseY,phase:rand()*Math.PI*2,available:true,respawnAt:0,index};snowballPickups.push(pickup);
+ interactables.push({pos:group.position,radius:.4,label:'Подобрать снежок · +1',kind:'snowball',pickup});
+}
+function seedSnowballPickups(){
+ let attempts=0;
+ while(snowballPickups.length<22&&attempts<2600){
+  attempts++;
+  const angle=rand()*Math.PI*2,radius=4.5+rand()*10.5,px=Math.cos(angle)*radius,pz=Math.sin(angle)*radius*.88;
+  if(!onIsland(px,pz))continue;
+  if(((px-3)/4.3)**2+((pz-1)/3.1)**2<2.8)continue;
+  if(Math.hypot(px-cx,pz-cz)<3.7||Math.hypot(px-holidayTreeX,pz-holidayTreeZ)<2.9)continue;
+  if(Math.hypot(px-fireX,pz-fireZ)<2.7||Math.hypot(px+5.9,pz+2.8)<1.9||Math.hypot(px+6,pz-2)<2)continue;
+  if(cabinBlocked(px,pz,.45))continue;
+  if(obstacles.some(o=>Math.hypot(px-o.x,pz-o.z)<o.r+.8))continue;
+  if(snowballPickups.some(p=>Math.hypot(px-p.group.position.x,pz-p.group.position.z)<2.2))continue;
+  makeSnowballPickup(px,pz,snowballPickups.length);
+ }
+}
+seedSnowballPickups();
 const inventoryKey='island.inventory.v2';
 let food=100;
 try{const f=localStorage.getItem('island.food.v1');if(f!==null&&Number.isFinite(+f))food=Math.max(0,Math.min(100,+f))}catch(e){}
@@ -671,100 +774,82 @@ function showFood(){
 }
 showFood();
 
-// Festive clicker economy. It is intentionally separate from survival stats and inventory.
-const winterSaveKey='island.winterClicker.v1';
+// Winter island progression: collect physical snowballs and spend them on the 3D Christmas tree.
+const winterSaveKey='island.winterVillage.v1';
 let winterClickerOpen=false;
-const winterProgress={snowflakes:0,totalEarned:0,clicks:0,gloves:0,elves:0,sleighs:0};
+const winterProgress={snowballs:0,treeLevel:0,pickups:0};
 try{
  const stored=JSON.parse(localStorage.getItem(winterSaveKey)||'null');
  if(stored&&typeof stored==='object'){
-  for(const key of ['snowflakes','totalEarned','clicks'])if(Number.isFinite(Number(stored[key])))winterProgress[key]=Math.max(0,Number(stored[key]));
-  for(const key of ['gloves','elves','sleighs'])if(Number.isFinite(Number(stored[key])))winterProgress[key]=Math.max(0,Math.min(1000,Math.floor(Number(stored[key]))));
+  if(Number.isFinite(Number(stored.snowballs)))winterProgress.snowballs=Math.max(0,Math.min(999999,Math.floor(Number(stored.snowballs))));
+  if(Number.isFinite(Number(stored.treeLevel)))winterProgress.treeLevel=Math.max(0,Math.min(5,Math.floor(Number(stored.treeLevel))));
+  if(Number.isFinite(Number(stored.pickups)))winterProgress.pickups=Math.max(0,Math.min(999999,Math.floor(Number(stored.pickups))));
  }
 }catch(e){}
+const treeUpgradeCosts=[4,8,13,20,30];
+const treeStageNames=['Небольшая ель у домика','Пышная зимняя ель','Ёлка в праздничных огнях','Новогодняя ель со звездой','Ёлка с подарками','Большая новогодняя красавица'];
+const treeStageDescriptions=[
+ 'Ёлочка только начинает расти. Собирай снежки по острову, чтобы сделать её выше и пышнее.',
+ 'Появились дополнительные ветви. Следующий шаг — тёплая гирлянда вокруг дерева.',
+ 'На ветвях светятся огоньки. Теперь можно добавить разноцветные новогодние шары.',
+ 'Игрушки уже висят на ветках. Следующее улучшение — сияющая звезда на верхушке.',
+ 'На верхушке горит звезда. Осталось разложить подарки у подножия ёлки.',
+ 'Всё готово: высокая пушистая ёлка, огни, игрушки, звезда и подарки.'
+];
+function saveWinterVillage(){try{localStorage.setItem(winterSaveKey,JSON.stringify(winterProgress))}catch(e){}}
+function wcFormat(n){return Math.floor(n).toLocaleString('ru-RU')}
+const wcBalance=document.getElementById('wcBalance'),wcHudBalance=document.getElementById('winterHudBalance');
+const wcTreeLevel=document.getElementById('wcTreeLevel'),wcTreeTitle=document.getElementById('wcTreeTitle'),wcTreeStatus=document.getElementById('wcTreeStatus'),wcTreeFill=document.getElementById('wcTreeFill');
+const wcTreeUpgrade=document.getElementById('wcTreeUpgrade'),wcUpgradeName=document.getElementById('wcUpgradeName'),wcUpgradeDesc=document.getElementById('wcUpgradeDesc'),wcTreeCost=document.getElementById('wcTreeCost'),wcUpgradeAction=document.getElementById('wcUpgradeAction');
+function renderWinterVillage(){
+ const level=winterProgress.treeLevel,balance=winterProgress.snowballs;
+ wcBalance.textContent=wcFormat(balance);wcHudBalance.textContent=wcFormat(balance);wcTreeLevel.textContent=level+' / 5';
+ wcTreeTitle.textContent=treeStageNames[level];wcTreeStatus.textContent=treeStageDescriptions[level];wcTreeFill.style.width=(level/5*100)+'%';
+ if(level>=5){
+  wcUpgradeName.textContent='Ёлка полностью украшена';wcUpgradeDesc.textContent='Ты превратил дворик в настоящую новогоднюю сказку.';wcTreeCost.textContent='✓';wcUpgradeAction.textContent='Готово';wcTreeUpgrade.disabled=true;
+ }else{
+  const cost=treeUpgradeCosts[level];
+  wcUpgradeName.textContent=treeUpgradeNames[level];
+  wcUpgradeDesc.textContent=['Добавит ветви и немного увеличит высоту.','Появится золотистая гирлянда и тёплые огоньки.','На ветках появятся цветные стеклянные игрушки.','На макушке засияет большая золотая звезда.','Подарки появятся у основания праздничной ели.'][level];
+  wcTreeCost.textContent=cost+' ❄';wcUpgradeAction.textContent=balance>=cost?'Улучшить':'Нужно ещё '+(cost-balance);wcTreeUpgrade.disabled=balance<cost;
+ }
+}
+function buyHolidayTreeUpgrade(){
+ const level=winterProgress.treeLevel;if(level>=5)return;
+ const cost=treeUpgradeCosts[level];if(winterProgress.snowballs<cost)return;
+ winterProgress.snowballs-=cost;winterProgress.treeLevel++;
+ buildHolidayTree(winterProgress.treeLevel);buildHolidayFence(winterProgress.treeLevel);
+ saveWinterVillage();renderWinterVillage();notice='Ёлка стала красивее! Улучшение '+winterProgress.treeLevel+'/5.';noticeUntil=performance.now()+2200;
+}
+wcTreeUpgrade.addEventListener('click',buyHolidayTreeUpgrade);
 let winterUiClock=0,winterSaveClock=0;
-function winterPower(){return 1+winterProgress.gloves}
-function winterIncome(){return winterProgress.elves+winterProgress.sleighs*5}
-function winterCost(type){
- const levels=winterProgress[type];
- const base=type==='gloves'?25:type==='elves'?80:250;
- const factor=type==='gloves'?1.7:type==='elves'?1.72:1.78;
- return Math.ceil(base*Math.pow(factor,levels));
+function collectSnowball(pickup){
+ if(!pickup||!pickup.available)return;
+ pickup.available=false;pickup.group.visible=false;pickup.respawnAt=performance.now()+22000+rand()*10000;
+ winterProgress.snowballs++;winterProgress.pickups++;saveWinterVillage();renderWinterVillage();
+ notice='Снежок подобран · +1';noticeUntil=performance.now()+1500;
 }
-function saveWinterClicker(){
- try{localStorage.setItem(winterSaveKey,JSON.stringify(winterProgress))}catch(e){}
+function updateWinterWorld(now,dt){
+ for(const pickup of snowballPickups){
+  if(!pickup.available){
+   if(now>=pickup.respawnAt){pickup.available=true;pickup.group.visible=true;pickup.group.position.y=pickup.baseY+.2}
+   continue;
+  }
+  pickup.group.position.y=pickup.baseY+.2+Math.sin(now*.0018+pickup.phase)*.045;pickup.group.rotation.y+=dt*.32;
+ }
+ for(let i=0;i<holidayTreeBulbs.length;i++){const bulb=holidayTreeBulbs[i];if(bulb.material)bulb.material.emissiveIntensity=.7+.32*(.5+.5*Math.sin(now*.002+i*1.7))}
+ winterUiClock+=dt;winterSaveClock+=dt;
+ if(winterUiClock>=.3){winterUiClock=0;renderWinterVillage()}
+ if(winterSaveClock>=4){winterSaveClock=0;saveWinterVillage()}
 }
-function setHolidayTreeStage(){
- const earned=winterProgress.totalEarned;
- const stage=earned>=1500?3:earned>=500?2:earned>=100?1:0;
- holidayTreeLights.forEach(light=>light.visible=stage>=1);
- if(holidayTreeStar)holidayTreeStar.visible=stage>=2;
- holidayTreeGifts.forEach(gift=>gift.visible=stage>=3);
- return stage;
-}
-const wcBalance=document.getElementById('wcBalance'),wcPower=document.getElementById('wcPower'),wcRate=document.getElementById('wcRate');
-const wcTapGain=document.getElementById('wcTapGain'),wcTap=document.getElementById('wcTap');
-const wcTipBalance=document.getElementById('winterTipBalance');
-const wcTreeTitle=document.getElementById('wcTreeTitle'),wcTreeStatus=document.getElementById('wcTreeStatus'),wcTreeFill=document.getElementById('wcTreeFill');
-function renderWinterClicker(){
- const balance=Math.floor(winterProgress.snowflakes),power=winterPower(),income=winterIncome();
- wcBalance.textContent=balance.toLocaleString('ru-RU');
- wcPower.textContent='+'+power;
- wcRate.textContent=income.toLocaleString('ru-RU');
- wcTapGain.textContent='+'+power+' за нажатие';
- wcTipBalance.textContent=balance.toLocaleString('ru-RU');
- const upgrades=[
-  {type:'gloves',button:document.getElementById('wcGloves'),cost:document.getElementById('wcGlovesCost'),desc:document.getElementById('wcGlovesDesc'),label:'+'+winterProgress.gloves+' к силе нажатия'},
-  {type:'elves',button:document.getElementById('wcElf'),cost:document.getElementById('wcElfCost'),desc:document.getElementById('wcElfDesc'),label:'+'+winterProgress.elves+'/с · ур. '+winterProgress.elves},
-  {type:'sleighs',button:document.getElementById('wcSleigh'),cost:document.getElementById('wcSleighCost'),desc:document.getElementById('wcSleighDesc'),label:'+'+(winterProgress.sleighs*5)+'/с · ур. '+winterProgress.sleighs}
- ];
- upgrades.forEach(item=>{
-  const cost=winterCost(item.type);
-  item.cost.textContent=cost.toLocaleString('ru-RU');
-  item.button.disabled=winterProgress.snowflakes<cost;
-  if(item.type==='gloves')item.desc.textContent='+'+winterProgress.gloves+' снежинка за нажатие · ур. '+winterProgress.gloves;
-  else if(item.type==='elves')item.desc.textContent='+'+winterProgress.elves+' снежинок в секунду · ур. '+winterProgress.elves;
-  else item.desc.textContent='+'+(winterProgress.sleighs*5)+' снежинок в секунду · ур. '+winterProgress.sleighs;
- });
- const stage=setHolidayTreeStage();
- let from=0,to=100,title='Зажги ёлку у домика',status='Собери 100 снежинок, чтобы появились первые огоньки.';
- if(stage===1){from=100;to=500;title='Добавь звезду на верхушку';status='Первые огоньки зажглись! Следующая цель — 500 снежинок.'}
- if(stage===2){from=500;to=1500;title='Положи подарки под ёлку';status='Звезда уже сияет. Накопи ещё немного для подарков.'}
- if(stage===3){from=1500;to=1500;title='Ёлка полностью украшена';status='Огоньки, звезда и подарки — остров готов к празднику!'}
- wcTreeTitle.textContent=title;
- wcTreeStatus.textContent=status;
- wcTreeFill.style.width=(stage===3?100:Math.max(0,Math.min(100,(winterProgress.totalEarned-from)/(to-from)*100)))+'%';
-}
-function winterTap(){
- const gain=winterPower();
- winterProgress.snowflakes+=gain;winterProgress.totalEarned+=gain;winterProgress.clicks++;
- renderWinterClicker();saveWinterClicker();
- wcTap.classList.remove('pop');void wcTap.offsetWidth;wcTap.classList.add('pop');
-}
-function buyWinterUpgrade(type){
- const cost=winterCost(type);
- if(winterProgress.snowflakes<cost)return;
- winterProgress.snowflakes-=cost;
- winterProgress[type]++;
- renderWinterClicker();saveWinterClicker();
-}
-wcTap.addEventListener('click',winterTap);
-document.getElementById('wcGloves').addEventListener('click',()=>buyWinterUpgrade('gloves'));
-document.getElementById('wcElf').addEventListener('click',()=>buyWinterUpgrade('elves'));
-document.getElementById('wcSleigh').addEventListener('click',()=>buyWinterUpgrade('sleighs'));
 function openWinterClicker(){
  if(winterClickerOpen||inventoryOpen)return;
- winterClickerOpen=true;active=false;
- document.body.classList.remove('playing');document.body.classList.add('winter-clicker-open');
- document.getElementById('winterClicker').classList.add('open');
- menu.style.display='none';mix();renderWinterClicker();
- document.exitPointerLock();
+ winterClickerOpen=true;active=false;document.body.classList.remove('playing');document.body.classList.add('winter-clicker-open');
+ document.getElementById('winterClicker').classList.add('open');menu.style.display='none';mix();renderWinterVillage();document.exitPointerLock();
 }
 function closeWinterClicker(resume=true){
  if(!winterClickerOpen)return;
- winterClickerOpen=false;document.body.classList.remove('winter-clicker-open');
- document.getElementById('winterClicker').classList.remove('open');
- saveWinterClicker();
+ winterClickerOpen=false;document.body.classList.remove('winter-clicker-open');document.getElementById('winterClicker').classList.remove('open');saveWinterVillage();
  if(resume){
   active=true;document.body.classList.add('playing');menu.style.display='none';mix();
   try{const result=renderer.domElement.requestPointerLock?.();if(result&&typeof result.catch==='function')result.catch(()=>{})}catch(e){}
@@ -772,17 +857,7 @@ function closeWinterClicker(resume=true){
 }
 document.getElementById('wcClose').addEventListener('click',()=>closeWinterClicker(true));
 document.getElementById('winterClicker').addEventListener('click',e=>{if(e.target.id==='winterClicker')closeWinterClicker(true)});
-function updateWinterClicker(dt){
- if((active||winterClickerOpen)&&winterIncome()>0){
-  const earned=winterIncome()*dt;
-  winterProgress.snowflakes+=earned;winterProgress.totalEarned+=earned;
- }
- winterUiClock+=dt;winterSaveClock+=dt;
- if(winterUiClock>=.25){winterUiClock=0;renderWinterClicker()}
- if(winterSaveClock>=3){winterSaveClock=0;saveWinterClicker()}
-}
-renderWinterClicker();
-
+buildHolidayTree(winterProgress.treeLevel);buildHolidayFence(winterProgress.treeLevel);renderWinterVillage();
 let bag=Array(20).fill(0),trash=0,selected=-1,splitIndex=-1,splitAmount=0;
 try{
  const saved=JSON.parse(localStorage.getItem(inventoryKey)||'null');
