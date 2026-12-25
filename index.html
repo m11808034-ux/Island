@@ -894,10 +894,17 @@ try{
   if(Number.isFinite(Number(stored.snowballs)))winterProgress.snowballs=Math.max(0,Math.min(999999,Math.floor(Number(stored.snowballs))));
   if(Number.isFinite(Number(stored.treeLevel)))winterProgress.treeLevel=Math.max(0,Math.min(5,Math.floor(Number(stored.treeLevel))));
   if(Number.isFinite(Number(stored.pickups)))winterProgress.pickups=Math.max(0,Math.min(999999,Math.floor(Number(stored.pickups))));
-  if(Number.isFinite(Number(stored.questTier)))winterProgress.questTier=Math.max(0,Math.floor(Number(stored.questTier)));else winterProgress.questTier=Math.floor(winterProgress.pickups/5);
+  if(Number.isFinite(Number(stored.questTier)))winterProgress.questTier=Math.max(0,Math.floor(Number(stored.questTier)));else winterProgress.questTier=0;
   if(Number.isFinite(Number(stored.beaconLevel)))winterProgress.beaconLevel=Math.max(0,Math.min(3,Math.floor(Number(stored.beaconLevel))));
  }
 }catch(e){}
+ // Migration: prevent old clicker-generated currency from surviving the new manual-only economy.
+ let legitSnowballs=winterProgress.pickups;
+ const completedQuests=Math.min(winterProgress.questTier,Math.floor(winterProgress.pickups/5));
+ for(let i=0;i<completedQuests;i++)legitSnowballs+=3+Math.min(i,4);
+ const treeSpent=[4,8,13,20,30].slice(0,winterProgress.treeLevel).reduce((a,b)=>a+b,0);
+ const beaconSpent=[8,16,28].slice(0,winterProgress.beaconLevel).reduce((a,b)=>a+b,0);
+ winterProgress.snowballs=Math.min(winterProgress.snowballs,Math.max(0,legitSnowballs-treeSpent-beaconSpent));
 const treeUpgradeCosts=[4,8,13,20,30];
 const snowBuddy=new T.Group();let snowBuddyHead=null;
 function buildSnowBuddy(){
