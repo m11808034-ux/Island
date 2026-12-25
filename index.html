@@ -165,6 +165,12 @@ body.playing #beaconLocator{display:flex}
 #beaconLocator>span:first-child{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#a5d6e522;color:#c5f1ff;font-size:19px}
 #beaconLocator .beacon-loc-copy b{display:block;font:650 11px system-ui}
 #beaconLocator .beacon-loc-copy small{display:block;margin:2px 0 0;color:#b9ccce;font:10px system-ui}
+#stormStatus{position:fixed;top:15px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:9;display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #d5e7ee55;border-radius:12px;background:rgba(38,57,72,.78);box-shadow:0 6px 24px #10243144;backdrop-filter:blur(8px);color:#eaf6ff;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+#stormStatus.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+#stormStatus>span{font-size:18px;color:#d4edff}
+#stormStatus b{font:750 10px system-ui;letter-spacing:1.5px}
+#stormStatus small{font:10px system-ui;color:#c0d0dc;margin:0}
+body.playing #stormStatus{display:flex}
 </style>
 </head><body>
 <div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Подобрать снежок / взаимодействие</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>P</kbd><span>Пауза / продолжить</span></div><div class="keys"><kbd>Y</kbd><span>Панель администратора</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v2.0.0</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
@@ -172,6 +178,7 @@ body.playing #beaconLocator{display:flex}
 
 <div id="winterCurrencyHud"><span class="wh-icon">❄</span><strong id="winterHudBalance">0</strong><small>Снежки</small></div>
 <div id="beaconLocator"><span id="beaconArrow">↑</span><span class="beacon-loc-copy"><b>Северный маяк</b><small id="beaconDistance">Ищи на острове</small></span></div>
+<div id="stormStatus"><span>❄</span><b>МЕТЕЛЬ</b><small id="stormCaption">Найди укрытие</small></div>
 <div id="treeWorkshop" role="dialog" aria-modal="true" aria-labelledby="wcTitle">
  <section class="wc-panel">
   <div class="wc-head">
@@ -212,7 +219,7 @@ body.playing #beaconLocator{display:flex}
   <div id="adminFeedback" role="status">Изменения сохраняются в этом браузере.</div><small class="admin-footer">Y — открыть/закрыть · Esc — закрыть</small>
  </section>
 </div>
-<div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>P / Esc — пауза и продолжить · Y — администратор</p></details><details class="menu-help menu-changelog"><summary>Что нового · v2.0.0</summary><ul><li>Мастерская открывается только возле ёлки через E.</li><li>Ёлка получила неровные снежные ветви и более естественный силуэт.</li><li>Добавлен тихий зимний звон колокольчиков на фоне.</li><li>Исправлено масштабирование в полноэкранном режиме.</li><li>Снежки теперь лежат прямо на острове: наведи прицел и нажми E, чтобы поднять.</li><li>Возле домика появилась настоящая ёлка за маленьким забором; за снежки она растёт и получает гирлянды, игрушки, звезду и подарки.</li><li>Добавлено сохранение собранных снежков и уровня ёлки.</li><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li><li>Полностью переработан сбор снежков: теперь они лежат на снегу, а не парят над землёй.</li><li>За каждые пять физически найденных снежков выдаётся награда экспедиции.</li><li>Добавлена северная сигнальная башня с тремя этапами восстановления и усилением северного сияния.</li><li>Добавлен полноценный экран паузы и администраторская панель на Y.</li><li>Обновлены модель снеговика, звуковая среда и зимняя музыкальная тема.</li></ul></details></section></div>
+<div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>P / Esc — пауза и продолжить · Y — администратор</p></details><details class="menu-help menu-changelog"><summary>Что нового · v2.0.0</summary><ul><li>Мастерская открывается только возле ёлки через E.</li><li>Ёлка получила неровные снежные ветви и более естественный силуэт.</li><li>Добавлен тихий зимний звон колокольчиков на фоне.</li><li>Исправлено масштабирование в полноэкранном режиме.</li><li>Снежки теперь лежат прямо на острове: наведи прицел и нажми E, чтобы поднять.</li><li>Возле домика появилась настоящая ёлка за маленьким забором; за снежки она растёт и получает гирлянды, игрушки, звезду и подарки.</li><li>Добавлено сохранение собранных снежков и уровня ёлки.</li><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li><li>Полностью переработан сбор снежков: теперь они лежат на снегу, а не парят над землёй.</li><li>За каждые пять физически найденных снежков выдаётся награда экспедиции.</li><li>Добавлена северная сигнальная башня с тремя этапами восстановления и усилением северного сияния.</li><li>Добавлен полноценный экран паузы и администраторская панель на Y.</li><li>Обновлены модель снеговика, звуковая среда и зимняя музыкальная тема.</li><li>Добавлена периодическая метель: снег сносит ветром, видимость падает, а укрытие помогает сохранить тепло.</li></ul></details></section></div>
 <script type="module">
 import * as T from 'three';
 const scene=new T.Scene();scene.background=new T.Color(0xb8cddd);scene.fog=new T.FogExp2(0xb8cddd,.018);
@@ -844,6 +851,8 @@ const interactables=[
  {pos:new T.Vector3(holidayTreeX,holidayTreeBaseY+1.35,holidayTreeZ),radius:1.5,label:'Улучшить новогоднюю ёлку',kind:'holidayTree'},
 ];
 const snowballPickups=[];
+let blizzardIntensity=0,blizzardActive=false;
+const stormStatus=document.getElementById('stormStatus'),stormCaption=document.getElementById('stormCaption');
 const snowballMat=new T.MeshStandardMaterial({color:0xf5f8fa,roughness:.96,metalness:0});
 const snowballCoreGeo=new T.SphereGeometry(.145,18,14),snowballClumpGeo=new T.SphereGeometry(.082,14,10),snowballCrystalGeo=new T.IcosahedronGeometry(.025,0);
 const snowballShadowGeo=new T.CircleGeometry(.18,20);snowballShadowGeo.rotateX(-Math.PI/2);
@@ -1260,7 +1269,7 @@ function scheduleAmbience(){
    }
    nextStove=t+.55+Math.random()*1.65;
   }
-  if(t>=nextGust){windGustLevel=.035+Math.random()*.025;nextGust=t+3+Math.random()*5}
+  if(t>=nextGust){windGustLevel=.035+Math.random()*.025+blizzardIntensity*.055;nextGust=t+3+Math.random()*5}
  }
  // Walls muffle the wind; an open doorway lets it back in.
  const inside=Math.abs(x-cx)<1.40 && Math.abs(z-cz)<1.15;
@@ -1477,10 +1486,18 @@ let last=performance.now();function frame(now){requestAnimationFrame(frame);if(a
 if(gameStarted&&!active&&(paused||inventoryOpen||treeWorkshopOpen||adminOpen)){renderer.render(scene,camera);return}
 updateWinterWorld(now,dt);
 const gust=Math.pow(Math.max(0,Math.sin(t*.19-1.1)),4);
-snowShader.uniforms.gust.value=gust*1.8;
+const stormCycle=(t+105)%180,stormEnvelope=stormCycle<30?Math.sin(Math.PI*stormCycle/30):0;
+blizzardIntensity=Math.max(0,stormEnvelope);
+const activeStorm=blizzardIntensity>.12;
+if(activeStorm&&!blizzardActive){notice='Поднимается метель! Лучше укрыться в домике или у костра.';noticeUntil=now+3600;stormCaption.textContent='Найди укрытие'}
+if(!activeStorm&&blizzardActive){notice='Метель отступила. Можно продолжать экспедицию.';noticeUntil=now+2300}
+blizzardActive=activeStorm;stormStatus.classList.toggle('visible',activeStorm);
+snowShader.uniforms.gust.value=gust*1.8+blizzardIntensity*4.2;
+scene.fog.density=.018+blizzardIntensity*.009;
 if(active){
  const inCabin=Math.abs(x-cx)<1.4&&Math.abs(z-cz)<1.15;const nearFire=Math.hypot(x-fireX,z-fireZ)<3.1||now<warmUntil||inCabin||seated;
- comfort=Math.max(0,Math.min(100,comfort+(nearFire?2.8:-(.035+gust*.09))*dt));
+ const stormCold=blizzardIntensity*(inCabin||nearFire?0.025:.22);
+ comfort=Math.max(0,Math.min(100,comfort+(nearFire?2.8:-(.035+gust*.09+stormCold))*dt));
  weatherTick+=dt;if(weatherTick>=1){weatherTick=0;showComfort();try{localStorage.setItem('island.comfort.v1',String(comfort))}catch(e){}}
  frost.style.opacity=String(Math.max(0,(55-comfort)/55)*.65+gust*.055);
 }else frost.style.opacity='0';
