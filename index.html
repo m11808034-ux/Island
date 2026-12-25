@@ -140,6 +140,32 @@ body>canvas{position:fixed;inset:0;display:block;width:100vw!important;height:10
 #treeWorkshop .wc-quest>small{display:block;margin:0;color:#bfcec2;font:10px system-ui}
 @media(max-width:520px){#treeWorkshop .wc-shop{grid-template-columns:1fr}#treeWorkshop .wc-shop-item{padding:9px}}
 </style>
+<style>
+#pauseScreen,#adminPanel{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 32%,rgba(90,128,143,.2),rgba(7,18,28,.84)),rgba(7,18,28,.58);backdrop-filter:blur(8px);color:#edf4ed}
+#pauseScreen.open,#adminPanel.open{display:grid}
+#pauseScreen .state-panel{width:min(360px,92vw);padding:30px;text-align:left;background:linear-gradient(150deg,#29434aef,#172c36f5);border:1px solid #e8f4e733;border-radius:22px;box-shadow:0 24px 70px #07141c88}
+#pauseScreen .state-kicker,.state-kicker{font:700 10px system-ui;letter-spacing:2px;color:#b9d1c5}
+#pauseScreen h2,#adminPanel h2{margin:8px 0;font:500 30px/1.1 system-ui;color:#fff4dc}
+#pauseScreen p,#adminPanel header p{margin:0 0 22px;color:#bed0cf;font:13px/1.6 system-ui}
+#pauseScreen button{display:block;width:100%;margin:8px 0 0;padding:13px 15px;border-radius:11px;background:#d9e9dc;color:#24443b;font:650 14px system-ui}
+#pauseScreen .state-secondary{background:#ffffff0d;border:1px solid #ffffff24;color:#e3ece5}
+#pauseScreen small{display:block;margin:16px 0 0;color:#aabfbe;text-align:center;font:11px system-ui}
+#adminPanel{z-index:80}
+#adminPanel .admin-panel{width:min(620px,94vw);max-height:92vh;overflow:auto;padding:23px;border:1px solid #b5d3d055;border-radius:22px;background:linear-gradient(150deg,#263f49f8,#172b35fa);box-shadow:0 24px 70px #07141cbb}
+#adminPanel header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+#adminPanel h2{font-size:25px}
+#adminPanel header p{margin-bottom:16px}
+#adminPanel #adminClose{width:34px;height:34px;margin:0;padding:0;border:1px solid #ffffff28;border-radius:9px;background:#ffffff0d;color:#eef3e8;font-size:22px}
+#adminPanel .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#adminPanel .admin-grid button{min-height:77px;margin:0;padding:12px;border:1px solid #ffffff1d;border-radius:12px;background:#ffffff0b;color:#eaf1e9;text-align:left}
+#adminPanel .admin-grid button:hover{background:#ffffff16;border-color:#c3ddc855}
+#adminPanel .admin-grid b{display:block;font:650 12px/1.4 system-ui}
+#adminPanel .admin-grid small{display:block;margin:5px 0 0;color:#b8c9c7;font:10px/1.45 system-ui}
+#adminPanel .admin-grid .admin-danger{border-color:#d58e8266;background:#8b3c3930}
+#adminPanel #adminFeedback{margin-top:13px;padding:10px 12px;border-radius:9px;background:#ffffff0a;color:#c5d6cd;font:11px/1.5 system-ui}
+#adminPanel .admin-footer{display:block;margin-top:12px;color:#9eb4b6;text-align:center;font:10px system-ui}
+@media(max-width:520px){#adminPanel .admin-grid{grid-template-columns:1fr}#adminPanel .admin-panel{padding:17px}}
+</style>
 </head><body>
 <div id="stats"><div class="stat" style="--stat:#f36b70" id="stat-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.5C-1 7.5 6 1.5 12 7c6-5.5 13 .5 8.2 5.5Z"/></svg><div class="statinfo"><div class="statlabel"><span>Здоровье</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#f3bb62" id="stat-comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 4 2 5 2 5s3-4 1-10Z"/></svg><div class="statinfo"><div class="statlabel"><span>Уют</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Уют" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div><div class="stat" style="--stat:#83ce83" id="stat-food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6q0 3 3 3v9h2v-9q3 0 3-3V3H9v5H8V3H6v5H5V3Zm15 0c-4 3-5 8-5 11h4v7h2V3Z"/></svg><div class="statinfo"><div class="statlabel"><span>Еда</span><span class="percent">100%</span></div><div class="track" role="progressbar" aria-label="Еда" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="fill"></div></div></div></div></div><div id="inventory" role="dialog" aria-modal="true" aria-label="Инвентарь"><section><h2>Инвентарь</h2><div class="hint">Предметы персонажа · 0 / 20</div><div id="inventoryStats"><h3>Характеристики</h3></div><div class="slots"><div class="slot" aria-label="Пустая ячейка 1">·</div><div class="slot" aria-label="Пустая ячейка 2">·</div><div class="slot" aria-label="Пустая ячейка 3">·</div><div class="slot" aria-label="Пустая ячейка 4">·</div><div class="slot" aria-label="Пустая ячейка 5">·</div><div class="slot" aria-label="Пустая ячейка 6">·</div><div class="slot" aria-label="Пустая ячейка 7">·</div><div class="slot" aria-label="Пустая ячейка 8">·</div><div class="slot" aria-label="Пустая ячейка 9">·</div><div class="slot" aria-label="Пустая ячейка 10">·</div><div class="slot" aria-label="Пустая ячейка 11">·</div><div class="slot" aria-label="Пустая ячейка 12">·</div><div class="slot" aria-label="Пустая ячейка 13">·</div><div class="slot" aria-label="Пустая ячейка 14">·</div><div class="slot" aria-label="Пустая ячейка 15">·</div><div class="slot" aria-label="Пустая ячейка 16">·</div><div class="slot" aria-label="Пустая ячейка 17">·</div><div class="slot" aria-label="Пустая ячейка 18">·</div><div class="slot" aria-label="Пустая ячейка 19">·</div><div class="slot" aria-label="Пустая ячейка 20">·</div></div><div class="trashline"><div id="trash" tabindex="0" role="button" title="Ячейка мусора"></div><div>Мусор <small>Перемести сюда предметы для удаления</small><button id="trashConfirm" class="trash-delete" type="button" disabled><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Удалить</button></div></div><div id="splitBox" hidden><div class="split-head"><span>▣</span><strong id="splitValue">1</strong></div><input id="splitNum" type="range" min="1" value="1" aria-label="Количество"><div class="split-actions"><button id="splitCancel" aria-label="Отмена">×</button><button id="splitGo" aria-label="Разделить">✓</button></div></div><div class="hint">Ctrl + клик — разделить стопку в свободную ячейку. Перетаскивание — перемещение.</div><div class="hint"><kbd>R</kbd> или <kbd>Esc</kbd> — закрыть</div></section></div><div id="controls"><strong>Управление</strong><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Движение</span></div><div class="keys"><kbd>Мышь</kbd><span>Обзор</span></div><div class="keys"><kbd>Shift</kbd><span>Бег</span></div><div class="keys"><kbd>Space</kbd><span>Прыжок</span></div><div class="keys"><kbd>E</kbd><span>Взаимодействие</span></div><div class="keys"><kbd>C</kbd><span>Улучшения ёлки</span></div><div class="keys"><kbd>E</kbd><span>Поднять снежок / улучшить ёлку</span></div><div class="keys"><kbd>R</kbd><span>Инвентарь</span></div><div class="keys"><kbd>Esc</kbd><span>Пауза</span></div></div><div id="fps">FPS: —</div><div id="version">Island · v2.0.0</div><div id="hud">Island · 3D</div><div id="stamina"><div id="staminaFill"></div></div><div id="cross">+</div><div id="gatherBar" hidden><div id="gatherFill"></div></div><div id="interact"></div><button id="full">На весь экран</button>
 
@@ -169,6 +195,22 @@ body>canvas{position:fixed;inset:0;display:block;width:100vw!important;height:10
   <p class="wc-footer">Ищи снежные комки на земле и нажимай E, чтобы поднять их.<br/>Esc — закрыть · E возле ёлки — открыть мастерскую</p>
  </section>
 </div>
+<div id="pauseScreen" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+ <section class="state-panel"><div class="state-kicker">ЗИМНИЙ ОСТРОВ</div><h2 id="pauseTitle">Пауза</h2><p>Остров замер в ожидании твоего возвращения.</p><button id="pauseResume" type="button">Продолжить игру</button><button id="pauseToTitle" class="state-secondary" type="button">В главное меню</button><small>Esc или P — продолжить</small></section>
+</div>
+<div id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <section class="admin-panel"><header><div><div class="state-kicker">ЛОКАЛЬНЫЕ ИНСТРУМЕНТЫ</div><h2 id="adminTitle">Панель администратора</h2><p>Управление миром и тестовыми данными.</p></div><button id="adminClose" type="button" aria-label="Закрыть">×</button></header>
+  <div class="admin-grid">
+   <button id="adminRespawn" type="button"><b>♻ Переразложить снежки</b><small>Создать новые точки появления по всему острову.</small></button>
+   <button id="adminClearSnow" type="button"><b>❄ Сбросить собранные снежки</b><small>Обнулить запас и прогресс экспедиций.</small></button>
+   <button id="adminResetTree" type="button"><b>🎄 Сбросить ёлку</b><small>Вернуть исходное дерево и уровень 0.</small></button>
+   <button id="adminResetNeeds" type="button"><b>♥ Восстановить персонажа</b><small>Вернуть комфорт, еду и выносливость.</small></button>
+   <button id="adminResetBeacon" type="button"><b>✦ Сбросить северный маяк</b><small>Отключить маяк и вернуть начальный вид.</small></button>
+   <button id="adminFullReset" class="admin-danger" type="button"><b>⚠ Полный сброс мира</b><small>Удалить сохранённый прогресс, инвентарь и позицию.</small></button>
+  </div>
+  <div id="adminFeedback" role="status">Изменения сохраняются в этом браузере.</div><small class="admin-footer">Y — открыть/закрыть · Esc — закрыть</small>
+ </section>
+</div>
 <div id="menu"><section class="main-panel"><div class="menu-kicker"><span class="menu-dot"></span> ЗИМНИЙ ОСТРОВ</div><h1>Island</h1><p class="menu-sub">Тихое путешествие по заснеженному острову</p><button id="play">Играть <span aria-hidden="true">→</span></button><div id="mixer"><label for="master">Громкость <output>65%</output></label><input type="range" min="0" max="100" value="65" id="master"></div><details class="menu-help"><summary>Управление</summary><p>WASD — движение · мышь — обзор<br>Shift — бег · Space — прыжок<br>E — взаимодействие · R — инвентарь<br>Esc — пауза · P — продолжить</p></details><details class="menu-help menu-changelog"><summary>Что нового · v2.0.0</summary><ul><li>Мастерская открывается только возле ёлки через E.</li><li>Ёлка получила неровные снежные ветви и более естественный силуэт.</li><li>Добавлен тихий зимний звон колокольчиков на фоне.</li><li>Исправлено масштабирование в полноэкранном режиме.</li><li>Снежки теперь лежат прямо на острове: наведи прицел и нажми E, чтобы поднять.</li><li>Возле домика появилась настоящая ёлка за маленьким забором; за снежки она растёт и получает гирлянды, игрушки, звезду и подарки.</li><li>Добавлено сохранение собранных снежков и уровня ёлки.</li><li>Исправлено северное сияние: мягкие цветные переливы вместо белых полос.</li><li>Исправлены пропорции следов на снегу.</li><li>Отдых на скамье быстрее восстанавливает выносливость.</li><li>Печь в домике теперь помогает согреться.</li><li>Исправлена загрузка сохранённого инвентаря.</li><li>Оптимизированы снег, тени и масштаб рендера для слабых устройств.</li><li>Полностью переработан сбор снежков: теперь они лежат на снегу, а не парят над землёй.</li><li>За каждые пять физически найденных снежков выдаётся награда экспедиции.</li><li>Добавлена северная сигнальная башня с тремя этапами восстановления и усилением северного сияния.</li><li>Добавлен полноценный экран паузы и администраторская панель на Y.</li><li>Обновлены модель снеговика, звуковая среда и зимняя музыкальная тема.</li></ul></details></section></div>
 <script type="module">
 import * as T from 'three';
@@ -181,9 +223,9 @@ const sunDirection=sun.position.clone().normalize();
 // Soft winter sky: blue zenith and a warm, low winter horizon.
 const winterSky=new T.Mesh(new T.SphereGeometry(140,32,16),new T.ShaderMaterial({
  side:T.BackSide,depthWrite:false,
- uniforms:{top:{value:new T.Color(0x83a9d0)},horizon:{value:new T.Color(0xe4d9d4)},low:{value:new T.Color(0xc4d8e6)},time:{value:0},night:{value:1}},
+ uniforms:{top:{value:new T.Color(0x83a9d0)},horizon:{value:new T.Color(0xe4d9d4)},low:{value:new T.Color(0xc4d8e6)},time:{value:0},night:{value:1},auroraBoost:{value:0}},
  vertexShader:`varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
- fragmentShader:`uniform vec3 top;uniform vec3 horizon;uniform vec3 low;uniform float time;uniform float night;varying vec3 dir;
+ fragmentShader:`uniform vec3 top;uniform vec3 horizon;uniform vec3 low;uniform float time;uniform float night;uniform float auroraBoost;varying vec3 dir;
  void main(){float h=normalize(dir).y;vec3 c=mix(low,horizon,smoothstep(-.18,.06,h));c=mix(c,top,smoothstep(.03,.72,h));
  vec3 v=normalize(dir);
  float az=atan(v.x,v.z);
@@ -191,7 +233,7 @@ const winterSky=new T.Mesh(new T.SphereGeometry(140,32,16),new T.ShaderMaterial(
  float delta=(h-center)*7.0;
  float ribbon=exp(-delta*delta);
  float curtains=.62+.22*sin(az*19.0+time*.12)+.16*sin(az*37.0-time*.09);
- float veil=ribbon*curtains*night*smoothstep(.04,.18,h);
+ float veil=ribbon*curtains*night*smoothstep(.04,.18,h)*(1.0+auroraBoost*2.0);
  vec3 aurora=mix(vec3(.035,.38,.20),vec3(.08,.30,.48),.5+.5*sin(az*2.0+time*.07));
  c+=aurora*veil*.65;
  gl_FragColor=vec4(c,1.0);
@@ -879,6 +921,33 @@ function buildSnowBuddy(){
  snowBuddy.position.set(5.45,base+.008,-5.65);snowBuddy.rotation.y=.35;snowBuddy.visible=true;scene.add(snowBuddy);
 }
 buildSnowBuddy();
+
+// Restoring the polar beacon is the major expedition objective of version 2.0.
+const beaconCandidates=[[-11,-10],[-13,1],[12,-12],[14,7],[-12,9],[-1,12],[0,-9]];
+let beaconSite=null;
+for(const [bx,bz] of beaconCandidates){if(onIsland(bx,bz)&&!cabinBlocked(bx,bz,1.3)&&!obstacles.some(o=>Math.hypot(bx-o.x,bz-o.z)<o.r+1.9)&&treeSites.every(([tx,tz])=>Math.hypot(bx-tx,bz-tz)>2.8)&&Math.hypot(bx-holidayTreeX,bz-holidayTreeZ)>5){beaconSite=[bx,bz];break}}
+if(!beaconSite){for(let i=0;i<1800&&!beaconSite;i++){const a=rand()*Math.PI*2,r=7+rand()*9,bx=Math.cos(a)*r,bz=Math.sin(a)*r*.86;if(onIsland(bx,bz)&&!cabinBlocked(bx,bz,1.2)&&!obstacles.some(o=>Math.hypot(bx-o.x,bz-o.z)<o.r+2)&&treeSites.every(([tx,tz])=>Math.hypot(bx-tx,bz-tz)>2.8)&&Math.hypot(bx-holidayTreeX,bz-holidayTreeZ)>5)beaconSite=[bx,bz]}}
+const beaconX=beaconSite?beaconSite[0]:-10,beaconZ=beaconSite?beaconSite[1]:-9,beaconBaseY=hillHeight(beaconX,beaconZ);
+const beaconGroup=new T.Group();beaconGroup.position.set(beaconX,beaconBaseY,beaconZ);scene.add(beaconGroup);
+const beaconMetal=new T.MeshStandardMaterial({color:0x344c56,metalness:.72,roughness:.36}),beaconTrim=new T.MeshStandardMaterial({color:0xb78d54,metalness:.65,roughness:.34}),beaconCrystalMat=new T.MeshStandardMaterial({color:0x93d9ed,metalness:.25,roughness:.18,emissive:0x1b7c9a,emissiveIntensity:.12}),beaconBeamMat=new T.MeshBasicMaterial({color:0x9fe9ff,transparent:true,opacity:.075,depthWrite:false,side:T.DoubleSide});
+function beaconPart(geo,mat,x,y,z){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;beaconGroup.add(m);return m}
+beaconPart(new T.CylinderGeometry(.86,.98,.28,12),beaconMetal,0,.14,0);beaconPart(new T.CylinderGeometry(.62,.72,.16,12),beaconTrim,0,.34,0);beaconPart(new T.CylinderGeometry(.23,.34,2.25,10),beaconMetal,0,1.52,0);
+for(let i=0;i<4;i++){const a=i*Math.PI/2,m=beaconPart(new T.CylinderGeometry(.035,.065,1.9,6),beaconTrim,Math.cos(a)*.42,1.35,Math.sin(a)*.42);m.rotation.z=Math.cos(a)*-.22;m.rotation.x=Math.sin(a)*.22}
+for(let i=0;i<4;i++){const a=i*Math.PI/2,p=beaconPart(new T.BoxGeometry(.16,.3,.16),beaconTrim,Math.cos(a)*.77,.48,Math.sin(a)*.77);p.rotation.y=a}
+const beaconRing=beaconPart(new T.TorusGeometry(.78,.045,10,40),beaconTrim,0,3.05,0);beaconRing.rotation.x=Math.PI/2;
+const beaconCrystal=beaconPart(new T.OctahedronGeometry(.48,1),beaconCrystalMat,0,3.55,0);beaconCrystal.rotation.set(.25,.15,.1);
+const beaconBeam=beaconPart(new T.CylinderGeometry(.08,.72,13,16,1,true),beaconBeamMat,0,10.15,0);beaconBeam.visible=false;beaconBeam.castShadow=false;beaconBeam.receiveShadow=false;
+const beaconLight=new T.PointLight(0x83ddff,.12,18);beaconLight.position.set(0,3.7,0);beaconGroup.add(beaconLight);
+const beaconCosts=[8,16,28];
+function renderAuroraBeacon(){const level=winterProgress.beaconLevel;beaconCrystalMat.emissiveIntensity=[.12,.35,.72,1.25][level];beaconLight.intensity=[.12,1.1,2.4,4.2][level];beaconRing.visible=level>0;beaconBeam.visible=level>=3;skyUniforms.auroraBoost.value=level/3}
+function activateAuroraBeacon(){
+ const level=winterProgress.beaconLevel;if(level>=3){notice='Северный маяк полностью восстановлен. Полярное сияние снова озаряет остров.';noticeUntil=performance.now()+2600;return}
+ const cost=beaconCosts[level];if(winterProgress.snowballs<cost){notice='Маяку нужно ещё '+(cost-winterProgress.snowballs)+' снежков.';noticeUntil=performance.now()+2000;return}
+ winterProgress.snowballs-=cost;winterProgress.beaconLevel++;renderAuroraBeacon();saveWinterVillage();renderWinterVillage();playWinterChime([392,523.25,659.25,783.99],.028);
+ notice=['','Маяк ожил. На кристалле появился первый свет.','Сигнал усилился — северное сияние стало ярче.','Маяк запущен! Луч прорезал небо, а сияние охватило остров.'][winterProgress.beaconLevel];noticeUntil=performance.now()+3200;
+}
+interactables.push({pos:new T.Vector3(beaconX,beaconBaseY+1.7,beaconZ),radius:1.55,label:'Восстановить северный маяк',kind:'auroraBeacon'});
+renderAuroraBeacon();
 const treeUpgradeNames=['Сделать гуще','Добавить гирлянды','Развесить игрушки','Зажечь звезду','Разложить подарки'];
 const treeStageNames=['Небольшая ель у домика','Пышная зимняя ель','Ёлка в праздничных огнях','Новогодняя ель со звездой','Ёлка с подарками','Большая новогодняя красавица'];
 const treeStageDescriptions=[
@@ -896,7 +965,7 @@ const wcTreeLevel=document.getElementById('wcTreeLevel'),wcTreeTitle=document.ge
 const wcTreeUpgrade=document.getElementById('wcTreeUpgrade'),wcUpgradeName=document.getElementById('wcUpgradeName'),wcUpgradeDesc=document.getElementById('wcUpgradeDesc'),wcTreeCost=document.getElementById('wcTreeCost'),wcUpgradeAction=document.getElementById('wcUpgradeAction');
 const wcQuestProgress=document.getElementById('wcQuestProgress'),wcQuestFill=document.getElementById('wcQuestFill'),wcQuestReward=document.getElementById('wcQuestReward');
 function renderWinterVillage(){
- const level=winterProgress.treeLevel,balance=winterProgress.snowballs;
+ const level=winterProgress.treeLevel,balance=winterProgress.snowballs;renderAuroraBeacon();
  wcBalance.textContent=wcFormat(balance);wcHudBalance.textContent=wcFormat(balance);wcTreeLevel.textContent=level+' / 5';
  const questIn=winterProgress.pickups%5;
  wcQuestProgress.textContent='Найдено вручную: '+questIn+' / 5 · снежки нельзя получить из меню';wcQuestFill.style.width=(questIn/5*100)+'%';wcQuestReward.textContent='Награда: '+(3+Math.min(winterProgress.questTier,4))+' ❄';
@@ -937,6 +1006,7 @@ function updateWinterWorld(now,dt){
   pickup.group.position.y=pickup.baseY+.008;
  }
  if(snowBuddyHead)snowBuddyHead.rotation.z=Math.sin(now*.00055)*.012;
+ beaconRing.rotation.z+=dt*(.18+winterProgress.beaconLevel*.12);beaconCrystal.rotation.y+=dt*(.2+winterProgress.beaconLevel*.08);beaconLight.intensity=[.12,1.1,2.4,4.2][winterProgress.beaconLevel]*(.92+.08*Math.sin(now*.003));
  for(let i=0;i<holidayTreeBulbs.length;i++){const bulb=holidayTreeBulbs[i];if(bulb.material)bulb.material.emissiveIntensity=.7+.32*(.5+.5*Math.sin(now*.002+i*1.7))}
  winterUiClock+=dt;winterSaveClock+=dt;
  if(winterUiClock>=.3){winterUiClock=0;renderWinterVillage()}
@@ -1005,7 +1075,7 @@ function updateInteraction(now){
  if(!active){prompt.style.display='none';return}
  if(now<noticeUntil){prompt.textContent=notice;prompt.style.display='block';return}
  if(seated||targetInteract){
-  prompt.innerHTML='<kbd>E</kbd> '+(seated?'Встать со скамьи':targetInteract.kind==='door'?(doorOpen?'Закрыть дверь':'Открыть дверь'):targetInteract.label);
+  prompt.innerHTML='<kbd>E</kbd> '+(seated?'Встать со скамьи':targetInteract.kind==='door'?(doorOpen?'Закрыть дверь':'Открыть дверь'):targetInteract.kind==='auroraBeacon'?(winterProgress.beaconLevel>=3?'Осмотреть северный маяк':'Восстановить маяк · '+beaconCosts[winterProgress.beaconLevel]+' ❄'):targetInteract.label);
   prompt.style.display='block';
  }else prompt.style.display='none';
 }
@@ -1031,6 +1101,7 @@ function interact(){
  if(!targetInteract)return;
  if(targetInteract.kind==='snowball'){collectSnowball(targetInteract.pickup);return}
  if(targetInteract.kind==='holidayTree'){openTreeWorkshop();return}
+ if(targetInteract.kind==='auroraBeacon'){activateAuroraBeacon();return}
  if(targetInteract.kind==='door'){
   // Avoid closing the door through the player.
   if(doorOpen&&Math.abs(x-(cx-.65))<.7&&Math.abs(z-(cz+1.3))<.45)return;
